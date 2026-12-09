@@ -7,7 +7,7 @@ paths:
 
 image:
   provider: gemini          # gemini | fake (offline placeholder images, for tests)
-  model: gemini-3-pro-image-preview
+  model: gemini-3-pro-image  # alternatives: gemini-3.1-flash-image, gemini-3.1-flash-lite-image
   aspect_ratio: "3:4"
   image_size: 2K            # set to null for models that do not accept it
   candidates: 2             # images generated per scene in the first round
@@ -15,14 +15,17 @@ image:
   concurrency: 4            # scenes processed in parallel
 
 qa:
-  model: gemini-2.5-flash   # vision model that finds the objects and draws boxes
+  model: gemini-3.8-flash   # vision model that finds the objects and draws boxes
   min_confidence: 0.5       # below this an object counts as missing
   min_box_width: 0.08       # boxes narrower than this fraction of the image get a "too small" flag
   max_unexpected: 0         # unexpected modern-looking items allowed before a candidate fails
 
 # Rough USD per generated image, for the cost log and --budget. Check ai.google.dev/pricing.
 pricing:
+  gemini-3-pro-image: 0.134
   gemini-3-pro-image-preview: 0.134
+  gemini-3.1-flash-image: 0.067       # unverified estimate
+  gemini-3.1-flash-lite-image: 0.034  # unverified estimate
   gemini-2.5-flash-image: 0.039
   default: 0.134
 

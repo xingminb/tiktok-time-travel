@@ -89,7 +89,8 @@ class Library:
     def validate(self, era_id: str) -> list[str]:
         """Return a list of problems; empty means the era's content is consistent."""
         era = self.era(era_id)
-        problems = []
+        problems = [f"era {era_id}: ambiguous entry is not plain text: {a!r} (quote it)"
+                    for a in era.ambiguous if not isinstance(a, str)]
         seen_pinned: dict[str, str] = {}
         for s in self.scenes(era_id):
             if s.era != era_id:

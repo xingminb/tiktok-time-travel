@@ -70,8 +70,15 @@ class GeminiProvider:
         url = f"{API}/models/{model}:generateContent"
         delay = 4.0
         for attempt in range(6):
-            r = requests.post(url, json=body, timeout=self.timeout,
-                              headers={"x-goog-api-key": self.key})
+            try:
+                r = requests.post(url, json=body, timeout=self.timeout,
+                                  headers={"x-goog-api-key": self.key})
+            except requests.RequestException as e:  # dropped connection, timeout
+                if attempt < 5:
+                    time.sleep(delay + random.random())
+                    delay *= 2
+                    continue
+                raise ProviderError(f"{model}: network error: {e}") from e
             if r.status_code == 200:
                 return r.json()
             if r.status_code in RETRY_STATUS and attempt < 5:

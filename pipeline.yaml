@@ -19,6 +19,7 @@ qa:
   min_confidence: 0.5       # below this an object counts as missing
   min_box_width: 0.08       # boxes narrower than this fraction of the image get a "too small" flag
   max_unexpected: 0
+  thinking_level: low       # low is ~3x faster than the default with the same boxes; null = model default
   max_side: 1024            # images are downscaled to this before QA (faster, same boxes)         # unexpected modern-looking items allowed before a candidate fails
 
 # Rough USD per generated image, for the cost log and --budget. Check ai.google.dev/pricing.

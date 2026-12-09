@@ -124,3 +124,17 @@ def test_budget_stops_generation(project):
     results = r.run("1940s", only=["01-street-corner"])
     assert results[0]["result"] == "budget-stop"
     assert not list((root / "work").rglob("cand-*.png"))
+
+
+def test_keep_passing_survives_wording_change(project):
+    root, cfg = project
+    Runner(cfg, root, log=lambda *_: None).run("1940s", only=["01-street-corner"])
+    n = len(list((root / "work").rglob("cand-*.png")))
+    era = root / "content/eras/1940s.yaml"
+    era.write_text(era.read_text().replace("slight vignetting", "soft vignetting"))
+    r = Runner(cfg, root, log=lambda *_: None)
+    r.keep_passing = True
+    r.run("1940s", only=["01-street-corner"])
+    assert len(list((root / "work").rglob("cand-*.png"))) == n
+    Runner(cfg, root, log=lambda *_: None).run("1940s", only=["01-street-corner"])
+    assert len(list((root / "work").rglob("cand-*.png"))) > n  # without the flag it regenerates

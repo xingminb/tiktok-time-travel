@@ -74,6 +74,7 @@ def cmd_run(cfg, args):
     if args.max_attempts:
         cfg["image"]["max_attempts"] = args.max_attempts
     r = Runner(cfg, ROOT, provider=args.provider, budget=args.budget)
+    r.keep_passing = args.keep_passing
     print(f"era {args.era} · image model {r.provider.image_model} · QA model {r.provider.qa_model}"
           + (f" · budget ${args.budget}" if args.budget is not None else ""))
     results = r.run(args.era, only=args.scene, force=args.force)
@@ -154,6 +155,9 @@ def main(argv=None) -> int:
     p.add_argument("--candidates", type=int); p.add_argument("--max-attempts", type=int)
     p.add_argument("--budget", type=float, help="stop generating once this many USD are spent")
     p.add_argument("--force", action="store_true", help="also rerun approved/rejected scenes")
+    p.add_argument("--keep-passing", action="store_true",
+                   help="treat images that passed QA under an older prompt as done; use after "
+                        "wording-only prompt edits, never after changing a scene's objects")
     p = sub.add_parser("qa", help="re-run QA on existing candidates")
     p.add_argument("--era", required=True); p.add_argument("--scene", action="append")
     p.add_argument("--provider", choices=["gemini", "fake"]); p.add_argument("--model")

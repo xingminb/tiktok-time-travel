@@ -9,14 +9,16 @@ style: >-
   Authentic black-and-white documentary photograph taken in the United States in {year}.
   Shot on 35mm Kodak Plus-X film, visible film grain, slight vignetting, realistic period
   lighting. 3:4 vertical portrait composition for a phone screen: a tall frame with
-  interesting detail in the top, middle and bottom thirds.
+  interesting detail in the top, middle and bottom thirds. One single continuous photograph:
+  not a collage, triptych, grid or split panels.
 
 # Appended to every scene prompt.
 rules: >-
   No logos, no brand names, no readable text on the modern objects. Shop signs must be
   short and spelled correctly. Everything else must be strictly period-accurate
-  {era_label}: no window air conditioners, no modern street signs, and no other
-  modern-looking items besides the numbered ones.
+  {era_label}: no window air conditioners, no modern street signs, no bicycle helmets, no
+  extra phones, earbuds or screens, and no other modern-looking items besides the numbered
+  ones. Each numbered object appears exactly once.
 
 # Things that look modern-ish but existed in the era (or are too ambiguous in B&W).
 # Never use these as anachronisms; QA does not count them as unexpected items.

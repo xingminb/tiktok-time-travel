@@ -125,7 +125,9 @@ class Runner:
         self.lib = Library(self.root / cfg["paths"]["content"])
         self.work = self.root / cfg["paths"]["work"]
         ic = cfg["image"]
-        self.provider = make_provider(provider or ic["provider"], ic["model"], cfg["qa"]["model"])
+        self.provider = make_provider(provider or ic["provider"], ic["model"], cfg["qa"]["model"],
+                                      cfg["qa"].get("thinking_level"))
+        self.keep_passing = False
         prices = cfg.get("pricing", {})
         self.price = 0.0 if (provider or ic["provider"]) == "fake" else \
             float(prices.get(ic["model"], prices.get("default", 0)))
@@ -143,8 +145,9 @@ class Runner:
         redo_from = review.get("redo_from", 0)
 
         def current():
-            return [c for c in candidates(sdir)
-                    if c["prompt_hash"] == entry["prompt_hash"] and c["n"] > redo_from]
+            return [c for c in candidates(sdir) if c["n"] > redo_from and (
+                c["prompt_hash"] == entry["prompt_hash"]
+                or (self.keep_passing and c.get("qa", {}).get("passed")))]
 
         # QA any candidate whose QA failed earlier.
         for c in current():

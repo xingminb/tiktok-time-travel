@@ -62,9 +62,11 @@ Rules:
 
 
 class GeminiProvider:
-    def __init__(self, image_model: str, qa_model: str, timeout: int = 240):
+    def __init__(self, image_model: str, qa_model: str, timeout: int = 240,
+                 qa_thinking: str | None = None):
         self.image_model = image_model
         self.qa_model = qa_model
+        self.qa_thinking = qa_thinking
         self.timeout = timeout
         # With a network secret configured, the session proxy swaps this placeholder for
         # the real key; locally, export GEMINI_API_KEY.
@@ -128,6 +130,8 @@ class GeminiProvider:
             ]}],
             "generationConfig": {"responseMimeType": "application/json", "temperature": 0},
         }
+        if self.qa_thinking:
+            body["generationConfig"]["thinkingConfig"] = {"thinkingLevel": self.qa_thinking}
         data = self._post(self.qa_model, body)
         try:
             raw = data["candidates"][0]["content"]["parts"][0]["text"]
@@ -184,9 +188,9 @@ class FakeProvider:
         return {"objects": out, "unexpected": [], "text_errors": [], "issues": [], "single_photo": True}
 
 
-def make_provider(name: str, image_model: str, qa_model: str):
+def make_provider(name: str, image_model: str, qa_model: str, qa_thinking: str | None = None):
     if name == "gemini":
-        return GeminiProvider(image_model, qa_model)
+        return GeminiProvider(image_model, qa_model, qa_thinking=qa_thinking)
     if name == "fake":
         return FakeProvider()
     raise ValueError(f"unknown provider '{name}'")

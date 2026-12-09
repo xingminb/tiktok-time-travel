@@ -24,12 +24,15 @@ python -m ttt validate                     # check content for mistakes (run aft
 python -m ttt plan   --era 1940s --show    # see object assignments and full prompts; no API calls
 python -m ttt run    --era 1940s --budget 5   # generate + QA, stop after $5
 python -m ttt status --era 1940s           # what is done, what needs attention, spend so far
+python -m ttt sheet  --era 1940s           # one image with the best candidate of every scene + boxes
+python -m ttt qa     --era 1940s           # re-check existing images after changing QA rules/model
 python -m ttt review                       # http://localhost:8765 : approve / redraw boxes / redo
 python -m ttt run    --era 1940s           # regenerates only scenes you marked redo
 python -m ttt export --era 1940s           # approved levels -> dist/
 ```
 
-Useful flags: `run --scene 03-diner` (one scene), `--model gemini-2.5-flash-image` (try a
+Useful flags: `run --scene 03-diner` (one scene), `run --keep-passing` (after wording-only
+prompt edits, keep images that already passed), `--model gemini-2.5-flash-image` (try a
 cheaper model), `--provider fake` (offline placeholder images, free; good for testing).
 
 Everything is idempotent: rerunning never regenerates a scene that already has a passing or

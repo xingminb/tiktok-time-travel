@@ -5,6 +5,7 @@
   run        generate + QA until each scene has a passing candidate
   qa         re-run QA on existing images (after changing QA rules/model)
   status     table of every scene's state
+  sheet      contact sheet image of the best candidate per scene
   review     open the local review UI
   export     write approved levels to dist/
   models     list the models your API key can use
@@ -104,13 +105,25 @@ def cmd_status(cfg, args):
         sdir = work / args.era / sid
         rv = load_review(sdir)
         best = best_candidate(sdir, e["prompt_hash"])
+        old = best is None or not best["qa"]["passed"]
+        if old:  # fall back to an image made under older prompt wording
+            best = best_candidate(sdir) or best
         b = (f"{best['file']} {best['qa']['found']}/{best['qa']['total']} score {best['qa']['score']}"
-             f"{' PASS' if best['qa']['passed'] else ''}") if best else "-"
+             f"{' PASS' if best['qa']['passed'] else ''}"
+             f"{' (older prompt)' if best['prompt_hash'] != e['prompt_hash'] else ''}") if best else "-"
         print(f"{sid:<24} {rv['status']:<10} {len(candidates(sdir)):>5}  {b}")
     costs = work / "costs.jsonl"
     if costs.exists():
         total = sum(json.loads(l).get("cost", 0) for l in costs.read_text().splitlines() if l.strip())
         print(f"\ntotal image spend so far: ${total:.2f}")
+    return 0
+
+
+def cmd_sheet(cfg, args):
+    from .sheet import contact_sheet
+    work = ROOT / cfg["paths"]["work"]
+    out = Path(args.out) if args.out else work / f"{args.era}-contact-sheet.jpg"
+    print(contact_sheet(work, args.era, out))
     return 0
 
 
@@ -162,6 +175,8 @@ def main(argv=None) -> int:
     p.add_argument("--era", required=True); p.add_argument("--scene", action="append")
     p.add_argument("--provider", choices=["gemini", "fake"]); p.add_argument("--model")
     p = sub.add_parser("status"); p.add_argument("--era", required=True)
+    p = sub.add_parser("sheet", help="contact sheet of the best image per scene")
+    p.add_argument("--era", required=True); p.add_argument("--out")
     p = sub.add_parser("review"); p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
     p = sub.add_parser("export"); p.add_argument("--era", required=True)
@@ -184,7 +199,7 @@ def main(argv=None) -> int:
 
 
 def _dispatch(cfg, args) -> int:
-    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status,
+    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet,
             "review": cmd_review, "export": cmd_export, "models": cmd_models}[args.cmd](cfg, args)
 
 

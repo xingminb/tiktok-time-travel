@@ -1,0 +1,24 @@
+id: 08-gas-station
+era: 1940s
+year: 1947
+title:
+  en: Gas station
+  zh: 加油站
+tags:
+- garage
+setting: 'A small-town American gas station: tall rounded gas pumps with glass globes on top, an attendant
+  in a cap and uniform cleaning a windshield, a garage bay with a car on a lift, stacked oil cans, a 1940s
+  pickup truck and sedans, a dirt road and fields in the distance. Sunny afternoon.'
+objects:
+- id: ev-charger
+  where: middle left
+- id: solar-panels
+  where: on the garage roof, top center
+- id: wind-turbine
+  where: top right
+- id: supercar
+  where: parked by the pumps, center
+- id: e-bike
+  where: leaning against the wall, bottom right
+- id: dome-camera
+  where: under the garage roof edge, top left

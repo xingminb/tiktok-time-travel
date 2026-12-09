@@ -1,0 +1,24 @@
+id: 07-classroom
+era: 1940s
+year: 1949
+title:
+  en: Classroom
+  zh: 教室
+tags:
+- school
+setting: 'An American elementary school classroom: rows of wooden desks with inkwells, a slate chalkboard
+  with cursive writing, an American flag, a globe, a teacher in a 1940s blouse and skirt, children in
+  sweaters, overalls and hair ribbons, tall windows with daylight.'
+objects:
+- id: smartboard
+  where: next to the chalkboard, top left
+- id: 3d-printer
+  where: on the teacher's desk, center
+- id: puzzle-cube
+  where: bottom right
+- id: tablet
+  where: held by a student, bottom left
+- id: light-up-sneakers
+  where: middle center
+- id: led-clock
+  where: above the door, top right

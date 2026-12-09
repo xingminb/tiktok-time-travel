@@ -1,0 +1,26 @@
+id: 04-train-station
+era: 1940s
+year: 1944
+title:
+  en: Train station
+  zh: 火车站
+tags:
+- travel
+setting: 'A busy American train station waiting hall: high arched windows with light beams, wooden benches,
+  a ticket window with brass bars, soldiers and sailors in WWII uniforms with duffel bags, families with
+  leather suitcases, a big station clock.'
+objects:
+- id: led-departure-board
+  where: top center
+- id: spinner-suitcase
+  where: rolled by a soldier, bottom left
+- id: segway
+  where: center
+- id: atm
+  where: in the wall, middle right
+- id: wifi-sign
+  where: top left
+- id: charging-kiosk
+  where: next to a bench, middle left
+- id: neck-pillow
+  where: worn by a sailor asleep on a bench, bottom right

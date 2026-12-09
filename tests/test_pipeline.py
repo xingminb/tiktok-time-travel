@@ -1,0 +1,126 @@
+import json
+import shutil
+from pathlib import Path
+
+import pytest
+import yaml
+
+from ttt.content import Library
+from ttt.export import ExportError, export_era
+from ttt.planner import build_plan
+from ttt.providers import box_from_2d
+from ttt.runner import Runner, normalize_qa, write_json
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+@pytest.fixture
+def project(tmp_path):
+    shutil.copytree(REPO / "content", tmp_path / "content")
+    cfg = yaml.safe_load((REPO / "pipeline.yaml").read_text())
+    cfg["image"]["provider"] = "fake"
+    cfg["image"]["concurrency"] = 2
+    return tmp_path, cfg
+
+
+def test_repo_content_is_valid():
+    lib = Library(REPO / "content")
+    for era in lib.eras:
+        assert lib.validate(era) == []
+
+
+def test_box_from_2d_normalizes_and_orders():
+    assert box_from_2d([100, 200, 300, 500]) == [0.2, 0.1, 0.3, 0.2]
+    assert box_from_2d([300, 500, 100, 200]) == [0.2, 0.1, 0.3, 0.2]
+    assert box_from_2d([-5, 0, 1200, 1000]) == [0.0, 0.0, 1.0, 1.0]
+
+
+def test_validate_catches_reuse_and_non_anachronism(project):
+    root, _ = project
+    scene = root / "content/scenes/1940s/03-diner.yaml"
+    d = yaml.safe_load(scene.read_text())
+    d["objects"][0]["id"] = "e-scooter"  # already used by 01-street-corner
+    scene.write_text(yaml.safe_dump(d))
+    objs = root / "content/objects.yaml"
+    o = yaml.safe_load(objs.read_text())
+    next(x for x in o["objects"] if x["id"] == "atm")["since"] = 1930
+    objs.write_text(yaml.safe_dump(o))
+    problems = Library(root / "content").validate("1940s")
+    assert any("already used" in p for p in problems)
+    assert any("'atm' existed by 1930" in p for p in problems)
+
+
+def test_auto_pick_respects_tags_uniqueness_and_is_stable(project):
+    root, _ = project
+    objs = root / "content/objects.yaml"
+    o = yaml.safe_load(objs.read_text())
+    o["objects"] += [{"id": f"new-{k}", "name": {"en": "n", "zh": "n"}, "since": 2020,
+                      "tags": ["street"], "prompt": "a thing"} for k in range(10)]
+    objs.write_text(yaml.safe_dump(o))
+    for i in range(2):
+        (root / f"content/scenes/1940s/2{i}-auto.yaml").write_text(yaml.safe_dump({
+            "id": f"2{i}-auto", "era": "1940s", "year": 1947, "title": {"en": "x", "zh": "x"},
+            "tags": ["any", "street", "home", "school"], "setting": "A place.", "count": 5}))
+    lib = Library(root / "content")
+    work = root / "work"
+    plan = build_plan(lib, "1940s", work)
+    all_ids = [a["id"] for e in plan["scenes"].values() for a in e["objects"]]
+    assert len(all_ids) == len(set(all_ids)), "objects reused within an era"
+    assert len(plan["scenes"]["20-auto"]["objects"]) == 5
+    again = build_plan(lib, "1940s", work)
+    assert again["scenes"]["21-auto"]["objects"] == plan["scenes"]["21-auto"]["objects"]
+
+
+def test_normalize_qa_scoring():
+    cfg = {"min_confidence": 0.5, "min_box_width": 0.08, "max_unexpected": 0}
+    raw = {"objects": [
+        {"id": "a", "found": True, "confidence": 0.9, "box_2d": [0, 0, 100, 200]},
+        {"id": "b", "found": True, "confidence": 0.3, "box_2d": [0, 0, 100, 200]},
+        {"id": "c", "found": True, "confidence": 0.9, "box_2d": [0, 0, 100, 50]},
+    ], "unexpected": [{"label": "air conditioner", "box_2d": [1, 1, 2, 2]}]}
+    q = normalize_qa(raw, ["a", "b", "c", "d"], cfg)
+    assert [o["found"] for o in q["objects"]] == [True, False, True, False]
+    assert q["objects"][2]["too_small"]
+    assert not q["passed"]
+    assert q["total"] == 4 and q["found"] == 2
+
+
+def test_end_to_end_fake_run_review_export(project):
+    root, cfg = project
+    r = Runner(cfg, root, log=lambda *_: None)
+    results = r.run("1940s")
+    assert {x["result"] for x in results} == {"passed"}
+    work = root / "work/1940s"
+    # second run is a no-op: nothing new generated
+    before = len(list(work.rglob("cand-*.png")))
+    r.run("1940s")
+    assert len(list(work.rglob("cand-*.png"))) == before
+
+    write_json(work / "01-street-corner/review.json",
+               {"status": "approved", "candidate": "cand-001.png",
+                "boxes": {"e-scooter": [0.1, 0.1, 0.2, 0.2]}})
+    res = export_era(cfg, root, "1940s", log=lambda *_: None)
+    assert res["exported"] == ["01-street-corner"]
+    level = json.loads((root / "dist/levels/1940s/01-street-corner.json").read_text())
+    assert level["objects"][0]["box"] == [0.1, 0.1, 0.2, 0.2]
+    assert (root / "dist" / level["image"]["src"]).exists()
+    manifest = json.loads((root / "dist/manifest.json").read_text())
+    assert [lv["id"] for lv in manifest["eras"]["1940s"]["levels"]] == ["01-street-corner"]
+
+
+def test_export_refuses_missing_candidate(project):
+    root, cfg = project
+    write_json(root / "work/1940s/03-diner/review.json", {"status": "approved", "candidate": "nope.png"})
+    from ttt.planner import save_plan
+    save_plan(root / "work", "1940s", build_plan(Library(root / "content"), "1940s", root / "work"))
+    with pytest.raises(ExportError):
+        export_era(cfg, root, "1940s", log=lambda *_: None)
+
+
+def test_budget_stops_generation(project):
+    root, cfg = project
+    r = Runner(cfg, root, budget=0.0, log=lambda *_: None)
+    r.price = 0.1
+    results = r.run("1940s", only=["01-street-corner"])
+    assert results[0]["result"] == "budget-stop"
+    assert not list((root / "work").rglob("cand-*.png"))

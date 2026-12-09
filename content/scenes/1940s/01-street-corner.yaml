@@ -1,0 +1,24 @@
+id: 01-street-corner
+era: 1940s
+year: 1946
+title:
+  en: City street corner
+  zh: 城市街角
+tags:
+- street
+setting: A New York City street corner with brick tenements, fire escapes, a hardware store and a bakery,
+  a streetcar on rails, 1940s cars and a delivery truck, pedestrians in fedoras, overcoats and 1940s dresses.
+  Natural daylight.
+objects:
+- id: e-scooter
+  where: on the sidewalk, bottom left
+- id: delivery-robot
+  where: waiting at the curb, bottom right
+- id: steel-pickup
+  where: parked among the 1940s cars, middle
+- id: city-microcar
+  where: parked nose-to-curb, middle right
+- id: led-billboard
+  where: high on a brick building, top left
+- id: delivery-backpack
+  where: riding in the street, center

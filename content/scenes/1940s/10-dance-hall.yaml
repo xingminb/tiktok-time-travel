@@ -1,0 +1,24 @@
+id: 10-dance-hall
+era: 1940s
+year: 1943
+title:
+  en: Swing dance hall
+  zh: 舞厅
+tags:
+- party
+setting: 'A crowded swing dance hall: a big band on stage with a brass section and music stands, couples
+  jitterbugging, women in full skirts and saddle shoes, men in zoot suits and military uniforms, a polished
+  wooden dance floor, paper streamers, a balcony with spectators. Flash photography, motion blur on dancers.'
+objects:
+- id: dj-controller
+  where: at the side of the stage, middle left
+- id: glow-sticks
+  where: center
+- id: laser-beams
+  where: top
+- id: hoverboard
+  where: across the dance floor, middle right
+- id: boombox
+  where: bottom right
+- id: headset-mic
+  where: worn by the bandleader on stage, top center

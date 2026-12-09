@@ -1,0 +1,24 @@
+id: 05-boardwalk
+era: 1940s
+year: 1941
+title:
+  en: Beach boardwalk
+  zh: 海滩栈道
+tags:
+- beach
+setting: 'A crowded East Coast beach and wooden boardwalk in summer: striped beach umbrellas, a wooden
+  roller coaster and Ferris wheel in the distance, a hot-dog stand, a lifeguard chair, women in 1940s
+  one-piece swimsuits and swim caps, men in high-waisted trunks, children with tin buckets. Bright sunlight.'
+objects:
+- id: drone
+  where: hovering above the crowd, top right
+- id: unicorn-float
+  where: lying on the sand, bottom left
+- id: water-blaster
+  where: center
+- id: emoji-balloon
+  where: tied to a stroller, middle right
+- id: inline-skates
+  where: on the boardwalk, top left
+- id: handheld-console
+  where: sitting on a towel, bottom right

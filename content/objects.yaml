@@ -1,0 +1,391 @@
+# Library of anachronism objects, shared by every era.
+#
+#   id      stable key, used in plans and level files; never rename once published
+#   name    shown to players
+#   since   year the object became a real thing; it is only an anachronism in eras that
+#           end before this year
+#   tags    settings it fits; a scene picks objects whose tags overlap its own
+#   prompt  how to draw it: an unambiguous, modern-only silhouette. The scene adds where.
+#   fact    one line shown after the player finds it
+#
+# Rule for new objects: it must read as modern in a grainy black-and-white photo and
+# must not resemble anything that existed in the eras it is used for.
+
+objects:
+  # --- street / transport ---------------------------------------------------
+  - id: e-scooter
+    name: { en: Electric scooter, zh: 电动滑板车 }
+    since: 2017
+    tags: [street, travel, beach]
+    prompt: a man in period clothes riding a stand-up electric kick scooter (narrow deck, tall single handlebar)
+    fact: Shared electric scooters hit city streets in 2017.
+  - id: delivery-robot
+    name: { en: Delivery robot, zh: 送货机器人 }
+    since: 2018
+    tags: [street]
+    prompt: a small six-wheeled white sidewalk delivery robot (a boxy cooler on six small wheels with a tall thin flag antenna)
+    fact: Six-wheeled sidewalk delivery robots started rolling in 2018.
+  - id: steel-pickup
+    name: { en: Stainless-steel electric pickup, zh: 不锈钢电动皮卡 }
+    since: 2023
+    tags: [street, garage]
+    prompt: a large angular stainless-steel electric pickup truck with flat triangular body panels
+    fact: Angular stainless-steel electric pickups reached buyers in 2023.
+  - id: city-microcar
+    name: { en: Modern microcar, zh: 微型两座车 }
+    since: 1998
+    tags: [street, garage]
+    prompt: a tiny boxy modern two-seat city car with a tall flat windshield, large headlights and alloy wheels (clearly 21st-century, NOT a round 1950s bubble car)
+    fact: Boxy two-seat city cars appeared in 1998.
+  - id: led-billboard
+    name: { en: LED video billboard, zh: LED 广告屏 }
+    since: 2000
+    tags: [street]
+    prompt: a large glowing LED video billboard mounted on a building facade
+    fact: Full-motion LED billboards spread in the 2000s.
+  - id: delivery-backpack
+    name: { en: Food-delivery backpack, zh: 外卖保温箱 }
+    since: 2014
+    tags: [street]
+    prompt: a food-delivery cyclist wearing a big cube-shaped insulated delivery backpack
+    fact: App food-delivery riders and their cube backpacks took off around 2014.
+  - id: segway
+    name: { en: Self-balancing transporter, zh: 平衡车 }
+    since: 2001
+    tags: [travel, street, store]
+    prompt: a man in period clothes riding a two-wheeled self-balancing personal transporter (tall handlebar, two big side wheels, standing platform)
+    fact: The two-wheeled self-balancing transporter was unveiled in 2001.
+  - id: hoverboard
+    name: { en: Hoverboard, zh: 无把手平衡车 }
+    since: 2015
+    tags: [party, street, home]
+    prompt: a young man riding a two-wheeled self-balancing hoverboard with no handlebar
+    fact: Handlebar-free hoverboards were 2015's must-have gadget.
+  - id: spinner-suitcase
+    name: { en: Spinner suitcase, zh: 万向轮拉杆箱 }
+    since: 2004
+    tags: [travel]
+    prompt: a hard-shell plastic spinner suitcase with four swivel wheels and a telescoping metal handle pulled out, rolled by a traveler
+    fact: Four-wheel hard-shell spinner suitcases became common in the 2000s.
+  - id: neck-pillow
+    name: { en: Travel neck pillow, zh: U 型颈枕 }
+    since: 1990
+    tags: [travel]
+    prompt: a person asleep on a bench wearing a U-shaped inflatable travel neck pillow
+    fact: U-shaped travel pillows became an airport staple in the 1990s.
+  - id: ev-charger
+    name: { en: EV charging station, zh: 电动车充电桩 }
+    since: 2010
+    tags: [garage, street]
+    prompt: an electric-vehicle charging station with a small screen and a thick cable plugged into a period car
+    fact: Public EV chargers began appearing around 2010.
+  - id: supercar
+    name: { en: Scissor-door supercar, zh: 剪刀门超跑 }
+    since: 1990
+    tags: [garage, street]
+    prompt: a low, wide modern supercar with its scissor doors swung upward
+    fact: Low wedge-shaped supercars with scissor doors are a modern look.
+  - id: e-bike
+    name: { en: Electric bicycle, zh: 电动自行车 }
+    since: 2010
+    tags: [garage, street, beach]
+    prompt: an electric bicycle with a large battery pack on its frame and fat tires
+    fact: Fat-tire e-bikes with frame batteries are a 2010s design.
+  - id: inline-skates
+    name: { en: Inline skates, zh: 直排轮滑鞋 }
+    since: 1980
+    tags: [beach, street]
+    prompt: a woman skating on inline skates (wheels in a single straight line)
+    fact: Inline skates went mainstream in the 1980s; 1940s skates had 2x2 wheels.
+
+  # --- buildings / infrastructure --------------------------------------------
+  - id: atm
+    name: { en: ATM, zh: 自动取款机 }
+    since: 1969
+    tags: [travel, street, store]
+    prompt: a cash machine (ATM) built into the wall with a screen and keypad
+    fact: The first ATMs appeared in 1967-69.
+  - id: wifi-sign
+    name: { en: Wi-Fi sign, zh: Wi-Fi 标志 }
+    since: 1999
+    tags: [travel, food, store, school]
+    prompt: a wall sign with a large Wi-Fi symbol (a dot with three curved arcs)
+    fact: Wi-Fi was branded in 1999.
+  - id: charging-kiosk
+    name: { en: Phone-charging kiosk, zh: 手机充电站 }
+    since: 2010
+    tags: [travel, store]
+    prompt: a phone-charging kiosk with several dangling charging cables
+    fact: Public phone-charging kiosks arrived with smartphones.
+  - id: led-departure-board
+    name: { en: LED departure board, zh: LED 电子时刻表 }
+    since: 1990
+    tags: [travel]
+    prompt: a large glowing LED digital departure board with rows of bright dot-matrix text
+    fact: LED departure boards replaced hand-changed boards decades later.
+  - id: solar-panels
+    name: { en: Solar panels, zh: 太阳能板 }
+    since: 2000
+    tags: [garage, home, street]
+    prompt: a row of flat solar panels on a roof
+    fact: Rooftop solar became common in the 2000s.
+  - id: wind-turbine
+    name: { en: Wind turbine, zh: 风力发电机 }
+    since: 1980
+    tags: [garage, beach]
+    prompt: a tall white three-blade wind turbine on a hill in the distance
+    fact: Modern three-blade wind turbines date from the 1980s.
+  - id: dome-camera
+    name: { en: Dome security camera, zh: 半球监控摄像头 }
+    since: 1990
+    tags: [garage, store, travel]
+    prompt: a black dome-shaped security camera mounted under the roof edge
+    fact: Dome CCTV cameras spread in the 1990s.
+  - id: security-gates
+    name: { en: Anti-theft gates, zh: 防盗门禁柱 }
+    since: 1970
+    tags: [store]
+    prompt: two tall plastic anti-theft security gate pillars standing on either side of the entrance
+    fact: Electronic anti-theft gates arrived in the 1970s.
+  - id: self-checkout
+    name: { en: Self-checkout kiosk, zh: 自助收银机 }
+    since: 1992
+    tags: [store]
+    prompt: a self-checkout kiosk with a large glowing touchscreen and a handheld barcode scanner on a cable
+    fact: Self-checkout machines debuted in 1992.
+
+  # --- food & drink ------------------------------------------------------------
+  - id: bubble-tea
+    name: { en: Bubble tea, zh: 珍珠奶茶 }
+    since: 1988
+    tags: [store, street, food, school]
+    prompt: a clear plastic cup of bubble tea with dark tapioca pearls at the bottom and an extra-wide straw, held by a customer
+    fact: Bubble tea was invented in Taiwan in the 1980s.
+  - id: coffee-cup-lid
+    name: { en: To-go coffee cup, zh: 带盖纸咖啡杯 }
+    since: 1990
+    tags: [food, street, travel]
+    prompt: a disposable paper coffee cup with a plastic snap-on lid and a cardboard sleeve
+    fact: Snap-on lids and cardboard sleeves are 1980s-90s inventions.
+  - id: iced-coffee-cup
+    name: { en: Iced coffee cup, zh: 冰咖啡塑料杯 }
+    since: 1995
+    tags: [salon, food, store]
+    prompt: a clear plastic iced-coffee cup with a domed lid and a straw
+    fact: Domed plastic iced-coffee cups are a coffee-chain-era item.
+  - id: water-bottle
+    name: { en: Plastic water bottle, zh: 塑料矿泉水瓶 }
+    since: 1973
+    tags: [food, beach, school]
+    prompt: a crumpled clear plastic water bottle with a ribbed body
+    fact: PET plastic bottles were patented in 1973.
+  - id: microwave
+    name: { en: Microwave oven, zh: 微波炉 }
+    since: 1967
+    tags: [food, home]
+    prompt: a microwave oven with a glowing digital clock display
+    fact: Countertop microwaves reached homes in 1967.
+  - id: qr-tent
+    name: { en: QR code card, zh: 二维码台卡 }
+    since: 2010
+    tags: [food, store]
+    prompt: a table tent card printed with a large square QR code
+    fact: QR codes were invented in 1994 and became menus in the 2010s.
+  - id: service-robot
+    name: { en: Restaurant robot, zh: 送餐机器人 }
+    since: 2019
+    tags: [food]
+    prompt: a modern restaurant service robot (a tall slim robot with stacked tray shelves and a screen showing a cartoon face) carrying plates
+    fact: Tray-carrying restaurant robots spread around 2019.
+
+  # --- personal tech -------------------------------------------------------------
+  - id: smartphone
+    name: { en: Smartphone, zh: 智能手机 }
+    since: 2007
+    tags: [any]
+    prompt: a woman scrolling a smartphone with a glowing screen
+    fact: The touchscreen smartphone era began in 2007.
+  - id: laptop
+    name: { en: Laptop, zh: 笔记本电脑 }
+    since: 1990
+    tags: [food, school, travel, home]
+    prompt: an open thin laptop computer with a glowing screen
+    fact: Thin laptops are a 1990s-2000s invention.
+  - id: tablet
+    name: { en: Tablet, zh: 平板电脑 }
+    since: 2010
+    tags: [school, home, food, travel]
+    prompt: a person holding a thin tablet computer with a glowing screen
+    fact: Tablets went mainstream in 2010.
+  - id: wireless-earbuds
+    name: { en: Wireless earbuds, zh: 无线耳机 }
+    since: 2016
+    tags: [salon, street, travel]
+    prompt: a woman close to the camera with white wireless earbuds with short stems in both ears
+    fact: Stem-style wireless earbuds launched in 2016.
+  - id: vr-headset
+    name: { en: VR headset, zh: VR 头显 }
+    since: 2016
+    tags: [store, home, party]
+    prompt: a figure wearing a bulky white virtual-reality headset covering the eyes
+    fact: Consumer VR headsets arrived in 2016.
+  - id: ring-light
+    name: { en: Ring light, zh: 补光环灯 }
+    since: 2010
+    tags: [store, salon, home]
+    prompt: a large ring light on a tall tripod
+    fact: Ring lights became an influencer staple in the 2010s.
+  - id: drone
+    name: { en: Camera drone, zh: 无人机 }
+    since: 2013
+    tags: [beach, street, garage]
+    prompt: a four-rotor camera drone (quadcopter) hovering in the air
+    fact: Consumer camera drones took off in 2013.
+  - id: handheld-console
+    name: { en: Handheld game console, zh: 掌上游戏机 }
+    since: 2017
+    tags: [beach, home, travel]
+    prompt: a child playing a handheld game console with a wide screen and detachable controllers on both sides
+    fact: Hybrid handhelds with detachable controllers launched in 2017.
+  - id: flat-tv
+    name: { en: Flat-screen TV, zh: 超薄壁挂电视 }
+    since: 2005
+    tags: [home, food]
+    prompt: a huge ultra-thin flat-screen TV mounted on the wall
+    fact: Thin wall-mounted TVs became common in the 2000s.
+  - id: robot-vacuum
+    name: { en: Robot vacuum, zh: 扫地机器人 }
+    since: 2002
+    tags: [home]
+    prompt: a round disc-shaped robot vacuum cleaner on the floor
+    fact: Robot vacuums arrived in 2002.
+  - id: gaming-chair
+    name: { en: Gaming chair, zh: 电竞椅 }
+    since: 2006
+    tags: [home]
+    prompt: a racing-style gaming chair with a high winged backrest and bucket seat
+    fact: Racing-style gaming chairs are a 2000s design.
+  - id: game-controller
+    name: { en: Game controller, zh: 双摇杆游戏手柄 }
+    since: 1997
+    tags: [home]
+    prompt: a boy holding a modern video-game controller with two thumbsticks and handle grips
+    fact: Dual-thumbstick controllers date from 1997.
+  - id: wifi-router
+    name: { en: Wi-Fi router, zh: Wi-Fi 路由器 }
+    since: 2000
+    tags: [home, school]
+    prompt: a Wi-Fi router with four upright antennas and tiny glowing lights
+    fact: Home Wi-Fi routers spread in the 2000s.
+  - id: fidget-spinner
+    name: { en: Fidget spinner, zh: 指尖陀螺 }
+    since: 2017
+    tags: [home, school]
+    prompt: a girl spinning a three-lobed fidget spinner on her finger
+    fact: Fidget spinners were the craze of 2017.
+  - id: smartboard
+    name: { en: Interactive whiteboard, zh: 电子白板 }
+    since: 2000
+    tags: [school]
+    prompt: a large glowing interactive digital whiteboard screen mounted on the wall
+    fact: Interactive whiteboards entered classrooms in the 2000s.
+  - id: 3d-printer
+    name: { en: 3D printer, zh: 3D 打印机 }
+    since: 2009
+    tags: [school, home]
+    prompt: a boxy desktop 3D printer printing a small object
+    fact: Desktop 3D printers became affordable around 2009.
+  - id: puzzle-cube
+    name: { en: Puzzle cube, zh: 魔方 }
+    since: 1974
+    tags: [school, home, travel]
+    prompt: a 3x3 twisty puzzle cube in a child's hands
+    fact: The 3x3 puzzle cube was invented in 1974.
+  - id: light-up-sneakers
+    name: { en: Light-up sneakers, zh: 发光鞋 }
+    since: 1992
+    tags: [school, party]
+    prompt: a child wearing chunky sneakers with glowing light-up soles
+    fact: Light-up sneakers debuted in 1992.
+  - id: led-clock
+    name: { en: LED digital clock, zh: LED 数字钟 }
+    since: 1970
+    tags: [school, travel, food]
+    prompt: a wall clock with large glowing LED digital numbers
+    fact: LED digital clocks arrived in the 1970s.
+
+  # --- beach / fun -----------------------------------------------------------------
+  - id: unicorn-float
+    name: { en: Unicorn pool float, zh: 独角兽充气浮床 }
+    since: 2015
+    tags: [beach]
+    prompt: a giant inflatable unicorn pool float with a horn and a curly mane
+    fact: Giant unicorn floats were a 2015 summer craze.
+  - id: water-blaster
+    name: { en: Pump water blaster, zh: 大水枪 }
+    since: 1990
+    tags: [beach]
+    prompt: a boy holding a big chunky plastic pump-action water blaster with a large water tank on top
+    fact: Pump-action water blasters arrived in 1990.
+  - id: emoji-balloon
+    name: { en: Emoji foil balloon, zh: emoji 铝膜气球 }
+    since: 2010
+    tags: [beach, party, store]
+    prompt: a shiny foil balloon shaped like a round smiley emoji face with heart eyes
+    fact: Emoji were born in 1999; emoji balloons came much later.
+  - id: glow-sticks
+    name: { en: Glow sticks, zh: 荧光棒 }
+    since: 1971
+    tags: [party]
+    prompt: several people holding bright glowing glow sticks
+    fact: Glow sticks were patented in the 1970s.
+  - id: laser-beams
+    name: { en: Laser show, zh: 激光束 }
+    since: 1970
+    tags: [party]
+    prompt: sharp straight laser light beams fanning across the ceiling
+    fact: Laser light shows started in the 1970s.
+  - id: dj-controller
+    name: { en: DJ controller, zh: DJ 控制器 }
+    since: 2005
+    tags: [party]
+    prompt: a DJ controller with two round jog wheels and grids of glowing pads on a table
+    fact: Digital DJ controllers are a 2000s invention.
+  - id: boombox
+    name: { en: Boombox, zh: 肩扛录音机 }
+    since: 1976
+    tags: [party, street, beach]
+    prompt: a man carrying a large boombox with two big round speakers on his shoulder
+    fact: Boomboxes ruled the late 1970s and 80s.
+  - id: headset-mic
+    name: { en: Headset microphone, zh: 头戴麦克风 }
+    since: 1980
+    tags: [party, school]
+    prompt: a performer wearing a thin headset microphone curving along the cheek
+    fact: Thin headset microphones became stage gear in the 1980s.
+
+  # --- fashion / beauty ----------------------------------------------------------------
+  - id: foam-clogs
+    name: { en: Foam clogs, zh: 洞洞鞋 }
+    since: 2002
+    tags: [store, beach]
+    prompt: a display shelf of foam clogs with rows of round ventilation holes
+    fact: Foam clogs with holes launched in 2002.
+  - id: sheet-mask
+    name: { en: Sheet face mask, zh: 面膜 }
+    since: 2005
+    tags: [salon, home]
+    prompt: a woman wearing a white sheet face mask with cut-outs for the eyes and mouth
+    fact: Sheet masks went global in the 2000s.
+  - id: nail-lamp
+    name: { en: LED nail lamp, zh: 美甲光疗灯 }
+    since: 2005
+    tags: [salon]
+    prompt: a dome-shaped LED nail lamp with a woman's hand inside it
+    fact: UV/LED gel-nail lamps are a 2000s salon tool.
+  - id: mini-fan
+    name: { en: Handheld mini fan, zh: 手持小风扇 }
+    since: 2010
+    tags: [salon, street, travel, beach]
+    prompt: a small handheld battery-powered mini fan held up by a woman
+    fact: Rechargeable handheld fans are a 2010s gadget.

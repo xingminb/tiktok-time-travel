@@ -1,0 +1,33 @@
+# Pipeline settings. Swap models or sizes here; no code changes needed.
+
+paths:
+  content: content          # eras/, scenes/<era>/, objects.yaml
+  work: work                # generated candidates, QA results, review decisions (gitignored)
+  dist: dist                # exported levels + images, ready to upload (gitignored)
+
+image:
+  provider: gemini          # gemini | fake (offline placeholder images, for tests)
+  model: gemini-3-pro-image-preview
+  aspect_ratio: "3:4"
+  image_size: 2K            # set to null for models that do not accept it
+  candidates: 2             # images generated per scene in the first round
+  max_attempts: 4           # total images per scene before giving up and leaving it to review
+  concurrency: 4            # scenes processed in parallel
+
+qa:
+  model: gemini-2.5-flash   # vision model that finds the objects and draws boxes
+  min_confidence: 0.5       # below this an object counts as missing
+  min_box_width: 0.08       # boxes narrower than this fraction of the image get a "too small" flag
+  max_unexpected: 0         # unexpected modern-looking items allowed before a candidate fails
+
+# Rough USD per generated image, for the cost log and --budget. Check ai.google.dev/pricing.
+pricing:
+  gemini-3-pro-image-preview: 0.134
+  gemini-2.5-flash-image: 0.039
+  default: 0.134
+
+export:
+  width: 1536               # full image width in px (height follows 3:4)
+  thumb_width: 360
+  quality: 82               # webp quality
+  base_url: ""              # e.g. https://cdn.intellispeech.com ; empty = relative paths

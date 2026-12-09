@@ -1,0 +1,38 @@
+# Era definition. Everything era-specific lives here so the same pipeline
+# can produce 1990s, 1960s, ... levels by adding another file like this one.
+id: 1940s
+label: { en: "1940s America", zh: "1940 年代美国" }
+year_range: [1940, 1949]
+
+# Prepended to every scene prompt.
+style: >-
+  Authentic black-and-white documentary photograph taken in the United States in {year}.
+  Shot on 35mm Kodak Plus-X film, visible film grain, slight vignetting, realistic period
+  lighting. 3:4 vertical portrait composition for a phone screen: a tall frame with
+  interesting detail in the top, middle and bottom thirds.
+
+# Appended to every scene prompt.
+rules: >-
+  No logos, no brand names, no readable text on the modern objects. Shop signs must be
+  short and spelled correctly. Everything else must be strictly period-accurate
+  {era_label}: no window air conditioners, no modern street signs, and no other
+  modern-looking items besides the numbered ones.
+
+# Things that look modern-ish but existed in the era (or are too ambiguous in B&W).
+# Never use these as anachronisms; QA does not count them as unexpected items.
+ambiguous:
+  - card payment terminal (looks like an old telephone)
+  - over-ear headphones (existed in the 1940s)
+  - flip phone
+  - plastic shopping bag
+  - sunglasses
+  - plain sneakers
+  - shopping cart (invented 1937)
+  - skateboard
+  - frisbee
+  - metal beverage can (1935)
+  - credit card (too small)
+  - mirror ball (1920s)
+  - neon sign (common in the 1940s)
+  - traffic cone
+  - window air conditioner (existed, but reads as modern: avoid in scenes)

@@ -1,0 +1,24 @@
+id: 03-diner
+era: 1940s
+year: 1948
+title:
+  en: Diner lunch counter
+  zh: 餐馆柜台
+tags:
+- food
+setting: 'Inside an American roadside diner: a long counter with chrome stools, pie display cases, a soda
+  fountain, a short-order cook in a paper hat, a waitress in a 1940s uniform, customers in hats and suits,
+  a wall menu board, Venetian blinds.'
+objects:
+- id: laptop
+  where: on the counter in front of a man in a fedora, middle left
+- id: qr-tent
+  where: on the counter, bottom center
+- id: coffee-cup-lid
+  where: held by a customer, middle right
+- id: microwave
+  where: on the shelf behind the counter, top left
+- id: water-bottle
+  where: lying on the counter, bottom right
+- id: service-robot
+  where: carrying plates down the aisle, top right

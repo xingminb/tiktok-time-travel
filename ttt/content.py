@@ -1,0 +1,114 @@
+"""Load and validate the content library: eras, objects and scenes."""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from pathlib import Path
+
+import yaml
+
+
+@dataclass
+class Era:
+    id: str
+    label: dict
+    year_range: list
+    style: str
+    rules: str
+    ambiguous: list = field(default_factory=list)
+
+    @property
+    def end_year(self) -> int:
+        return int(self.year_range[1])
+
+
+@dataclass
+class Obj:
+    id: str
+    name: dict
+    since: int
+    tags: list
+    prompt: str
+    fact: str = ""
+
+
+@dataclass
+class SceneObject:
+    id: str
+    where: str = ""
+
+
+@dataclass
+class Scene:
+    id: str
+    era: str
+    year: int
+    title: dict
+    tags: list
+    setting: str
+    objects: list  # list[SceneObject]; empty -> planner picks
+    count: int = 6  # used only when objects are picked automatically
+
+
+class ContentError(ValueError):
+    pass
+
+
+def _load_yaml(path: Path):
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+class Library:
+    def __init__(self, root: Path):
+        self.root = Path(root)
+        self.eras: dict[str, Era] = {}
+        for p in sorted((self.root / "eras").glob("*.yaml")):
+            d = _load_yaml(p)
+            self.eras[d["id"]] = Era(**d)
+        self.objects: dict[str, Obj] = {}
+        for d in _load_yaml(self.root / "objects.yaml")["objects"]:
+            if d["id"] in self.objects:
+                raise ContentError(f"duplicate object id: {d['id']}")
+            self.objects[d["id"]] = Obj(**d)
+
+    def scenes(self, era_id: str) -> list[Scene]:
+        out = []
+        for p in sorted((self.root / "scenes" / era_id).glob("*.yaml")):
+            d = _load_yaml(p)
+            if d["id"] != p.stem:
+                raise ContentError(f"{p}: id '{d['id']}' must match the file name")
+            objs = [SceneObject(**o) for o in d.pop("objects", None) or []]
+            out.append(Scene(objects=objs, **d))
+        return out
+
+    def era(self, era_id: str) -> Era:
+        if era_id not in self.eras:
+            raise ContentError(f"unknown era '{era_id}'; have {sorted(self.eras)}")
+        return self.eras[era_id]
+
+    def validate(self, era_id: str) -> list[str]:
+        """Return a list of problems; empty means the era's content is consistent."""
+        era = self.era(era_id)
+        problems = []
+        seen_pinned: dict[str, str] = {}
+        for s in self.scenes(era_id):
+            if s.era != era_id:
+                problems.append(f"{s.id}: era is '{s.era}', expected '{era_id}'")
+            lo, hi = era.year_range
+            if not lo <= s.year <= hi:
+                problems.append(f"{s.id}: year {s.year} outside {era.year_range}")
+            n = len(s.objects) or s.count
+            if not 5 <= n <= 8:
+                problems.append(f"{s.id}: {n} objects; levels need 5-8")
+            for so in s.objects:
+                o = self.objects.get(so.id)
+                if o is None:
+                    problems.append(f"{s.id}: unknown object '{so.id}'")
+                    continue
+                if o.since <= era.end_year:
+                    problems.append(
+                        f"{s.id}: '{o.id}' existed by {o.since}, not an anachronism in {era_id}")
+                if so.id in seen_pinned:
+                    problems.append(f"{s.id}: '{so.id}' already used in {seen_pinned[so.id]}")
+                seen_pinned[so.id] = s.id
+        return problems

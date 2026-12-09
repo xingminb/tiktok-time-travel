@@ -1,0 +1,24 @@
+id: 02-department-store
+era: 1940s
+year: 1947
+title:
+  en: Department store
+  zh: 百货公司
+tags:
+- store
+setting: 'The ground floor of a grand American department store: marble columns, glass display counters,
+  hat and glove counters, saleswomen in fitted dresses, shoppers in 1940s coats and hats, a brass elevator
+  door, hanging pendant lights. Soft indoor light.'
+objects:
+- id: self-checkout
+  where: near a counter, middle left
+- id: vr-headset
+  where: worn by a store mannequin in a 1940s dress, center
+- id: bubble-tea
+  where: held by a woman in a 1940s hat, bottom right
+- id: ring-light
+  where: next to a display counter, middle right
+- id: foam-clogs
+  where: bottom left
+- id: security-gates
+  where: at the store entrance, top center

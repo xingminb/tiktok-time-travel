@@ -1,0 +1,24 @@
+id: 09-beauty-salon
+era: 1940s
+year: 1946
+title:
+  en: Beauty salon
+  zh: 美发沙龙
+tags:
+- salon
+setting: 'Inside an American beauty salon: a row of women seated under big chrome hood hair dryers, pin
+  curls and victory rolls, hairdressers in white smocks, large round mirrors, a manicure table, magazines,
+  glass jars of combs in disinfectant.'
+objects:
+- id: sheet-mask
+  where: reclining in a chair, middle left
+- id: nail-lamp
+  where: on the manicure table, bottom center
+- id: smartphone
+  where: seated under a hood dryer, center
+- id: wireless-earbuds
+  where: bottom right
+- id: iced-coffee-cup
+  where: on a side table, bottom left
+- id: mini-fan
+  where: a waiting customer, top right

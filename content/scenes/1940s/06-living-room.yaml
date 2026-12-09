@@ -1,0 +1,24 @@
+id: 06-living-room
+era: 1940s
+year: 1945
+title:
+  en: Christmas living room
+  zh: 圣诞客厅
+tags:
+- home
+setting: 'An American family living room on Christmas evening: a decorated tree with tinsel, a floor-standing
+  wooden console radio, a fireplace with stockings, a floral sofa and armchair, framed family photos,
+  a returning soldier in uniform hugging his mother, kids in pajamas on the rug. Flash photography.'
+objects:
+- id: flat-tv
+  where: above the fireplace, top center
+- id: robot-vacuum
+  where: on the rug, bottom left
+- id: gaming-chair
+  where: in the corner, middle right
+- id: game-controller
+  where: bottom center
+- id: wifi-router
+  where: on a side table, middle left
+- id: fidget-spinner
+  where: bottom right

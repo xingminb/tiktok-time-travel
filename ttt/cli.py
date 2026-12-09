@@ -1,0 +1,175 @@
+"""Command line: python -m ttt <command> --era 1940s
+
+  validate   check the content library for mistakes
+  plan       assign objects to scenes and write the prompts (no API calls)
+  run        generate + QA until each scene has a passing candidate
+  status     table of every scene's state
+  review     open the local review UI
+  export     write approved levels to dist/
+  models     list the models your API key can use
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+import yaml
+
+from .content import Library
+from .planner import build_plan, save_plan
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_cfg(path: Path) -> dict:
+    with open(path, encoding="utf-8") as f:
+        return yaml.safe_load(f)
+
+
+def cmd_validate(cfg, args):
+    lib = Library(ROOT / cfg["paths"]["content"])
+    eras = [args.era] if args.era else sorted(lib.eras)
+    bad = 0
+    for era in eras:
+        problems = lib.validate(era)
+        n = len(lib.scenes(era))
+        if problems:
+            bad += len(problems)
+            print(f"{era}: {n} scenes, {len(problems)} problem(s)")
+            for p in problems:
+                print(f"  - {p}")
+        else:
+            print(f"{era}: {n} scenes OK")
+    print(f"objects in library: {len(lib.objects)}")
+    return 1 if bad else 0
+
+
+def cmd_plan(cfg, args):
+    lib = Library(ROOT / cfg["paths"]["content"])
+    work = ROOT / cfg["paths"]["work"]
+    plan = build_plan(lib, args.era, work, replan=args.replan)
+    path = save_plan(work, args.era, plan)
+    for sid, e in plan["scenes"].items():
+        print(f"{sid}: {', '.join(a['id'] for a in e['objects'])}")
+        if args.show:
+            print("\n" + e["prompt"] + "\n" + "-" * 72)
+    print(f"\nplan saved to {path.relative_to(ROOT)}")
+    return 0
+
+
+def cmd_run(cfg, args):
+    from .runner import Runner
+    lib = Library(ROOT / cfg["paths"]["content"])
+    problems = lib.validate(args.era)
+    if problems:
+        print("content has problems; run `validate` first:\n  " + "\n  ".join(problems))
+        return 1
+    if args.model:
+        cfg["image"]["model"] = args.model
+    if args.candidates:
+        cfg["image"]["candidates"] = args.candidates
+    if args.max_attempts:
+        cfg["image"]["max_attempts"] = args.max_attempts
+    r = Runner(cfg, ROOT, provider=args.provider, budget=args.budget)
+    print(f"era {args.era} · image model {r.provider.image_model} · QA model {r.provider.qa_model}"
+          + (f" · budget ${args.budget}" if args.budget is not None else ""))
+    results = r.run(args.era, only=args.scene, force=args.force)
+    print()
+    for res in results:
+        print(f"{res['scene']:<24} {res['result']:<14} {res.get('candidates', '')}")
+    print(f"\nspent this run: ${r.budget.spent:.2f}")
+    return 0
+
+
+def cmd_status(cfg, args):
+    from .runner import best_candidate, candidates, load_review
+    lib = Library(ROOT / cfg["paths"]["content"])
+    work = ROOT / cfg["paths"]["work"]
+    plan = build_plan(lib, args.era, work)
+    print(f"{'scene':<24} {'review':<10} {'cands':>5}  best")
+    for sid, e in plan["scenes"].items():
+        sdir = work / args.era / sid
+        rv = load_review(sdir)
+        best = best_candidate(sdir, e["prompt_hash"])
+        b = (f"{best['file']} {best['qa']['found']}/{best['qa']['total']} score {best['qa']['score']}"
+             f"{' PASS' if best['qa']['passed'] else ''}") if best else "-"
+        print(f"{sid:<24} {rv['status']:<10} {len(candidates(sdir)):>5}  {b}")
+    costs = work / "costs.jsonl"
+    if costs.exists():
+        total = sum(json.loads(l).get("cost", 0) for l in costs.read_text().splitlines() if l.strip())
+        print(f"\ntotal image spend so far: ${total:.2f}")
+    return 0
+
+
+def cmd_review(cfg, args):
+    from .review import serve
+    serve(cfg, ROOT, host=args.host, port=args.port)
+    return 0
+
+
+def cmd_export(cfg, args):
+    from .export import export_era
+    res = export_era(cfg, ROOT, args.era)
+    print(f"\nexported {len(res['exported'])} level(s); manifest: {res['manifest']}")
+    for sid, st in res["skipped"]:
+        print(f"  skipped {sid} ({st})")
+    return 0
+
+
+def cmd_models(cfg, args):
+    from .providers import GeminiProvider
+    for m in GeminiProvider(cfg["image"]["model"], cfg["qa"]["model"]).list_models():
+        name = m["name"].removeprefix("models/")
+        if args.all or "image" in name or "flash" in name or "pro" in name:
+            print(f"{name:<45} {', '.join(m.get('supportedGenerationMethods', []))}")
+    return 0
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="ttt", description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--config", default=str(ROOT / "pipeline.yaml"))
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    p = sub.add_parser("validate"); p.add_argument("--era")
+    p = sub.add_parser("plan"); p.add_argument("--era", required=True)
+    p.add_argument("--show", action="store_true", help="print the full prompts")
+    p.add_argument("--replan", action="store_true", help="forget earlier auto assignments")
+    p = sub.add_parser("run"); p.add_argument("--era", required=True)
+    p.add_argument("--scene", action="append", help="only this scene (repeatable)")
+    p.add_argument("--provider", choices=["gemini", "fake"])
+    p.add_argument("--model", help="override image model")
+    p.add_argument("--candidates", type=int); p.add_argument("--max-attempts", type=int)
+    p.add_argument("--budget", type=float, help="stop generating once this many USD are spent")
+    p.add_argument("--force", action="store_true", help="also rerun approved/rejected scenes")
+    p = sub.add_parser("status"); p.add_argument("--era", required=True)
+    p = sub.add_parser("review"); p.add_argument("--host", default="127.0.0.1")
+    p.add_argument("--port", type=int, default=8765)
+    p = sub.add_parser("export"); p.add_argument("--era", required=True)
+    p = sub.add_parser("models"); p.add_argument("--all", action="store_true")
+
+    args = ap.parse_args(argv)
+    cfg = load_cfg(Path(args.config))
+    from .content import ContentError
+    from .export import ExportError
+    from .providers import ProviderError
+    try:
+        return _dispatch(cfg, args)
+    except (ProviderError, ContentError, ExportError, ValueError) as e:
+        msg = str(e)
+        if "API_KEY_INVALID" in msg or "API key not valid" in msg:
+            msg = ("Gemini API key missing or invalid. Set GEMINI_API_KEY, or add it as a network "
+                   "secret for generativelanguage.googleapis.com (header x-goog-api-key).")
+        print(f"error: {msg}", file=sys.stderr)
+        return 2
+
+
+def _dispatch(cfg, args) -> int:
+    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "status": cmd_status,
+            "review": cmd_review, "export": cmd_export, "models": cmd_models}[args.cmd](cfg, args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

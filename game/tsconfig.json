@@ -1,0 +1,7 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./temp/tsconfig.cocos.json",
+  "compilerOptions": {
+    "strict": false
+  }
+}

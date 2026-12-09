@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "08-gas-station",
+  "era": "1940s",
+  "year": 1947,
+  "title": {
+    "en": "Gas station",
+    "zh": "加油站"
+  },
+  "image": {
+    "src": "levels/1940s/img/08-gas-station",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "ev-charger",
+      "name": {
+        "en": "EV charging station",
+        "zh": "电动车充电桩"
+      },
+      "fact": "Public EV chargers began appearing around 2010.",
+      "since": 2010,
+      "box": [
+        0.03,
+        0.665,
+        0.272,
+        0.319
+      ]
+    },
+    {
+      "id": "solar-panels",
+      "name": {
+        "en": "Solar panels",
+        "zh": "太阳能板"
+      },
+      "fact": "Rooftop solar became common in the 2000s.",
+      "since": 2000,
+      "box": [
+        0.068,
+        0.267,
+        0.371,
+        0.06
+      ]
+    },
+    {
+      "id": "wind-turbine",
+      "name": {
+        "en": "Wind turbine",
+        "zh": "风力发电机"
+      },
+      "fact": "Modern three-blade wind turbines date from the 1980s.",
+      "since": 1980,
+      "box": [
+        0.682,
+        0.078,
+        0.221,
+        0.345
+      ]
+    },
+    {
+      "id": "supercar",
+      "name": {
+        "en": "Scissor-door supercar",
+        "zh": "剪刀门超跑"
+      },
+      "fact": "Low wedge-shaped supercars with scissor doors are a modern look.",
+      "since": 1990,
+      "box": [
+        0.538,
+        0.538,
+        0.359,
+        0.187
+      ]
+    },
+    {
+      "id": "e-bike",
+      "name": {
+        "en": "Electric bicycle",
+        "zh": "电动自行车"
+      },
+      "fact": "Fat-tire e-bikes with frame batteries are a 2010s design.",
+      "since": 2010,
+      "box": [
+        0.727,
+        0.727,
+        0.273,
+        0.219
+      ]
+    },
+    {
+      "id": "dome-camera",
+      "name": {
+        "en": "Dome security camera",
+        "zh": "半球监控摄像头"
+      },
+      "fact": "Dome CCTV cameras spread in the 1990s.",
+      "since": 1990,
+      "box": [
+        0.102,
+        0.154,
+        0.091,
+        0.07
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "35589ff08f43"
+  }
+}

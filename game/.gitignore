@@ -1,0 +1,10 @@
+# Cocos Creator generated
+library/
+temp/
+local/
+build/
+profiles/
+native/
+# tooling
+node_modules/
+.test-build/

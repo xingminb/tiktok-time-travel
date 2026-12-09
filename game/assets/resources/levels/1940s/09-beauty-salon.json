@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "09-beauty-salon",
+  "era": "1940s",
+  "year": 1946,
+  "title": {
+    "en": "Beauty salon",
+    "zh": "美发沙龙"
+  },
+  "image": {
+    "src": "levels/1940s/img/09-beauty-salon",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "sheet-mask",
+      "name": {
+        "en": "Sheet face mask",
+        "zh": "面膜"
+      },
+      "fact": "Sheet masks went global in the 2000s.",
+      "since": 2005,
+      "box": [
+        0.143,
+        0.33,
+        0.076,
+        0.07
+      ]
+    },
+    {
+      "id": "nail-lamp",
+      "name": {
+        "en": "LED nail lamp",
+        "zh": "美甲光疗灯"
+      },
+      "fact": "UV/LED gel-nail lamps are a 2000s salon tool.",
+      "since": 2005,
+      "box": [
+        0.412,
+        0.684,
+        0.223,
+        0.107
+      ]
+    },
+    {
+      "id": "smartphone",
+      "name": {
+        "en": "Smartphone",
+        "zh": "智能手机"
+      },
+      "fact": "The touchscreen smartphone era began in 2007.",
+      "since": 2007,
+      "box": [
+        0.55,
+        0.43,
+        0.048,
+        0.028
+      ]
+    },
+    {
+      "id": "wireless-earbuds",
+      "name": {
+        "en": "Wireless earbuds",
+        "zh": "无线耳机"
+      },
+      "fact": "Stem-style wireless earbuds launched in 2016.",
+      "since": 2016,
+      "box": [
+        0.766,
+        0.782,
+        0.038,
+        0.052
+      ]
+    },
+    {
+      "id": "iced-coffee-cup",
+      "name": {
+        "en": "Iced coffee cup",
+        "zh": "冰咖啡塑料杯"
+      },
+      "fact": "Domed plastic iced-coffee cups are a coffee-chain-era item.",
+      "since": 1995,
+      "box": [
+        0.117,
+        0.737,
+        0.118,
+        0.143
+      ]
+    },
+    {
+      "id": "mini-fan",
+      "name": {
+        "en": "Handheld mini fan",
+        "zh": "手持小风扇"
+      },
+      "fact": "Rechargeable handheld fans are a 2010s gadget.",
+      "since": 2010,
+      "box": [
+        0.856,
+        0.296,
+        0.048,
+        0.081
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-004.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "f3ac02589e97"
+  }
+}

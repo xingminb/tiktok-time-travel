@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "07-classroom",
+  "era": "1940s",
+  "year": 1949,
+  "title": {
+    "en": "Classroom",
+    "zh": "教室"
+  },
+  "image": {
+    "src": "levels/1940s/img/07-classroom",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "smartboard",
+      "name": {
+        "en": "Interactive whiteboard",
+        "zh": "电子白板"
+      },
+      "fact": "Interactive whiteboards entered classrooms in the 2000s.",
+      "since": 2000,
+      "box": [
+        0.222,
+        0.198,
+        0.189,
+        0.233
+      ]
+    },
+    {
+      "id": "3d-printer",
+      "name": {
+        "en": "3D printer",
+        "zh": "3D 打印机"
+      },
+      "fact": "Desktop 3D printers became affordable around 2009.",
+      "since": 2009,
+      "box": [
+        0.54,
+        0.327,
+        0.137,
+        0.157
+      ]
+    },
+    {
+      "id": "puzzle-cube",
+      "name": {
+        "en": "Puzzle cube",
+        "zh": "魔方"
+      },
+      "fact": "The 3x3 puzzle cube was invented in 1974.",
+      "since": 1974,
+      "box": [
+        0.738,
+        0.715,
+        0.075,
+        0.054
+      ]
+    },
+    {
+      "id": "tablet",
+      "name": {
+        "en": "Tablet",
+        "zh": "平板电脑"
+      },
+      "fact": "Tablets went mainstream in 2010.",
+      "since": 2010,
+      "box": [
+        0.166,
+        0.657,
+        0.157,
+        0.097
+      ]
+    },
+    {
+      "id": "light-up-sneakers",
+      "name": {
+        "en": "Light-up sneakers",
+        "zh": "发光鞋"
+      },
+      "fact": "Light-up sneakers debuted in 1992.",
+      "since": 1992,
+      "box": [
+        0.545,
+        0.746,
+        0.101,
+        0.046
+      ]
+    },
+    {
+      "id": "led-clock",
+      "name": {
+        "en": "LED digital clock",
+        "zh": "LED 数字钟"
+      },
+      "fact": "LED digital clocks arrived in the 1970s.",
+      "since": 1970,
+      "box": [
+        0.742,
+        0.116,
+        0.136,
+        0.049
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "4744233410ad"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "05-boardwalk",
+  "era": "1940s",
+  "year": 1941,
+  "title": {
+    "en": "Beach boardwalk",
+    "zh": "海滩栈道"
+  },
+  "image": {
+    "src": "levels/1940s/img/05-boardwalk",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "drone",
+      "name": {
+        "en": "Camera drone",
+        "zh": "无人机"
+      },
+      "fact": "Consumer camera drones took off in 2013.",
+      "since": 2013,
+      "box": [
+        0.572,
+        0.072,
+        0.331,
+        0.065
+      ]
+    },
+    {
+      "id": "unicorn-float",
+      "name": {
+        "en": "Unicorn pool float",
+        "zh": "独角兽充气浮床"
+      },
+      "fact": "Giant unicorn floats were a 2015 summer craze.",
+      "since": 2015,
+      "box": [
+        0.006,
+        0.651,
+        0.429,
+        0.295
+      ]
+    },
+    {
+      "id": "water-blaster",
+      "name": {
+        "en": "Pump water blaster",
+        "zh": "大水枪"
+      },
+      "fact": "Pump-action water blasters arrived in 1990.",
+      "since": 1990,
+      "box": [
+        0.463,
+        0.507,
+        0.207,
+        0.067
+      ]
+    },
+    {
+      "id": "emoji-balloon",
+      "name": {
+        "en": "Emoji foil balloon",
+        "zh": "emoji 铝膜气球"
+      },
+      "fact": "Emoji were born in 1999; emoji balloons came much later.",
+      "since": 2010,
+      "box": [
+        0.748,
+        0.348,
+        0.174,
+        0.135
+      ]
+    },
+    {
+      "id": "inline-skates",
+      "name": {
+        "en": "Inline skates",
+        "zh": "直排轮滑鞋"
+      },
+      "fact": "Inline skates went mainstream in the 1980s; 1940s skates had 2x2 wheels.",
+      "since": 1980,
+      "box": [
+        0.032,
+        0.313,
+        0.105,
+        0.042
+      ]
+    },
+    {
+      "id": "handheld-console",
+      "name": {
+        "en": "Handheld game console",
+        "zh": "掌上游戏机"
+      },
+      "fact": "Hybrid handhelds with detachable controllers launched in 2017.",
+      "since": 2017,
+      "box": [
+        0.723,
+        0.811,
+        0.124,
+        0.067
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "cf53cd4231fa"
+  }
+}

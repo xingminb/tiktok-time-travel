@@ -134,8 +134,11 @@ def cmd_review(cfg, args):
 
 
 def cmd_export(cfg, args):
-    from .export import export_era
-    res = export_era(cfg, ROOT, args.era)
+    from .export import export_cocos, export_era
+    if args.cocos:
+        res = export_cocos(cfg, ROOT, args.era, Path(args.cocos), include_passing=args.include_passing)
+    else:
+        res = export_era(cfg, ROOT, args.era, include_passing=args.include_passing)
     print(f"\nexported {len(res['exported'])} level(s); manifest: {res['manifest']}")
     for sid, st in res["skipped"]:
         print(f"  skipped {sid} ({st})")
@@ -180,6 +183,10 @@ def main(argv=None) -> int:
     p = sub.add_parser("review"); p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
     p = sub.add_parser("export"); p.add_argument("--era", required=True)
+    p.add_argument("--cocos", metavar="DIR",
+                   help="write into a Cocos project, e.g. game/assets/resources/levels")
+    p.add_argument("--include-passing", action="store_true",
+                   help="also export unreviewed scenes with a QA-passing image (for playtesting)")
     p = sub.add_parser("models"); p.add_argument("--all", action="store_true")
 
     args = ap.parse_args(argv)

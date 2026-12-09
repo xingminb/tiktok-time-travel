@@ -1,0 +1,483 @@
+import {
+    _decorator, Color, Component, EventMouse, EventTouch, Graphics, ImageAsset, JsonAsset, Label,
+    Layers, Mask, Node, resources, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
+} from 'cc';
+import { GameSession, TapResult } from './core/session';
+import { PhotoViewport } from './core/viewport';
+import { Progress } from './core/progress';
+import { Level, LevelObject, Manifest, ManifestLevel, playlist, text } from './core/types';
+
+const { ccclass, property } = _decorator;
+
+// ---------------------------------------------------------------------------------------------
+// Look & copy
+// ---------------------------------------------------------------------------------------------
+
+const C = {
+    paper: hex('#f3ede2'), ink: hex('#1f1b16'), muted: hex('#7a7165'), card: hex('#fffaf1'),
+    accent: hex('#c2410c'), good: hex('#16a34a'), bad: hex('#dc2626'), hint: hex('#f59e0b'),
+    dim: new Color(0, 0, 0, 150), photoBg: hex('#2a2622'), white: hex('#ffffff'),
+};
+
+const STR: Record<string, Record<string, string>> = {
+    en: {
+        level: 'Level', found: 'Found', hint: 'Hint', fit: 'Fit', next: 'Next level', retry: 'Try again',
+        won: 'You found them all!', lost: 'Out of hearts', replay: 'Play again', done: 'All levels done!',
+        noLevels: 'No levels found.\nRun the pipeline export into\nassets/resources/levels', already: 'Already found',
+        trap: 'That one really existed back then!', miss: 'Nothing out of place there', lang: '中文',
+        stars: 'Total stars',
+    },
+    zh: {
+        level: '关卡', found: '已找到', hint: '提示', fit: '还原', next: '下一关', retry: '再试一次',
+        won: '全部找到了！', lost: '机会用完了', replay: '重新玩', done: '全部通关！',
+        noLevels: '没有找到关卡。\n请先用流水线导出到\nassets/resources/levels', already: '已经找到过了',
+        trap: '这个在那个年代真的有哦！', miss: '这里没有穿越物品', lang: 'EN',
+        stars: '总星数',
+    },
+};
+
+const TOP = 150; // top bar height
+const BOTTOM = 250; // bottom bar height
+const TAP_SLOP = 14; // px of movement before a touch counts as a drag
+
+function touchId(e: EventTouch): number {
+    return e.getID() ?? 0;
+}
+
+function hex(h: string): Color {
+    return new Color().fromHEX(h);
+}
+
+/** Every node made in code must be on the UI_2D layer to be seen by the Canvas camera. */
+function mk(name: string, parent: Node, w = 0, h = 0, x = 0, y = 0): Node {
+    const n = new Node(name);
+    n.layer = Layers.Enum.UI_2D;
+    n.addComponent(UITransform).setContentSize(w, h);
+    n.setPosition(x, y);
+    parent.addChild(n);
+    return n;
+}
+
+function fillRect(n: Node, color: Color, radius = 0): Graphics {
+    const ui = n.getComponent(UITransform)!;
+    const g = n.getComponent(Graphics) ?? n.addComponent(Graphics);
+    g.clear();
+    g.fillColor = color;
+    g.roundRect(-ui.width / 2, -ui.height / 2, ui.width, ui.height, radius);
+    g.fill();
+    return g;
+}
+
+function mkLabel(parent: Node, s: string, size: number, color: Color, w = 0, x = 0, y = 0,
+    align: 'left' | 'center' | 'right' = 'center'): Label {
+    const n = mk('label', parent, w, size * 1.4, x, y);
+    const l = n.addComponent(Label);
+    l.string = s;
+    l.fontSize = size;
+    l.lineHeight = size * 1.3;
+    l.color = color;
+    l.horizontalAlign = align === 'left' ? Label.HorizontalAlign.LEFT
+        : align === 'right' ? Label.HorizontalAlign.RIGHT : Label.HorizontalAlign.CENTER;
+    l.verticalAlign = Label.VerticalAlign.CENTER;
+    if (w > 0) {
+        l.overflow = Label.Overflow.RESIZE_HEIGHT;
+        l.enableWrapText = true;
+    }
+    return l;
+}
+
+function mkButton(parent: Node, s: string, w: number, h: number, x: number, y: number,
+    bg: Color, fg: Color, onClick: () => void): Label {
+    const n = mk('button', parent, w, h, x, y);
+    fillRect(n, bg, h / 2);
+    const l = mkLabel(n, s, Math.round(h * 0.42), fg);
+    l.isBold = true;
+    n.on(Node.EventType.TOUCH_END, (e: EventTouch) => {
+        e.propagationStopped = true;
+        onClick();
+    });
+    n.on(Node.EventType.TOUCH_START, (e: EventTouch) => { e.propagationStopped = true; });
+    return l;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Game
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Attach to the Canvas node of an otherwise empty scene. Builds the whole UI in code and loads
+ * levels from assets/resources/levels (written by `python -m ttt export --cocos ...`).
+ */
+@ccclass('Game')
+export class Game extends Component {
+    @property({ tooltip: 'Hearts per level' }) hearts = 3;
+    @property({ tooltip: 'Hints per level' }) hints = 3;
+    @property({ tooltip: 'Maximum zoom, as a multiple of the fitted size' }) maxZoom = 4;
+    @property({ tooltip: 'resources path of the level manifest' }) manifestPath = 'levels/manifest';
+
+    private W = 720;
+    private H = 1280;
+    private lang = 'en';
+    private progress!: Progress;
+    private levels: ManifestLevel[] = [];
+    private index = 0;
+
+    private session: GameSession | null = null;
+    private level: Level | null = null;
+    private vp: PhotoViewport | null = null;
+
+    // nodes
+    private viewport!: Node;
+    private photo: Node | null = null;
+    private markers: Graphics | null = null;
+    private overlay: Node | null = null;
+    private titleLabel!: Label;
+    private levelLabel!: Label;
+    private heartsLabel!: Label;
+    private countLabel!: Label;
+    private listLabel!: Label;
+    private hintLabel!: Label;
+    private langLabel!: Label;
+    private toastNode: Node | null = null;
+
+    // input
+    private touches = new Map<number, Vec2>();
+    private moved = 0;
+    private pinchDist = 0;
+    private pinched = false;
+
+    onLoad() {
+        const ui = this.node.getComponent(UITransform)!;
+        this.W = ui.width;
+        this.H = ui.height;
+        this.progress = new Progress(sys.localStorage);
+        this.lang = this.progress.data.lang ?? (sys.languageCode.startsWith('zh') ? 'zh' : 'en');
+        this.buildChrome();
+        this.loadManifest();
+    }
+
+    private t(key: string): string {
+        return STR[this.lang]?.[key] ?? STR.en[key] ?? key;
+    }
+
+    // -- static layout -----------------------------------------------------------------------
+
+    private buildChrome() {
+        const { W, H } = this;
+        const bg = mk('background', this.node, W, H);
+        fillRect(bg, C.paper);
+
+        const vh = H - TOP - BOTTOM;
+        this.viewport = mk('viewport', this.node, W, vh, 0, (BOTTOM - TOP) / 2);
+        const mask = this.viewport.addComponent(Mask);
+        mask.type = Mask.Type.GRAPHICS_RECT;
+        const vbg = mk('viewport-bg', this.viewport, W, vh);
+        fillRect(vbg, C.photoBg);
+        this.bindInput();
+
+        // top bar
+        const top = H / 2 - TOP / 2;
+        this.levelLabel = mkLabel(this.node, '', 24, C.muted, W - 260, -W / 2 + 30 + (W - 260) / 2, top + 30, 'left');
+        this.titleLabel = mkLabel(this.node, '', 34, C.ink, W - 260, -W / 2 + 30 + (W - 260) / 2, top - 14, 'left');
+        this.titleLabel.isBold = true;
+        this.heartsLabel = mkLabel(this.node, '', 38, C.bad, 200, W / 2 - 130, top + 26, 'right');
+        this.countLabel = mkLabel(this.node, '', 26, C.ink, 200, W / 2 - 130, top - 22, 'right');
+
+        // bottom bar
+        const bottom = -H / 2 + BOTTOM / 2;
+        this.listLabel = mkLabel(this.node, '', 24, C.ink, W - 60, 0, bottom + 62);
+        this.hintLabel = mkButton(this.node, '', 200, 72, -W / 2 + 140, bottom - 50, C.hint, C.ink, () => this.useHint());
+        mkButton(this.node, this.t('fit'), 150, 72, 0, bottom - 50, C.card, C.ink, () => this.fitView());
+        this.langLabel = mkButton(this.node, this.t('lang'), 150, 72, W / 2 - 115, bottom - 50, C.card, C.ink,
+            () => this.toggleLang());
+    }
+
+    private bindInput() {
+        const v = this.viewport;
+        v.on(Node.EventType.TOUCH_START, (e: EventTouch) => {
+            this.touches.set(touchId(e), this.local(e.getUILocation()));
+            if (this.touches.size === 1) {
+                this.moved = 0;
+                this.pinched = false;
+            }
+            this.pinchDist = 0;
+        });
+        v.on(Node.EventType.TOUCH_MOVE, (e: EventTouch) => this.onTouchMove(e));
+        const end = (e: EventTouch, cancelled: boolean) => {
+            const p = this.local(e.getUILocation());
+            const wasSingle = this.touches.size === 1;
+            this.touches.delete(touchId(e));
+            this.pinchDist = 0;
+            if (!cancelled && wasSingle && !this.pinched && this.moved < TAP_SLOP) this.onTap(p);
+        };
+        v.on(Node.EventType.TOUCH_END, (e: EventTouch) => end(e, false));
+        v.on(Node.EventType.TOUCH_CANCEL, (e: EventTouch) => end(e, true));
+        v.on(Node.EventType.MOUSE_WHEEL, (e: EventMouse) => {
+            if (!this.vp) return;
+            const p = this.local(e.getUILocation());
+            this.vp.zoomAt(p.x, p.y, e.getScrollY() > 0 ? 1.12 : 1 / 1.12);
+            this.applyView();
+        });
+    }
+
+    private local(ui: Vec2): Vec2 {
+        const p = this.viewport.getComponent(UITransform)!.convertToNodeSpaceAR(new Vec3(ui.x, ui.y, 0));
+        return new Vec2(p.x, p.y);
+    }
+
+    private onTouchMove(e: EventTouch) {
+        if (!this.vp) return;
+        const p = this.local(e.getUILocation());
+        const prev = this.touches.get(touchId(e));
+        this.touches.set(touchId(e), p);
+        if (this.touches.size >= 2) {
+            const [a, b] = [...this.touches.values()];
+            const d = Vec2.distance(a, b);
+            if (this.pinchDist > 0) {
+                this.vp.zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, d / this.pinchDist);
+                this.applyView();
+            }
+            this.pinchDist = d;
+            this.pinched = true;
+            return;
+        }
+        if (prev) {
+            const dx = p.x - prev.x;
+            const dy = p.y - prev.y;
+            this.moved += Math.abs(dx) + Math.abs(dy);
+            if (this.moved >= TAP_SLOP) {
+                this.vp.pan(dx, dy);
+                this.applyView();
+            }
+        }
+    }
+
+    // -- loading -------------------------------------------------------------------------------
+
+    private loadManifest() {
+        resources.load(this.manifestPath, JsonAsset, (err, asset) => {
+            if (err || !asset?.json) {
+                console.error('[Game] manifest', err);
+                return this.showMessage(this.t('noLevels'));
+            }
+            this.levels = playlist(asset.json as Manifest);
+            if (!this.levels.length) return this.showMessage(this.t('noLevels'));
+            this.startLevel(this.progress.resumeIndex(this.levels.map((l) => l.id)));
+        });
+    }
+
+    private startLevel(index: number) {
+        this.index = index;
+        this.closeOverlay();
+        const entry = this.levels[index];
+        this.progress.data.current = entry.id;
+        this.progress.save();
+        resources.load(entry.path, JsonAsset, (err, asset) => {
+            if (err || !asset?.json) {
+                console.error('[Game] level', entry.path, err);
+                return this.showMessage(`${entry.id}: ${err?.message ?? 'missing'}`);
+            }
+            const level = asset.json as Level;
+            resources.load(level.image.src, ImageAsset, (err2, img) => {
+                if (err2 || !img) {
+                    console.error('[Game] image', level.image.src, err2);
+                    return this.showMessage(`${level.image.src}: ${err2?.message ?? 'missing'}`);
+                }
+                this.setupLevel(level, SpriteFrame.createWithImage(img));
+            });
+        });
+    }
+
+    private setupLevel(level: Level, frame: SpriteFrame) {
+        this.level = level;
+        this.session = new GameSession(level, { hearts: this.hearts, hints: this.hints });
+        this.photo?.destroy();
+
+        const { width: iw, height: ih } = level.image;
+        this.photo = mk('photo', this.viewport, iw, ih);
+        const sprite = this.photo.addComponent(Sprite);
+        sprite.sizeMode = Sprite.SizeMode.CUSTOM;
+        sprite.spriteFrame = frame;
+        this.photo.getComponent(UITransform)!.setContentSize(iw, ih);
+        this.markers = mk('markers', this.photo, iw, ih).addComponent(Graphics);
+
+        const vt = this.viewport.getComponent(UITransform)!;
+        this.vp = new PhotoViewport(vt.width, vt.height, iw, ih, this.maxZoom);
+        this.applyView();
+        this.refreshHud();
+    }
+
+    // -- view ----------------------------------------------------------------------------------
+
+    private applyView() {
+        if (!this.photo || !this.vp) return;
+        this.photo.setPosition(this.vp.x, this.vp.y);
+        this.photo.setScale(this.vp.scale, this.vp.scale, 1);
+    }
+
+    private fitView() {
+        if (!this.vp) return;
+        this.vp.reset();
+        this.applyView();
+    }
+
+    // -- play ----------------------------------------------------------------------------------
+
+    private onTap(p: Vec2) {
+        if (!this.session || !this.vp || this.overlay) return;
+        const { u, v } = this.vp.toUV(p.x, p.y);
+        const r: TapResult = this.session.tap(u, v);
+        switch (r.kind) {
+            case 'found':
+                this.drawFound(r.object);
+                this.toast(`✓ ${text(r.object.name, this.lang)}`, r.object.fact);
+                break;
+            case 'already':
+                this.toast(this.t('already'), text(r.object.name, this.lang));
+                break;
+            case 'trap':
+                this.missMark(p);
+                this.toast(this.t('trap'), text(r.object.name, this.lang));
+                break;
+            case 'miss':
+                this.missMark(p);
+                this.toast(this.t('miss'));
+                break;
+            default:
+                return;
+        }
+        this.refreshHud();
+        if (this.session.status === 'won') this.scheduleOnce(() => this.finish(true), 0.8);
+        if (this.session.status === 'lost') this.scheduleOnce(() => this.finish(false), 0.6);
+    }
+
+    private objectCircle(o: LevelObject) {
+        const { width: iw, height: ih } = this.level!.image;
+        const [x, y, w, h] = o.box;
+        const c = PhotoViewport.uvToLocal(x + w / 2, y + h / 2, iw, ih);
+        return { x: c.x, y: c.y, r: Math.max(w * iw, h * ih) / 2 + 18 };
+    }
+
+    private drawFound(o: LevelObject) {
+        const g = this.markers!;
+        const { x, y, r } = this.objectCircle(o);
+        g.lineWidth = 12;
+        g.strokeColor = C.good;
+        g.circle(x, y, r);
+        g.stroke();
+    }
+
+    private missMark(p: Vec2) {
+        const n = mk('miss', this.viewport, 60, 60, p.x, p.y);
+        const g = n.addComponent(Graphics);
+        g.lineWidth = 8;
+        g.strokeColor = C.bad;
+        g.moveTo(-22, -22); g.lineTo(22, 22);
+        g.moveTo(-22, 22); g.lineTo(22, -22);
+        g.stroke();
+        const op = n.addComponent(UIOpacity);
+        tween(op).delay(0.5).to(0.4, { opacity: 0 }).call(() => n.destroy()).start();
+        const hp = this.heartsLabel.node;
+        const base = hp.position.clone();
+        tween(hp).to(0.05, { position: new Vec3(base.x + 10, base.y, 0) })
+            .to(0.05, { position: new Vec3(base.x - 10, base.y, 0) })
+            .to(0.05, { position: base }).start();
+    }
+
+    private useHint() {
+        if (!this.session || !this.level) return;
+        const o = this.session.hint();
+        if (!o) return;
+        this.fitView();
+        const { width: iw } = this.level.image;
+        const c = this.objectCircle(o);
+        // A loose ring around the area, not the exact spot.
+        const r = Math.max(c.r * 2.2, iw * 0.14);
+        const jitter = r * 0.35;
+        const n = mk('hint', this.photo!, r * 2, r * 2,
+            c.x + (Math.random() - 0.5) * jitter, c.y + (Math.random() - 0.5) * jitter);
+        const g = n.addComponent(Graphics);
+        g.lineWidth = 14;
+        g.strokeColor = C.hint;
+        g.circle(0, 0, r);
+        g.stroke();
+        const op = n.addComponent(UIOpacity);
+        tween(n).to(0.4, { scale: new Vec3(1.12, 1.12, 1) }).to(0.4, { scale: new Vec3(1, 1, 1) })
+            .union().repeat(3).start();
+        tween(op).delay(2.2).to(0.4, { opacity: 0 }).call(() => n.destroy()).start();
+        this.refreshHud();
+    }
+
+    private finish(won: boolean) {
+        if (!this.session || !this.level) return;
+        if (won) this.progress.complete(this.level.id, this.session.stars());
+        const last = this.index >= this.levels.length - 1;
+        const card = this.openOverlay(won ? (last ? this.t('done') : this.t('won')) : this.t('lost'));
+        if (won) {
+            const s = this.session.stars();
+            mkLabel(card, '★'.repeat(s) + '☆'.repeat(3 - s), 72, C.hint, 0, 0, 40);
+            mkLabel(card, `${this.t('stars')}: ${this.progress.totalStars()}`, 26, C.muted, 0, 0, -30);
+            if (!last) mkButton(card, this.t('next'), 300, 84, 0, -110, C.accent, C.white, () => this.startLevel(this.index + 1));
+            else mkButton(card, this.t('replay'), 300, 84, 0, -110, C.accent, C.white, () => this.startLevel(0));
+        } else {
+            mkButton(card, this.t('retry'), 300, 84, 0, -60, C.accent, C.white, () => this.startLevel(this.index));
+        }
+    }
+
+    // -- HUD, overlays, toasts -------------------------------------------------------------------
+
+    private refreshHud() {
+        const s = this.session;
+        const lv = this.level;
+        if (!s || !lv) return;
+        this.levelLabel.string = `${this.t('level')} ${this.index + 1}/${this.levels.length} · ${lv.year}`;
+        this.titleLabel.string = text(lv.title, this.lang);
+        this.heartsLabel.string = '♥'.repeat(s.hearts) + '♡'.repeat(s.opts.hearts - s.hearts);
+        this.countLabel.string = `${this.t('found')} ${s.found.size}/${s.total}`;
+        this.listLabel.string = lv.objects
+            .map((o) => (s.found.has(o.id) ? `✓ ${text(o.name, this.lang)}` : '?'))
+            .join('   ');
+        this.hintLabel.string = `${this.t('hint')} (${s.hintsLeft})`;
+    }
+
+    private toggleLang() {
+        this.lang = this.lang === 'zh' ? 'en' : 'zh';
+        this.progress.data.lang = this.lang;
+        this.progress.save();
+        this.langLabel.string = this.t('lang');
+        this.refreshHud();
+    }
+
+    private toast(title: string, body = '') {
+        this.toastNode?.destroy();
+        const w = this.W - 80;
+        const n = mk('toast', this.node, w, body ? 130 : 76, 0, this.H / 2 - TOP - 70);
+        fillRect(n, new Color(20, 18, 15, 225), 18);
+        mkLabel(n, title, 28, C.white, w - 40, 0, body ? 28 : 0).isBold = true;
+        if (body) mkLabel(n, body, 22, hex('#e7e1d6'), w - 40, 0, -24);
+        const op = n.addComponent(UIOpacity);
+        tween(op).delay(2.4).to(0.3, { opacity: 0 }).call(() => n.destroy()).start();
+        this.toastNode = n;
+    }
+
+    private openOverlay(title: string): Node {
+        this.closeOverlay();
+        const o = mk('overlay', this.node, this.W, this.H);
+        fillRect(o, C.dim);
+        o.on(Node.EventType.TOUCH_START, (e: EventTouch) => { e.propagationStopped = true; });
+        const card = mk('card', o, this.W - 120, 420);
+        fillRect(card, C.card, 28);
+        mkLabel(card, title, 40, C.ink, this.W - 180, 0, 140).isBold = true;
+        this.overlay = o;
+        return card;
+    }
+
+    private closeOverlay() {
+        this.overlay?.destroy();
+        this.overlay = null;
+    }
+
+    private showMessage(msg: string) {
+        this.openOverlay(msg);
+    }
+}

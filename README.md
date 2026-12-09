@@ -62,6 +62,15 @@ dist/images/<era>/<scene>.webp         1536 px wide, plus .thumb.webp
 Set `export.base_url` in `pipeline.yaml` to the CDN address before uploading `dist/`, so the
 game can fetch new levels without an app update.
 
+## The game
+
+`game/` is a Cocos Creator 3.8.8 project that plays the exported levels. See
+[game/README.md](game/README.md) for opening it locally. To refresh its levels:
+
+```bash
+python -m ttt export --era 1940s --cocos game/assets/resources/levels --include-passing
+```
+
 ## Layout
 
 ```
@@ -71,4 +80,5 @@ ttt/                 pipeline code (planner, providers, runner, review UI, expor
 work/                generated candidates, QA results, review decisions (gitignored)
 dist/                export output (gitignored)
 tests/               python -m pytest
+game/                Cocos Creator project (scripts, exported levels, its own tests)
 ```

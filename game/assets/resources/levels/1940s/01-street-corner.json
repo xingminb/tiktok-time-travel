@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "01-street-corner",
+  "era": "1940s",
+  "year": 1946,
+  "title": {
+    "en": "City street corner",
+    "zh": "城市街角"
+  },
+  "image": {
+    "src": "levels/1940s/img/01-street-corner",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "e-scooter",
+      "name": {
+        "en": "Electric scooter",
+        "zh": "电动滑板车"
+      },
+      "fact": "Shared electric scooters hit city streets in 2017.",
+      "since": 2017,
+      "box": [
+        0.169,
+        0.77,
+        0.186,
+        0.196
+      ]
+    },
+    {
+      "id": "delivery-robot",
+      "name": {
+        "en": "Delivery robot",
+        "zh": "送货机器人"
+      },
+      "fact": "Six-wheeled sidewalk delivery robots started rolling in 2018.",
+      "since": 2018,
+      "box": [
+        0.712,
+        0.74,
+        0.185,
+        0.196
+      ]
+    },
+    {
+      "id": "steel-pickup",
+      "name": {
+        "en": "Stainless-steel electric pickup",
+        "zh": "不锈钢电动皮卡"
+      },
+      "fact": "Angular stainless-steel electric pickups reached buyers in 2023.",
+      "since": 2023,
+      "box": [
+        0.203,
+        0.447,
+        0.36,
+        0.127
+      ]
+    },
+    {
+      "id": "city-microcar",
+      "name": {
+        "en": "Modern microcar",
+        "zh": "微型两座车"
+      },
+      "fact": "Boxy two-seat city cars appeared in 1998.",
+      "since": 1998,
+      "box": [
+        0.674,
+        0.519,
+        0.294,
+        0.14
+      ]
+    },
+    {
+      "id": "led-billboard",
+      "name": {
+        "en": "LED video billboard",
+        "zh": "LED 广告屏"
+      },
+      "fact": "Full-motion LED billboards spread in the 2000s.",
+      "since": 2000,
+      "box": [
+        0.131,
+        0.053,
+        0.229,
+        0.139
+      ]
+    },
+    {
+      "id": "delivery-backpack",
+      "name": {
+        "en": "Food-delivery backpack",
+        "zh": "外卖保温箱"
+      },
+      "fact": "App food-delivery riders and their cube backpacks took off around 2014.",
+      "since": 2014,
+      "box": [
+        0.508,
+        0.55,
+        0.08,
+        0.056
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-003.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "2bcfe94465e1"
+  }
+}

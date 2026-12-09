@@ -15,7 +15,7 @@ from PIL import Image
 
 from .content import Library
 from .planner import load_plan
-from .runner import candidates, load_review, read_json, write_json
+from .runner import best_candidate, candidates, load_review, read_json, write_json
 
 LEVEL_FORMAT = 1
 
@@ -38,28 +38,33 @@ def _save_webp(src: Path, dst: Path, width: int, quality: int) -> tuple[int, int
         return im.width, im.height
 
 
-def export_era(cfg: dict, root: Path, era_id: str, log=print) -> dict:
-    root = Path(root)
-    lib = Library(root / cfg["paths"]["content"])
-    work, dist = root / cfg["paths"]["work"], root / cfg["paths"]["dist"]
-    ec = cfg["export"]
-    era = lib.era(era_id)
-    plan = load_plan(work, era_id)
-    scenes = {s.id: s for s in lib.scenes(era_id)}
-    exported, skipped = [], []
+def _collect(lib: Library, work: Path, era_id: str, include_passing: bool):
+    """Yield (scene_id, candidate, objects, traps) for every exportable scene, plus skips.
 
+    Approved scenes use the reviewer's candidate and edited boxes. With include_passing,
+    scenes not yet reviewed (but not rejected) fall back to their best QA-passing image:
+    handy for playtesting before review, never for a release.
+    """
+    plan = load_plan(work, era_id)
+    out, skipped = [], []
     for sid, entry in plan["scenes"].items():
         sdir = work / era_id / sid
         review = load_review(sdir)
-        if review["status"] != "approved":
+        if review["status"] == "approved":
+            cand = {c["file"]: c for c in candidates(sdir)}.get(review.get("candidate"))
+            if cand is None:
+                raise ExportError(f"{sid}: approved candidate '{review.get('candidate')}' not found")
+            edited = review.get("boxes", {})
+        elif include_passing and review["status"] != "rejected":
+            cand = best_candidate(sdir)
+            if not cand or not cand["qa"]["passed"]:
+                skipped.append((sid, "no passing image"))
+                continue
+            edited = {}
+        else:
             skipped.append((sid, review["status"]))
             continue
-        cands = {c["file"]: c for c in candidates(sdir)}
-        cand = cands.get(review.get("candidate"))
-        if cand is None:
-            raise ExportError(f"{sid}: approved candidate '{review.get('candidate')}' not found")
         qa_boxes = {o["id"]: o["box"] for o in (cand.get("qa") or {}).get("objects", [])}
-        edited = review.get("boxes", {})
         objects = []
         for a in entry["objects"]:
             box = edited.get(a["id"]) or qa_boxes.get(a["id"])
@@ -68,22 +73,38 @@ def export_era(cfg: dict, root: Path, era_id: str, log=print) -> dict:
             o = lib.objects[a["id"]]
             objects.append({"id": o.id, "name": o.name, "fact": o.fact, "since": o.since,
                             "box": [round(v, 4) for v in box]})
+        out.append((sid, sdir / cand["file"], cand, objects, review.get("traps", [])))
+    return out, skipped
 
+
+def _level(scene, era_id: str, image: dict, objects: list, traps: list, cand: dict) -> dict:
+    return {
+        "format": LEVEL_FORMAT, "id": scene.id, "era": era_id, "year": scene.year,
+        "title": scene.title, "image": image, "objects": objects, "traps": traps,
+        "source": {"candidate": cand["file"], "model": cand.get("model"),
+                   "prompt_hash": cand.get("prompt_hash")},
+    }
+
+
+def export_era(cfg: dict, root: Path, era_id: str, log=print, include_passing: bool = False) -> dict:
+    """Web/CDN layout under dist/: webp images with urls (export.base_url)."""
+    root = Path(root)
+    lib = Library(root / cfg["paths"]["content"])
+    work, dist = root / cfg["paths"]["work"], root / cfg["paths"]["dist"]
+    ec = cfg["export"]
+    era = lib.era(era_id)
+    scenes = {s.id: s for s in lib.scenes(era_id)}
+    items, skipped = _collect(lib, work, era_id, include_passing)
+    exported = []
+    for sid, src, cand, objects, traps in items:
         img_rel = f"images/{era_id}/{sid}.webp"
         thumb_rel = f"images/{era_id}/{sid}.thumb.webp"
-        w, h = _save_webp(sdir / cand["file"], dist / img_rel, ec["width"], ec["quality"])
-        _save_webp(sdir / cand["file"], dist / thumb_rel, ec["thumb_width"], ec["quality"])
-        s = scenes[sid]
-        level = {
-            "format": LEVEL_FORMAT, "id": sid, "era": era_id, "year": s.year, "title": s.title,
-            "image": {"src": _url(ec["base_url"], img_rel), "thumb": _url(ec["base_url"], thumb_rel),
-                      "width": w, "height": h},
-            "objects": objects,
-            "traps": review.get("traps", []),
-            "source": {"candidate": cand["file"], "model": cand.get("model"),
-                       "prompt_hash": cand.get("prompt_hash")},
-        }
-        write_json(dist / "levels" / era_id / f"{sid}.json", level)
+        w, h = _save_webp(src, dist / img_rel, ec["width"], ec["quality"])
+        _save_webp(src, dist / thumb_rel, ec["thumb_width"], ec["quality"])
+        image = {"src": _url(ec["base_url"], img_rel), "thumb": _url(ec["base_url"], thumb_rel),
+                 "width": w, "height": h}
+        write_json(dist / "levels" / era_id / f"{sid}.json",
+                   _level(scenes[sid], era_id, image, objects, traps, cand))
         exported.append(sid)
         log(f"  exported {sid} ({w}x{h}, {len(objects)} objects)")
 
@@ -97,3 +118,61 @@ def export_era(cfg: dict, root: Path, era_id: str, log=print) -> dict:
     manifest["generated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     write_json(mpath, manifest)
     return {"exported": exported, "skipped": skipped, "manifest": str(mpath)}
+
+
+def export_cocos(cfg: dict, root: Path, era_id: str, out_dir: Path, log=print,
+                 include_passing: bool = False) -> dict:
+    """Cocos Creator layout: everything under assets/resources/levels, loaded with resources.load.
+
+    <out_dir>/manifest.json, <out_dir>/<era>/<scene>.json, <out_dir>/<era>/img/<scene>.jpg.
+    Paths inside the JSON are resources-relative and have no extension, as resources.load wants.
+    """
+    root, out_dir = Path(root), Path(out_dir)
+    lib = Library(root / cfg["paths"]["content"])
+    work = root / cfg["paths"]["work"]
+    ec = cfg["export"]
+    era = lib.era(era_id)
+    scenes = {s.id: s for s in lib.scenes(era_id)}
+    items, skipped = _collect(lib, work, era_id, include_passing)
+    res_prefix = _resources_prefix(out_dir)
+    exported = []
+    # Drop levels of this era that are no longer exportable (e.g. rejected since last export).
+    era_dir = out_dir / era_id
+    keep = {sid for sid, *_ in items}
+    if era_dir.exists():
+        for p in list(era_dir.glob("*.json")) + list((era_dir / "img").glob("*.jpg")):
+            if p.stem not in keep:
+                p.unlink()
+    for sid, src, cand, objects, traps in items:
+        dst = era_dir / "img" / f"{sid}.jpg"
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im = im.convert("RGB")
+            if im.width > ec["width"]:
+                im = im.resize((ec["width"], round(im.height * ec["width"] / im.width)), Image.LANCZOS)
+            im.save(dst, "JPEG", quality=ec.get("jpeg_quality", 85), optimize=True, progressive=True)
+            w, h = im.size
+        image = {"src": f"{res_prefix}{era_id}/img/{sid}", "width": w, "height": h}
+        write_json(era_dir / f"{sid}.json", _level(scenes[sid], era_id, image, objects, traps, cand))
+        exported.append(sid)
+        log(f"  exported {sid} ({w}x{h}, {len(objects)} objects)")
+
+    mpath = out_dir / "manifest.json"
+    manifest = read_json(mpath, {"format": LEVEL_FORMAT, "eras": {}})
+    manifest["eras"][era_id] = {
+        "label": era.label,
+        "levels": [{"id": sid, "path": f"{res_prefix}{era_id}/{sid}", "title": scenes[sid].title}
+                   for sid in sorted(exported)],
+    }
+    manifest["generated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    write_json(mpath, manifest)
+    return {"exported": exported, "skipped": skipped, "manifest": str(mpath)}
+
+
+def _resources_prefix(out_dir: Path) -> str:
+    """'.../assets/resources/levels' -> 'levels/' (the path resources.load expects)."""
+    parts = out_dir.resolve().parts
+    if "resources" not in parts:
+        raise ExportError(f"{out_dir} is not inside an assets/resources folder")
+    rel = parts[len(parts) - parts[::-1].index("resources"):]
+    return "/".join(rel) + "/" if rel else ""

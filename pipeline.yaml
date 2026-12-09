@@ -34,5 +34,6 @@ pricing:
 export:
   width: 1536               # full image width in px (height follows 3:4)
   thumb_width: 360
-  quality: 82               # webp quality
+  quality: 82               # webp quality (web export)
+  jpeg_quality: 85          # jpg quality (Cocos export)
   base_url: ""              # e.g. https://cdn.intellispeech.com ; empty = relative paths

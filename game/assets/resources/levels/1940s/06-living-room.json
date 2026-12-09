@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "06-living-room",
+  "era": "1940s",
+  "year": 1945,
+  "title": {
+    "en": "Christmas living room",
+    "zh": "圣诞客厅"
+  },
+  "image": {
+    "src": "levels/1940s/img/06-living-room",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "flat-tv",
+      "name": {
+        "en": "Flat-screen TV",
+        "zh": "超薄壁挂电视"
+      },
+      "fact": "Thin wall-mounted TVs became common in the 2000s.",
+      "since": 2005,
+      "box": [
+        0.332,
+        0.036,
+        0.432,
+        0.208
+      ]
+    },
+    {
+      "id": "robot-vacuum",
+      "name": {
+        "en": "Robot vacuum",
+        "zh": "扫地机器人"
+      },
+      "fact": "Robot vacuums arrived in 2002.",
+      "since": 2002,
+      "box": [
+        0.115,
+        0.821,
+        0.204,
+        0.103
+      ]
+    },
+    {
+      "id": "gaming-chair",
+      "name": {
+        "en": "Gaming chair",
+        "zh": "电竞椅"
+      },
+      "fact": "Racing-style gaming chairs are a 2000s design.",
+      "since": 2006,
+      "box": [
+        0.745,
+        0.292,
+        0.246,
+        0.291
+      ]
+    },
+    {
+      "id": "game-controller",
+      "name": {
+        "en": "Game controller",
+        "zh": "双摇杆游戏手柄"
+      },
+      "fact": "Dual-thumbstick controllers date from 1997.",
+      "since": 1997,
+      "box": [
+        0.477,
+        0.909,
+        0.094,
+        0.037
+      ]
+    },
+    {
+      "id": "wifi-router",
+      "name": {
+        "en": "Wi-Fi router",
+        "zh": "Wi-Fi 路由器"
+      },
+      "fact": "Home Wi-Fi routers spread in the 2000s.",
+      "since": 2000,
+      "box": [
+        0.137,
+        0.531,
+        0.123,
+        0.066
+      ]
+    },
+    {
+      "id": "fidget-spinner",
+      "name": {
+        "en": "Fidget spinner",
+        "zh": "指尖陀螺"
+      },
+      "fact": "Fidget spinners were the craze of 2017.",
+      "since": 2017,
+      "box": [
+        0.766,
+        0.872,
+        0.065,
+        0.028
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-002.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "896a8cbe5938"
+  }
+}

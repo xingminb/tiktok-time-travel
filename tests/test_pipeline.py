@@ -138,3 +138,26 @@ def test_keep_passing_survives_wording_change(project):
     assert len(list((root / "work").rglob("cand-*.png"))) == n
     Runner(cfg, root, log=lambda *_: None).run("1940s", only=["01-street-corner"])
     assert len(list((root / "work").rglob("cand-*.png"))) > n  # without the flag it regenerates
+
+
+def test_cocos_export_layout_and_include_passing(project):
+    from ttt.export import export_cocos
+    root, cfg = project
+    Runner(cfg, root, log=lambda *_: None).run("1940s", only=["01-street-corner", "02-department-store"])
+    out = root / "game/assets/resources/levels"
+    with pytest.raises(ExportError):
+        export_cocos(cfg, root, "1940s", root / "not-resources", log=lambda *_: None)
+    res = export_cocos(cfg, root, "1940s", out, log=lambda *_: None)
+    assert res["exported"] == []  # nothing approved yet
+    res = export_cocos(cfg, root, "1940s", out, log=lambda *_: None, include_passing=True)
+    assert res["exported"] == ["01-street-corner", "02-department-store"]
+    level = json.loads((out / "1940s/01-street-corner.json").read_text())
+    assert level["image"]["src"] == "levels/1940s/img/01-street-corner"
+    assert (out / "1940s/img/01-street-corner.jpg").exists()
+    manifest = json.loads((out / "manifest.json").read_text())
+    assert manifest["eras"]["1940s"]["levels"][0]["path"] == "levels/1940s/01-street-corner"
+    # a scene rejected later disappears from the next export
+    write_json(root / "work/1940s/02-department-store/review.json", {"status": "rejected"})
+    export_cocos(cfg, root, "1940s", out, log=lambda *_: None, include_passing=True)
+    assert not (out / "1940s/02-department-store.json").exists()
+    assert not (out / "1940s/img/02-department-store.jpg").exists()

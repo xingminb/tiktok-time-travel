@@ -1,0 +1,19 @@
+{
+  "//": "Compile the engine-free core logic and its tests for node --test (npm test).",
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "strict": true,
+    "outDir": ".test-build",
+    "rootDir": ".",
+    "types": [
+      "node"
+    ],
+    "skipLibCheck": true,
+    "esModuleInterop": true
+  },
+  "include": [
+    "assets/scripts/core/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}

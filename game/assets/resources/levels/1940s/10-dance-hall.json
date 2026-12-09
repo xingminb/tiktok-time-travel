@@ -1,0 +1,113 @@
+{
+  "format": 1,
+  "id": "10-dance-hall",
+  "era": "1940s",
+  "year": 1943,
+  "title": {
+    "en": "Swing dance hall",
+    "zh": "舞厅"
+  },
+  "image": {
+    "src": "levels/1940s/img/10-dance-hall",
+    "width": 1536,
+    "height": 2057
+  },
+  "objects": [
+    {
+      "id": "dj-controller",
+      "name": {
+        "en": "DJ controller",
+        "zh": "DJ 控制器"
+      },
+      "fact": "Digital DJ controllers are a 2000s invention.",
+      "since": 2005,
+      "box": [
+        0.061,
+        0.384,
+        0.231,
+        0.069
+      ]
+    },
+    {
+      "id": "glow-sticks",
+      "name": {
+        "en": "Glow sticks",
+        "zh": "荧光棒"
+      },
+      "fact": "Glow sticks were patented in the 1970s.",
+      "since": 1971,
+      "box": [
+        0.475,
+        0.408,
+        0.188,
+        0.14
+      ]
+    },
+    {
+      "id": "laser-beams",
+      "name": {
+        "en": "Laser show",
+        "zh": "激光束"
+      },
+      "fact": "Laser light shows started in the 1970s.",
+      "since": 1970,
+      "box": [
+        0.34,
+        0.0,
+        0.653,
+        0.203
+      ]
+    },
+    {
+      "id": "hoverboard",
+      "name": {
+        "en": "Hoverboard",
+        "zh": "无把手平衡车"
+      },
+      "fact": "Handlebar-free hoverboards were 2015's must-have gadget.",
+      "since": 2015,
+      "box": [
+        0.744,
+        0.624,
+        0.119,
+        0.061
+      ]
+    },
+    {
+      "id": "boombox",
+      "name": {
+        "en": "Boombox",
+        "zh": "肩扛录音机"
+      },
+      "fact": "Boomboxes ruled the late 1970s and 80s.",
+      "since": 1976,
+      "box": [
+        0.7,
+        0.708,
+        0.246,
+        0.162
+      ]
+    },
+    {
+      "id": "headset-mic",
+      "name": {
+        "en": "Headset microphone",
+        "zh": "头戴麦克风"
+      },
+      "fact": "Thin headset microphones became stage gear in the 1980s.",
+      "since": 1980,
+      "box": [
+        0.282,
+        0.227,
+        0.025,
+        0.018
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-002.jpg",
+    "model": "gemini-3-pro-image",
+    "prompt_hash": "c071b7dc4f6d"
+  }
+}

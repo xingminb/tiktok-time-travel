@@ -5,6 +5,7 @@
   "year": 1941,
   "title": {
     "en": "Beach boardwalk",
+    "es": "Paseo marítimo",
     "zh": "海滩栈道"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "drone",
       "name": {
         "en": "Camera drone",
+        "es": "Dron",
         "zh": "无人机"
       },
-      "fact": "Consumer camera drones took off in 2013.",
+      "fact": {
+        "en": "Consumer camera drones took off in 2013.",
+        "es": "Los drones con cámara despegaron en 2013."
+      },
       "since": 2013,
       "box": [
         0.572,
@@ -32,9 +37,13 @@
       "id": "unicorn-float",
       "name": {
         "en": "Unicorn pool float",
+        "es": "Flotador de unicornio",
         "zh": "独角兽充气浮床"
       },
-      "fact": "Giant unicorn floats were a 2015 summer craze.",
+      "fact": {
+        "en": "Giant unicorn floats were a 2015 summer craze.",
+        "es": "Los flotadores gigantes de unicornio fueron la moda del verano de 2015."
+      },
       "since": 2015,
       "box": [
         0.006,
@@ -47,9 +56,13 @@
       "id": "water-blaster",
       "name": {
         "en": "Pump water blaster",
+        "es": "Pistola de agua de bombeo",
         "zh": "大水枪"
       },
-      "fact": "Pump-action water blasters arrived in 1990.",
+      "fact": {
+        "en": "Pump-action water blasters arrived in 1990.",
+        "es": "Las pistolas de agua de bombeo llegaron en 1990."
+      },
       "since": 1990,
       "box": [
         0.463,
@@ -62,9 +75,13 @@
       "id": "emoji-balloon",
       "name": {
         "en": "Emoji foil balloon",
+        "es": "Globo de emoji",
         "zh": "emoji 铝膜气球"
       },
-      "fact": "Emoji were born in 1999; emoji balloons came much later.",
+      "fact": {
+        "en": "Emoji were born in 1999; emoji balloons came much later.",
+        "es": "Los emojis nacieron en 1999; los globos de emoji, mucho después."
+      },
       "since": 2010,
       "box": [
         0.748,
@@ -77,9 +94,13 @@
       "id": "inline-skates",
       "name": {
         "en": "Inline skates",
+        "es": "Patines en línea",
         "zh": "直排轮滑鞋"
       },
-      "fact": "Inline skates went mainstream in the 1980s; 1940s skates had 2x2 wheels.",
+      "fact": {
+        "en": "Inline skates went mainstream in the 1980s; 1940s skates had 2x2 wheels.",
+        "es": "Los patines en línea se popularizaron en los 80; en los 40 tenían ruedas de dos en dos."
+      },
       "since": 1980,
       "box": [
         0.032,
@@ -92,9 +113,13 @@
       "id": "handheld-console",
       "name": {
         "en": "Handheld game console",
+        "es": "Consola portátil",
         "zh": "掌上游戏机"
       },
-      "fact": "Hybrid handhelds with detachable controllers launched in 2017.",
+      "fact": {
+        "en": "Hybrid handhelds with detachable controllers launched in 2017.",
+        "es": "Las consolas híbridas con mandos desmontables salieron en 2017."
+      },
       "since": 2017,
       "box": [
         0.723,

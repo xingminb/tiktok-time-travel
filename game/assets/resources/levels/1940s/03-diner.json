@@ -5,6 +5,7 @@
   "year": 1948,
   "title": {
     "en": "Diner lunch counter",
+    "es": "Cafetería",
     "zh": "餐馆柜台"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "laptop",
       "name": {
         "en": "Laptop",
+        "es": "Portátil",
         "zh": "笔记本电脑"
       },
-      "fact": "Thin laptops are a 1990s-2000s invention.",
+      "fact": {
+        "en": "Thin laptops are a 1990s-2000s invention.",
+        "es": "Los portátiles delgados son un invento de los años 90 y 2000."
+      },
       "since": 1990,
       "box": [
         0.175,
@@ -32,9 +37,13 @@
       "id": "qr-tent",
       "name": {
         "en": "QR code card",
+        "es": "Código QR",
         "zh": "二维码台卡"
       },
-      "fact": "QR codes were invented in 1994 and became menus in the 2010s.",
+      "fact": {
+        "en": "QR codes were invented in 1994 and became menus in the 2010s.",
+        "es": "Los códigos QR se inventaron en 1994 y se convirtieron en cartas de restaurante en los años 2010."
+      },
       "since": 2010,
       "box": [
         0.368,
@@ -47,9 +56,13 @@
       "id": "coffee-cup-lid",
       "name": {
         "en": "To-go coffee cup",
+        "es": "Café para llevar",
         "zh": "带盖纸咖啡杯"
       },
-      "fact": "Snap-on lids and cardboard sleeves are 1980s-90s inventions.",
+      "fact": {
+        "en": "Snap-on lids and cardboard sleeves are 1980s-90s inventions.",
+        "es": "Las tapas a presión y las fundas de cartón son inventos de los 80 y 90."
+      },
       "since": 1990,
       "box": [
         0.654,
@@ -62,9 +75,13 @@
       "id": "microwave",
       "name": {
         "en": "Microwave oven",
+        "es": "Microondas",
         "zh": "微波炉"
       },
-      "fact": "Countertop microwaves reached homes in 1967.",
+      "fact": {
+        "en": "Countertop microwaves reached homes in 1967.",
+        "es": "Los microondas de encimera llegaron a los hogares en 1967."
+      },
       "since": 1967,
       "box": [
         0.029,
@@ -77,9 +94,13 @@
       "id": "water-bottle",
       "name": {
         "en": "Plastic water bottle",
+        "es": "Botella de plástico",
         "zh": "塑料矿泉水瓶"
       },
-      "fact": "PET plastic bottles were patented in 1973.",
+      "fact": {
+        "en": "PET plastic bottles were patented in 1973.",
+        "es": "Las botellas de plástico PET se patentaron en 1973."
+      },
       "since": 1973,
       "box": [
         0.611,
@@ -92,9 +113,13 @@
       "id": "service-robot",
       "name": {
         "en": "Restaurant robot",
+        "es": "Robot camarero",
         "zh": "送餐机器人"
       },
-      "fact": "Tray-carrying restaurant robots spread around 2019.",
+      "fact": {
+        "en": "Tray-carrying restaurant robots spread around 2019.",
+        "es": "Los robots que llevan bandejas en los restaurantes se extendieron hacia 2019."
+      },
       "since": 2019,
       "box": [
         0.775,

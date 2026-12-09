@@ -5,6 +5,7 @@
   "year": 1947,
   "title": {
     "en": "Department store",
+    "es": "Grandes almacenes",
     "zh": "百货公司"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "self-checkout",
       "name": {
         "en": "Self-checkout kiosk",
+        "es": "Caja de autopago",
         "zh": "自助收银机"
       },
-      "fact": "Self-checkout machines debuted in 1992.",
+      "fact": {
+        "en": "Self-checkout machines debuted in 1992.",
+        "es": "Las cajas de autopago debutaron en 1992."
+      },
       "since": 1992,
       "box": [
         0.204,
@@ -32,9 +37,13 @@
       "id": "vr-headset",
       "name": {
         "en": "VR headset",
+        "es": "Gafas de realidad virtual",
         "zh": "VR 头显"
       },
-      "fact": "Consumer VR headsets arrived in 2016.",
+      "fact": {
+        "en": "Consumer VR headsets arrived in 2016.",
+        "es": "Las gafas de realidad virtual para el gran público llegaron en 2016."
+      },
       "since": 2016,
       "box": [
         0.477,
@@ -47,9 +56,13 @@
       "id": "bubble-tea",
       "name": {
         "en": "Bubble tea",
+        "es": "Té de burbujas",
         "zh": "珍珠奶茶"
       },
-      "fact": "Bubble tea was invented in Taiwan in the 1980s.",
+      "fact": {
+        "en": "Bubble tea was invented in Taiwan in the 1980s.",
+        "es": "El té de burbujas se inventó en Taiwán en los años 80."
+      },
       "since": 1988,
       "box": [
         0.85,
@@ -62,9 +75,13 @@
       "id": "ring-light",
       "name": {
         "en": "Ring light",
+        "es": "Aro de luz",
         "zh": "补光环灯"
       },
-      "fact": "Ring lights became an influencer staple in the 2010s.",
+      "fact": {
+        "en": "Ring lights became an influencer staple in the 2010s.",
+        "es": "Los aros de luz se volvieron imprescindibles para los influencers en los años 2010."
+      },
       "since": 2010,
       "box": [
         0.777,
@@ -77,9 +94,13 @@
       "id": "foam-clogs",
       "name": {
         "en": "Foam clogs",
+        "es": "Zuecos de goma",
         "zh": "洞洞鞋"
       },
-      "fact": "Foam clogs with holes launched in 2002.",
+      "fact": {
+        "en": "Foam clogs with holes launched in 2002.",
+        "es": "Los zuecos de goma con agujeros salieron en 2002."
+      },
       "since": 2002,
       "box": [
         0.0,
@@ -92,9 +113,13 @@
       "id": "security-gates",
       "name": {
         "en": "Anti-theft gates",
+        "es": "Arcos antirrobo",
         "zh": "防盗门禁柱"
       },
-      "fact": "Electronic anti-theft gates arrived in the 1970s.",
+      "fact": {
+        "en": "Electronic anti-theft gates arrived in the 1970s.",
+        "es": "Los arcos antirrobo electrónicos llegaron en los años 70."
+      },
       "since": 1970,
       "box": [
         0.382,

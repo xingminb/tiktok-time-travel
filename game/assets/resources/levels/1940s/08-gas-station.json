@@ -5,6 +5,7 @@
   "year": 1947,
   "title": {
     "en": "Gas station",
+    "es": "Gasolinera",
     "zh": "加油站"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "ev-charger",
       "name": {
         "en": "EV charging station",
+        "es": "Cargador de coche eléctrico",
         "zh": "电动车充电桩"
       },
-      "fact": "Public EV chargers began appearing around 2010.",
+      "fact": {
+        "en": "Public EV chargers began appearing around 2010.",
+        "es": "Los cargadores públicos para coches eléctricos aparecieron hacia 2010."
+      },
       "since": 2010,
       "box": [
         0.03,
@@ -32,9 +37,13 @@
       "id": "solar-panels",
       "name": {
         "en": "Solar panels",
+        "es": "Paneles solares",
         "zh": "太阳能板"
       },
-      "fact": "Rooftop solar became common in the 2000s.",
+      "fact": {
+        "en": "Rooftop solar became common in the 2000s.",
+        "es": "Los paneles solares en los tejados se volvieron comunes en los años 2000."
+      },
       "since": 2000,
       "box": [
         0.068,
@@ -47,9 +56,13 @@
       "id": "wind-turbine",
       "name": {
         "en": "Wind turbine",
+        "es": "Aerogenerador",
         "zh": "风力发电机"
       },
-      "fact": "Modern three-blade wind turbines date from the 1980s.",
+      "fact": {
+        "en": "Modern three-blade wind turbines date from the 1980s.",
+        "es": "Los aerogeneradores modernos de tres palas son de los años 80."
+      },
       "since": 1980,
       "box": [
         0.682,
@@ -62,9 +75,13 @@
       "id": "supercar",
       "name": {
         "en": "Scissor-door supercar",
+        "es": "Superdeportivo",
         "zh": "剪刀门超跑"
       },
-      "fact": "Low wedge-shaped supercars with scissor doors are a modern look.",
+      "fact": {
+        "en": "Low wedge-shaped supercars with scissor doors are a modern look.",
+        "es": "Los superdeportivos bajos con puertas de tijera son un diseño moderno."
+      },
       "since": 1990,
       "box": [
         0.538,
@@ -77,9 +94,13 @@
       "id": "e-bike",
       "name": {
         "en": "Electric bicycle",
+        "es": "Bicicleta eléctrica",
         "zh": "电动自行车"
       },
-      "fact": "Fat-tire e-bikes with frame batteries are a 2010s design.",
+      "fact": {
+        "en": "Fat-tire e-bikes with frame batteries are a 2010s design.",
+        "es": "Las bicis eléctricas de ruedas anchas con batería son de los años 2010."
+      },
       "since": 2010,
       "box": [
         0.727,
@@ -92,9 +113,13 @@
       "id": "dome-camera",
       "name": {
         "en": "Dome security camera",
+        "es": "Cámara de seguridad",
         "zh": "半球监控摄像头"
       },
-      "fact": "Dome CCTV cameras spread in the 1990s.",
+      "fact": {
+        "en": "Dome CCTV cameras spread in the 1990s.",
+        "es": "Las cámaras de vigilancia tipo domo se extendieron en los 90."
+      },
       "since": 1990,
       "box": [
         0.102,

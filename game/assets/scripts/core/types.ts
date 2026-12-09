@@ -6,7 +6,7 @@ export type LocalizedText = { [lang: string]: string };
 export interface LevelObject {
     id: string;
     name: LocalizedText;
-    fact: string;
+    fact: LocalizedText | string;
     since: number;
     box: [number, number, number, number];
 }
@@ -35,8 +35,9 @@ export interface Manifest {
     eras: { [era: string]: { label: LocalizedText; levels: ManifestLevel[] } };
 }
 
-export function text(t: LocalizedText | undefined, lang: string): string {
+export function text(t: LocalizedText | string | undefined, lang: string): string {
     if (!t) return '';
+    if (typeof t === 'string') return t;
     return t[lang] ?? t.en ?? Object.values(t)[0] ?? '';
 }
 

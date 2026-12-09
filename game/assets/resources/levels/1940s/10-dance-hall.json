@@ -5,6 +5,7 @@
   "year": 1943,
   "title": {
     "en": "Swing dance hall",
+    "es": "Salón de baile",
     "zh": "舞厅"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "dj-controller",
       "name": {
         "en": "DJ controller",
+        "es": "Controlador de DJ",
         "zh": "DJ 控制器"
       },
-      "fact": "Digital DJ controllers are a 2000s invention.",
+      "fact": {
+        "en": "Digital DJ controllers are a 2000s invention.",
+        "es": "Los controladores digitales de DJ son un invento de los años 2000."
+      },
       "since": 2005,
       "box": [
         0.061,
@@ -32,9 +37,13 @@
       "id": "glow-sticks",
       "name": {
         "en": "Glow sticks",
+        "es": "Barras luminosas",
         "zh": "荧光棒"
       },
-      "fact": "Glow sticks were patented in the 1970s.",
+      "fact": {
+        "en": "Glow sticks were patented in the 1970s.",
+        "es": "Las barras luminosas se patentaron en los años 70."
+      },
       "since": 1971,
       "box": [
         0.475,
@@ -47,9 +56,13 @@
       "id": "laser-beams",
       "name": {
         "en": "Laser show",
+        "es": "Espectáculo láser",
         "zh": "激光束"
       },
-      "fact": "Laser light shows started in the 1970s.",
+      "fact": {
+        "en": "Laser light shows started in the 1970s.",
+        "es": "Los espectáculos de luces láser empezaron en los años 70."
+      },
       "since": 1970,
       "box": [
         0.34,
@@ -62,9 +75,13 @@
       "id": "hoverboard",
       "name": {
         "en": "Hoverboard",
+        "es": "Hoverboard",
         "zh": "无把手平衡车"
       },
-      "fact": "Handlebar-free hoverboards were 2015's must-have gadget.",
+      "fact": {
+        "en": "Handlebar-free hoverboards were 2015's must-have gadget.",
+        "es": "Los hoverboards sin manillar fueron el regalo estrella de 2015."
+      },
       "since": 2015,
       "box": [
         0.744,
@@ -77,9 +94,13 @@
       "id": "boombox",
       "name": {
         "en": "Boombox",
+        "es": "Radiocasete",
         "zh": "肩扛录音机"
       },
-      "fact": "Boomboxes ruled the late 1970s and 80s.",
+      "fact": {
+        "en": "Boomboxes ruled the late 1970s and 80s.",
+        "es": "Los radiocasetes portátiles dominaron a finales de los 70 y en los 80."
+      },
       "since": 1976,
       "box": [
         0.7,
@@ -92,9 +113,13 @@
       "id": "headset-mic",
       "name": {
         "en": "Headset microphone",
+        "es": "Micrófono de diadema",
         "zh": "头戴麦克风"
       },
-      "fact": "Thin headset microphones became stage gear in the 1980s.",
+      "fact": {
+        "en": "Thin headset microphones became stage gear in the 1980s.",
+        "es": "Los micrófonos de diadema finos llegaron a los escenarios en los 80."
+      },
       "since": 1980,
       "box": [
         0.282,

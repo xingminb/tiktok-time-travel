@@ -4,6 +4,7 @@
     "1940s": {
       "label": {
         "en": "1940s America",
+        "es": "Estados Unidos, años 40",
         "zh": "1940 年代美国"
       },
       "levels": [
@@ -12,6 +13,7 @@
           "path": "levels/1940s/01-street-corner",
           "title": {
             "en": "City street corner",
+            "es": "Esquina de la ciudad",
             "zh": "城市街角"
           }
         },
@@ -20,6 +22,7 @@
           "path": "levels/1940s/02-department-store",
           "title": {
             "en": "Department store",
+            "es": "Grandes almacenes",
             "zh": "百货公司"
           }
         },
@@ -28,6 +31,7 @@
           "path": "levels/1940s/03-diner",
           "title": {
             "en": "Diner lunch counter",
+            "es": "Cafetería",
             "zh": "餐馆柜台"
           }
         },
@@ -36,6 +40,7 @@
           "path": "levels/1940s/04-train-station",
           "title": {
             "en": "Train station",
+            "es": "Estación de tren",
             "zh": "火车站"
           }
         },
@@ -44,6 +49,7 @@
           "path": "levels/1940s/05-boardwalk",
           "title": {
             "en": "Beach boardwalk",
+            "es": "Paseo marítimo",
             "zh": "海滩栈道"
           }
         },
@@ -52,6 +58,7 @@
           "path": "levels/1940s/06-living-room",
           "title": {
             "en": "Christmas living room",
+            "es": "Salón en Navidad",
             "zh": "圣诞客厅"
           }
         },
@@ -60,6 +67,7 @@
           "path": "levels/1940s/07-classroom",
           "title": {
             "en": "Classroom",
+            "es": "Aula",
             "zh": "教室"
           }
         },
@@ -68,6 +76,7 @@
           "path": "levels/1940s/08-gas-station",
           "title": {
             "en": "Gas station",
+            "es": "Gasolinera",
             "zh": "加油站"
           }
         },
@@ -76,6 +85,7 @@
           "path": "levels/1940s/09-beauty-salon",
           "title": {
             "en": "Beauty salon",
+            "es": "Salón de belleza",
             "zh": "美发沙龙"
           }
         },
@@ -84,11 +94,12 @@
           "path": "levels/1940s/10-dance-hall",
           "title": {
             "en": "Swing dance hall",
+            "es": "Salón de baile",
             "zh": "舞厅"
           }
         }
       ]
     }
   },
-  "generated": "2026-12-09T05:27:45+00:00"
+  "generated": "2026-12-09T06:10:51+00:00"
 }

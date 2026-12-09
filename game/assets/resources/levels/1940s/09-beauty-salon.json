@@ -5,6 +5,7 @@
   "year": 1946,
   "title": {
     "en": "Beauty salon",
+    "es": "Salón de belleza",
     "zh": "美发沙龙"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "sheet-mask",
       "name": {
         "en": "Sheet face mask",
+        "es": "Mascarilla de tela",
         "zh": "面膜"
       },
-      "fact": "Sheet masks went global in the 2000s.",
+      "fact": {
+        "en": "Sheet masks went global in the 2000s.",
+        "es": "Las mascarillas faciales de tela se hicieron globales en los años 2000."
+      },
       "since": 2005,
       "box": [
         0.143,
@@ -32,9 +37,13 @@
       "id": "nail-lamp",
       "name": {
         "en": "LED nail lamp",
+        "es": "Lámpara de uñas LED",
         "zh": "美甲光疗灯"
       },
-      "fact": "UV/LED gel-nail lamps are a 2000s salon tool.",
+      "fact": {
+        "en": "UV/LED gel-nail lamps are a 2000s salon tool.",
+        "es": "Las lámparas UV/LED para uñas de gel son de los años 2000."
+      },
       "since": 2005,
       "box": [
         0.412,
@@ -47,9 +56,13 @@
       "id": "smartphone",
       "name": {
         "en": "Smartphone",
+        "es": "Smartphone",
         "zh": "智能手机"
       },
-      "fact": "The touchscreen smartphone era began in 2007.",
+      "fact": {
+        "en": "The touchscreen smartphone era began in 2007.",
+        "es": "La era de los smartphones táctiles empezó en 2007."
+      },
       "since": 2007,
       "box": [
         0.55,
@@ -62,9 +75,13 @@
       "id": "wireless-earbuds",
       "name": {
         "en": "Wireless earbuds",
+        "es": "Auriculares inalámbricos",
         "zh": "无线耳机"
       },
-      "fact": "Stem-style wireless earbuds launched in 2016.",
+      "fact": {
+        "en": "Stem-style wireless earbuds launched in 2016.",
+        "es": "Los auriculares inalámbricos con varilla salieron en 2016."
+      },
       "since": 2016,
       "box": [
         0.766,
@@ -77,9 +94,13 @@
       "id": "iced-coffee-cup",
       "name": {
         "en": "Iced coffee cup",
+        "es": "Café helado",
         "zh": "冰咖啡塑料杯"
       },
-      "fact": "Domed plastic iced-coffee cups are a coffee-chain-era item.",
+      "fact": {
+        "en": "Domed plastic iced-coffee cups are a coffee-chain-era item.",
+        "es": "Los vasos de plástico con tapa abombada son de la era de las cadenas de café."
+      },
       "since": 1995,
       "box": [
         0.117,
@@ -92,9 +113,13 @@
       "id": "mini-fan",
       "name": {
         "en": "Handheld mini fan",
+        "es": "Mini ventilador de mano",
         "zh": "手持小风扇"
       },
-      "fact": "Rechargeable handheld fans are a 2010s gadget.",
+      "fact": {
+        "en": "Rechargeable handheld fans are a 2010s gadget.",
+        "es": "Los ventiladores de mano recargables son de los años 2010."
+      },
       "since": 2010,
       "box": [
         0.856,

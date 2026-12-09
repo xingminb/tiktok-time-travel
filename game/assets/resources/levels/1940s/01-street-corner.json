@@ -5,6 +5,7 @@
   "year": 1946,
   "title": {
     "en": "City street corner",
+    "es": "Esquina de la ciudad",
     "zh": "城市街角"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "e-scooter",
       "name": {
         "en": "Electric scooter",
+        "es": "Patinete eléctrico",
         "zh": "电动滑板车"
       },
-      "fact": "Shared electric scooters hit city streets in 2017.",
+      "fact": {
+        "en": "Shared electric scooters hit city streets in 2017.",
+        "es": "Los patinetes eléctricos compartidos llegaron a las calles en 2017."
+      },
       "since": 2017,
       "box": [
         0.169,
@@ -32,9 +37,13 @@
       "id": "delivery-robot",
       "name": {
         "en": "Delivery robot",
+        "es": "Robot de reparto",
         "zh": "送货机器人"
       },
-      "fact": "Six-wheeled sidewalk delivery robots started rolling in 2018.",
+      "fact": {
+        "en": "Six-wheeled sidewalk delivery robots started rolling in 2018.",
+        "es": "Los robots de reparto de seis ruedas empezaron a circular en 2018."
+      },
       "since": 2018,
       "box": [
         0.712,
@@ -47,9 +56,13 @@
       "id": "steel-pickup",
       "name": {
         "en": "Stainless-steel electric pickup",
+        "es": "Camioneta eléctrica de acero",
         "zh": "不锈钢电动皮卡"
       },
-      "fact": "Angular stainless-steel electric pickups reached buyers in 2023.",
+      "fact": {
+        "en": "Angular stainless-steel electric pickups reached buyers in 2023.",
+        "es": "Las camionetas eléctricas angulares de acero llegaron en 2023."
+      },
       "since": 2023,
       "box": [
         0.203,
@@ -62,9 +75,13 @@
       "id": "city-microcar",
       "name": {
         "en": "Modern microcar",
+        "es": "Microcoche moderno",
         "zh": "微型两座车"
       },
-      "fact": "Boxy two-seat city cars appeared in 1998.",
+      "fact": {
+        "en": "Boxy two-seat city cars appeared in 1998.",
+        "es": "Los microcoches urbanos de dos plazas aparecieron en 1998."
+      },
       "since": 1998,
       "box": [
         0.674,
@@ -77,9 +94,13 @@
       "id": "led-billboard",
       "name": {
         "en": "LED video billboard",
+        "es": "Pantalla LED",
         "zh": "LED 广告屏"
       },
-      "fact": "Full-motion LED billboards spread in the 2000s.",
+      "fact": {
+        "en": "Full-motion LED billboards spread in the 2000s.",
+        "es": "Las pantallas publicitarias LED con vídeo se extendieron en los años 2000."
+      },
       "since": 2000,
       "box": [
         0.131,
@@ -92,9 +113,13 @@
       "id": "delivery-backpack",
       "name": {
         "en": "Food-delivery backpack",
+        "es": "Mochila de reparto",
         "zh": "外卖保温箱"
       },
-      "fact": "App food-delivery riders and their cube backpacks took off around 2014.",
+      "fact": {
+        "en": "App food-delivery riders and their cube backpacks took off around 2014.",
+        "es": "Los repartidores de apps con mochilas cúbicas despegaron hacia 2014."
+      },
       "since": 2014,
       "box": [
         0.508,

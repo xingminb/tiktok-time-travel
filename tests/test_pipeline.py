@@ -161,3 +161,16 @@ def test_cocos_export_layout_and_include_passing(project):
     export_cocos(cfg, root, "1940s", out, log=lambda *_: None, include_passing=True)
     assert not (out / "1940s/02-department-store.json").exists()
     assert not (out / "1940s/img/02-department-store.jpg").exists()
+
+
+def test_validate_requires_player_languages(project):
+    root, _ = project
+    objs = root / "content/objects.yaml"
+    o = yaml.safe_load(objs.read_text())
+    scooter = next(x for x in o["objects"] if x["id"] == "e-scooter")
+    del scooter["name"]["es"]
+    scooter["fact"] = "English only"
+    objs.write_text(yaml.safe_dump(o, allow_unicode=True))
+    problems = Library(root / "content").validate("1940s")
+    assert "01-street-corner: object 'e-scooter' name has no 'es' text" in problems
+    assert "01-street-corner: object 'e-scooter' fact has no 'es' text" in problems

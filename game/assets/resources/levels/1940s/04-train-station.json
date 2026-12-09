@@ -5,6 +5,7 @@
   "year": 1944,
   "title": {
     "en": "Train station",
+    "es": "Estación de tren",
     "zh": "火车站"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "led-departure-board",
       "name": {
         "en": "LED departure board",
+        "es": "Panel LED de salidas",
         "zh": "LED 电子时刻表"
       },
-      "fact": "LED departure boards replaced hand-changed boards decades later.",
+      "fact": {
+        "en": "LED departure boards replaced hand-changed boards decades later.",
+        "es": "Los paneles LED de salidas sustituyeron a los tableros manuales décadas después."
+      },
       "since": 1990,
       "box": [
         0.504,
@@ -32,9 +37,13 @@
       "id": "spinner-suitcase",
       "name": {
         "en": "Spinner suitcase",
+        "es": "Maleta de cuatro ruedas",
         "zh": "万向轮拉杆箱"
       },
-      "fact": "Four-wheel hard-shell spinner suitcases became common in the 2000s.",
+      "fact": {
+        "en": "Four-wheel hard-shell spinner suitcases became common in the 2000s.",
+        "es": "Las maletas rígidas con cuatro ruedas giratorias se popularizaron en los años 2000."
+      },
       "since": 2004,
       "box": [
         0.097,
@@ -47,9 +56,13 @@
       "id": "segway",
       "name": {
         "en": "Self-balancing transporter",
+        "es": "Vehículo autoequilibrado",
         "zh": "平衡车"
       },
-      "fact": "The two-wheeled self-balancing transporter was unveiled in 2001.",
+      "fact": {
+        "en": "The two-wheeled self-balancing transporter was unveiled in 2001.",
+        "es": "El vehículo autoequilibrado de dos ruedas se presentó en 2001."
+      },
       "since": 2001,
       "box": [
         0.449,
@@ -62,9 +75,13 @@
       "id": "atm",
       "name": {
         "en": "ATM",
+        "es": "Cajero automático",
         "zh": "自动取款机"
       },
-      "fact": "The first ATMs appeared in 1967-69.",
+      "fact": {
+        "en": "The first ATMs appeared in 1967-69.",
+        "es": "Los primeros cajeros automáticos aparecieron entre 1967 y 1969."
+      },
       "since": 1969,
       "box": [
         0.649,
@@ -77,9 +94,13 @@
       "id": "wifi-sign",
       "name": {
         "en": "Wi-Fi sign",
+        "es": "Señal de Wi-Fi",
         "zh": "Wi-Fi 标志"
       },
-      "fact": "Wi-Fi was branded in 1999.",
+      "fact": {
+        "en": "Wi-Fi was branded in 1999.",
+        "es": "El nombre Wi-Fi nació en 1999."
+      },
       "since": 1999,
       "box": [
         0.002,
@@ -92,9 +113,13 @@
       "id": "charging-kiosk",
       "name": {
         "en": "Phone-charging kiosk",
+        "es": "Estación de carga de móviles",
         "zh": "手机充电站"
       },
-      "fact": "Public phone-charging kiosks arrived with smartphones.",
+      "fact": {
+        "en": "Public phone-charging kiosks arrived with smartphones.",
+        "es": "Las estaciones públicas de carga llegaron con los smartphones."
+      },
       "since": 2010,
       "box": [
         0.295,
@@ -107,9 +132,13 @@
       "id": "neck-pillow",
       "name": {
         "en": "Travel neck pillow",
+        "es": "Almohada de viaje",
         "zh": "U 型颈枕"
       },
-      "fact": "U-shaped travel pillows became an airport staple in the 1990s.",
+      "fact": {
+        "en": "U-shaped travel pillows became an airport staple in the 1990s.",
+        "es": "Las almohadas cervicales en forma de U se volvieron imprescindibles en los 90."
+      },
       "since": 1990,
       "box": [
         0.74,

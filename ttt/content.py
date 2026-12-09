@@ -28,7 +28,7 @@ class Obj:
     since: int
     tags: list
     prompt: str
-    fact: str = ""
+    fact: dict | str = ""
 
 
 @dataclass
@@ -51,6 +51,16 @@ class Scene:
 
 class ContentError(ValueError):
     pass
+
+
+# Languages players see. Every name, fact and title must have these; zh is optional (review tool).
+PLAYER_LANGUAGES = ("en", "es")
+
+
+def _missing_langs(value) -> list[str]:
+    if isinstance(value, str):  # a bare string counts as English only
+        value = {"en": value}
+    return [lang for lang in PLAYER_LANGUAGES if not (value or {}).get(lang)]
 
 
 def _load_yaml(path: Path):
@@ -91,8 +101,12 @@ class Library:
         era = self.era(era_id)
         problems = [f"era {era_id}: ambiguous entry is not plain text: {a!r} (quote it)"
                     for a in era.ambiguous if not isinstance(a, str)]
+        for lang in _missing_langs(era.label):
+            problems.append(f"era {era_id}: label has no '{lang}' text")
         seen_pinned: dict[str, str] = {}
         for s in self.scenes(era_id):
+            for lang in _missing_langs(s.title):
+                problems.append(f"{s.id}: title has no '{lang}' text")
             if s.era != era_id:
                 problems.append(f"{s.id}: era is '{s.era}', expected '{era_id}'")
             lo, hi = era.year_range
@@ -109,6 +123,9 @@ class Library:
                 if o.since <= era.end_year:
                     problems.append(
                         f"{s.id}: '{o.id}' existed by {o.since}, not an anachronism in {era_id}")
+                for field in ("name", "fact"):
+                    for lang in _missing_langs(getattr(o, field)):
+                        problems.append(f"{s.id}: object '{o.id}' {field} has no '{lang}' text")
                 if so.id in seen_pinned:
                     problems.append(f"{s.id}: '{so.id}' already used in {seen_pinned[so.id]}")
                 seen_pinned[so.id] = s.id

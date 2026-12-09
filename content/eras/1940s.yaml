@@ -1,7 +1,7 @@
 # Era definition. Everything era-specific lives here so the same pipeline
 # can produce 1990s, 1960s, ... levels by adding another file like this one.
 id: 1940s
-label: { en: "1940s America", zh: "1940 年代美国" }
+label: { en: "1940s America", es: "Estados Unidos, años 40", zh: "1940 年代美国" }
 year_range: [1940, 1949]
 
 # Prepended to every scene prompt.

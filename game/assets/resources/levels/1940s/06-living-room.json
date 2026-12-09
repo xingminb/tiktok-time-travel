@@ -5,6 +5,7 @@
   "year": 1945,
   "title": {
     "en": "Christmas living room",
+    "es": "Salón en Navidad",
     "zh": "圣诞客厅"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "flat-tv",
       "name": {
         "en": "Flat-screen TV",
+        "es": "Televisor plano",
         "zh": "超薄壁挂电视"
       },
-      "fact": "Thin wall-mounted TVs became common in the 2000s.",
+      "fact": {
+        "en": "Thin wall-mounted TVs became common in the 2000s.",
+        "es": "Los televisores planos de pared se volvieron comunes en los años 2000."
+      },
       "since": 2005,
       "box": [
         0.332,
@@ -32,9 +37,13 @@
       "id": "robot-vacuum",
       "name": {
         "en": "Robot vacuum",
+        "es": "Robot aspirador",
         "zh": "扫地机器人"
       },
-      "fact": "Robot vacuums arrived in 2002.",
+      "fact": {
+        "en": "Robot vacuums arrived in 2002.",
+        "es": "Los robots aspiradores llegaron en 2002."
+      },
       "since": 2002,
       "box": [
         0.115,
@@ -47,9 +56,13 @@
       "id": "gaming-chair",
       "name": {
         "en": "Gaming chair",
+        "es": "Silla gamer",
         "zh": "电竞椅"
       },
-      "fact": "Racing-style gaming chairs are a 2000s design.",
+      "fact": {
+        "en": "Racing-style gaming chairs are a 2000s design.",
+        "es": "Las sillas gamer estilo carreras son un diseño de los años 2000."
+      },
       "since": 2006,
       "box": [
         0.745,
@@ -62,9 +75,13 @@
       "id": "game-controller",
       "name": {
         "en": "Game controller",
+        "es": "Mando de videojuegos",
         "zh": "双摇杆游戏手柄"
       },
-      "fact": "Dual-thumbstick controllers date from 1997.",
+      "fact": {
+        "en": "Dual-thumbstick controllers date from 1997.",
+        "es": "Los mandos con dos palancas analógicas son de 1997."
+      },
       "since": 1997,
       "box": [
         0.477,
@@ -77,9 +94,13 @@
       "id": "wifi-router",
       "name": {
         "en": "Wi-Fi router",
+        "es": "Router Wi-Fi",
         "zh": "Wi-Fi 路由器"
       },
-      "fact": "Home Wi-Fi routers spread in the 2000s.",
+      "fact": {
+        "en": "Home Wi-Fi routers spread in the 2000s.",
+        "es": "Los routers Wi-Fi domésticos se extendieron en los años 2000."
+      },
       "since": 2000,
       "box": [
         0.137,
@@ -92,9 +113,13 @@
       "id": "fidget-spinner",
       "name": {
         "en": "Fidget spinner",
+        "es": "Fidget spinner",
         "zh": "指尖陀螺"
       },
-      "fact": "Fidget spinners were the craze of 2017.",
+      "fact": {
+        "en": "Fidget spinners were the craze of 2017.",
+        "es": "Los fidget spinners fueron la locura de 2017."
+      },
       "since": 2017,
       "box": [
         0.766,

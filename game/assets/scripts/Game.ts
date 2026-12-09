@@ -1,6 +1,6 @@
 import {
     _decorator, Color, Component, EventMouse, EventTouch, Graphics, ImageAsset, JsonAsset, Label,
-    Layers, Mask, Node, resources, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
+    Layers, Mask, Node, profiler, resources, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
 } from 'cc';
 import { GameSession, TapResult } from './core/session';
 import { PhotoViewport } from './core/viewport';
@@ -19,20 +19,26 @@ const C = {
     dim: new Color(0, 0, 0, 150), photoBg: hex('#2a2622'), white: hex('#ffffff'),
 };
 
+/** Player-facing languages; the bottom-right button cycles through them. Default: English. */
+const LANGS = ['en', 'es'];
+
 const STR: Record<string, Record<string, string>> = {
     en: {
         level: 'Level', found: 'Found', hint: 'Hint', fit: 'Fit', next: 'Next level', retry: 'Try again',
         won: 'You found them all!', lost: 'Out of hearts', replay: 'Play again', done: 'All levels done!',
         noLevels: 'No levels found.\nRun the pipeline export into\nassets/resources/levels', already: 'Already found',
-        trap: 'That one really existed back then!', miss: 'Nothing out of place there', lang: '中文',
-        stars: 'Total stars',
+        trap: 'That one really existed back then!', miss: 'Nothing out of place there',
+        stars: 'Total stars', intro: 'Find {n} things that don\'t belong', left: '{n} left',
+        langName: 'Español',
     },
-    zh: {
-        level: '关卡', found: '已找到', hint: '提示', fit: '还原', next: '下一关', retry: '再试一次',
-        won: '全部找到了！', lost: '机会用完了', replay: '重新玩', done: '全部通关！',
-        noLevels: '没有找到关卡。\n请先用流水线导出到\nassets/resources/levels', already: '已经找到过了',
-        trap: '这个在那个年代真的有哦！', miss: '这里没有穿越物品', lang: 'EN',
-        stars: '总星数',
+    es: {
+        level: 'Nivel', found: 'Encontrados', hint: 'Pista', fit: 'Ajustar', next: 'Siguiente nivel',
+        retry: 'Reintentar', won: '¡Los encontraste todos!', lost: 'Sin corazones', replay: 'Jugar de nuevo',
+        done: '¡Todos los niveles superados!',
+        noLevels: 'No hay niveles.\nExporta los niveles a\nassets/resources/levels', already: 'Ya encontrado',
+        trap: '¡Eso sí existía en aquella época!', miss: 'Ahí no hay nada fuera de lugar',
+        stars: 'Estrellas', intro: 'Encuentra {n} cosas fuera de su época', left: 'quedan {n}',
+        langName: 'English',
     },
 };
 
@@ -114,6 +120,7 @@ export class Game extends Component {
     @property({ tooltip: 'Hints per level' }) hints = 3;
     @property({ tooltip: 'Maximum zoom, as a multiple of the fitted size' }) maxZoom = 4;
     @property({ tooltip: 'resources path of the level manifest' }) manifestPath = 'levels/manifest';
+    @property({ tooltip: 'Show the engine FPS / draw-call panel' }) showStats = false;
 
     private W = 720;
     private H = 1280;
@@ -138,6 +145,7 @@ export class Game extends Component {
     private listLabel!: Label;
     private hintLabel!: Label;
     private langLabel!: Label;
+    private fitLabel!: Label;
     private toastNode: Node | null = null;
 
     // input
@@ -150,14 +158,18 @@ export class Game extends Component {
         const ui = this.node.getComponent(UITransform)!;
         this.W = ui.width;
         this.H = ui.height;
+        if (this.showStats) profiler.showStats();
+        else profiler.hideStats();
         this.progress = new Progress(sys.localStorage);
-        this.lang = this.progress.data.lang ?? (sys.languageCode.startsWith('zh') ? 'zh' : 'en');
+        const saved = this.progress.data.lang;
+        this.lang = saved && LANGS.includes(saved) ? saved : 'en';
         this.buildChrome();
         this.loadManifest();
     }
 
-    private t(key: string): string {
-        return STR[this.lang]?.[key] ?? STR.en[key] ?? key;
+    private t(key: string, n?: number): string {
+        const s = STR[this.lang]?.[key] ?? STR.en[key] ?? key;
+        return n === undefined ? s : s.replace('{n}', String(n));
     }
 
     // -- static layout -----------------------------------------------------------------------
@@ -187,8 +199,8 @@ export class Game extends Component {
         const bottom = -H / 2 + BOTTOM / 2;
         this.listLabel = mkLabel(this.node, '', 24, C.ink, W - 60, 0, bottom + 62);
         this.hintLabel = mkButton(this.node, '', 200, 72, -W / 2 + 140, bottom - 50, C.hint, C.ink, () => this.useHint());
-        mkButton(this.node, this.t('fit'), 150, 72, 0, bottom - 50, C.card, C.ink, () => this.fitView());
-        this.langLabel = mkButton(this.node, this.t('lang'), 150, 72, W / 2 - 115, bottom - 50, C.card, C.ink,
+        this.fitLabel = mkButton(this.node, this.t('fit'), 150, 72, 0, bottom - 50, C.card, C.ink, () => this.fitView());
+        this.langLabel = mkButton(this.node, this.t('langName'), 150, 72, W / 2 - 115, bottom - 50, C.card, C.ink,
             () => this.toggleLang());
     }
 
@@ -330,7 +342,7 @@ export class Game extends Component {
         switch (r.kind) {
             case 'found':
                 this.drawFound(r.object);
-                this.toast(`✓ ${text(r.object.name, this.lang)}`, r.object.fact);
+                this.toast(text(r.object.name, this.lang), text(r.object.fact, this.lang));
                 break;
             case 'already':
                 this.toast(this.t('already'), text(r.object.name, this.lang));
@@ -434,17 +446,19 @@ export class Game extends Component {
         this.titleLabel.string = text(lv.title, this.lang);
         this.heartsLabel.string = '♥'.repeat(s.hearts) + '♡'.repeat(s.opts.hearts - s.hearts);
         this.countLabel.string = `${this.t('found')} ${s.found.size}/${s.total}`;
-        this.listLabel.string = lv.objects
-            .map((o) => (s.found.has(o.id) ? `✓ ${text(o.name, this.lang)}` : '?'))
-            .join('   ');
+        const names = lv.objects.filter((o) => s.found.has(o.id)).map((o) => text(o.name, this.lang));
+        const left = s.total - names.length;
+        this.listLabel.string = !names.length ? this.t('intro', s.total)
+            : names.join('  ·  ') + (left ? `   (${this.t('left', left)})` : '');
         this.hintLabel.string = `${this.t('hint')} (${s.hintsLeft})`;
     }
 
     private toggleLang() {
-        this.lang = this.lang === 'zh' ? 'en' : 'zh';
+        this.lang = LANGS[(LANGS.indexOf(this.lang) + 1) % LANGS.length];
         this.progress.data.lang = this.lang;
         this.progress.save();
-        this.langLabel.string = this.t('lang');
+        this.langLabel.string = this.t('langName');
+        this.fitLabel.string = this.t('fit');
         this.refreshHud();
     }
 

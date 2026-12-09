@@ -5,6 +5,7 @@
   "year": 1949,
   "title": {
     "en": "Classroom",
+    "es": "Aula",
     "zh": "教室"
   },
   "image": {
@@ -17,9 +18,13 @@
       "id": "smartboard",
       "name": {
         "en": "Interactive whiteboard",
+        "es": "Pizarra digital",
         "zh": "电子白板"
       },
-      "fact": "Interactive whiteboards entered classrooms in the 2000s.",
+      "fact": {
+        "en": "Interactive whiteboards entered classrooms in the 2000s.",
+        "es": "Las pizarras digitales interactivas llegaron a las aulas en los años 2000."
+      },
       "since": 2000,
       "box": [
         0.222,
@@ -32,9 +37,13 @@
       "id": "3d-printer",
       "name": {
         "en": "3D printer",
+        "es": "Impresora 3D",
         "zh": "3D 打印机"
       },
-      "fact": "Desktop 3D printers became affordable around 2009.",
+      "fact": {
+        "en": "Desktop 3D printers became affordable around 2009.",
+        "es": "Las impresoras 3D de escritorio se volvieron asequibles hacia 2009."
+      },
       "since": 2009,
       "box": [
         0.54,
@@ -47,9 +56,13 @@
       "id": "puzzle-cube",
       "name": {
         "en": "Puzzle cube",
+        "es": "Cubo de rompecabezas",
         "zh": "魔方"
       },
-      "fact": "The 3x3 puzzle cube was invented in 1974.",
+      "fact": {
+        "en": "The 3x3 puzzle cube was invented in 1974.",
+        "es": "El cubo de rompecabezas 3x3 se inventó en 1974."
+      },
       "since": 1974,
       "box": [
         0.738,
@@ -62,9 +75,13 @@
       "id": "tablet",
       "name": {
         "en": "Tablet",
+        "es": "Tableta",
         "zh": "平板电脑"
       },
-      "fact": "Tablets went mainstream in 2010.",
+      "fact": {
+        "en": "Tablets went mainstream in 2010.",
+        "es": "Las tabletas se popularizaron en 2010."
+      },
       "since": 2010,
       "box": [
         0.166,
@@ -77,9 +94,13 @@
       "id": "light-up-sneakers",
       "name": {
         "en": "Light-up sneakers",
+        "es": "Zapatillas con luces",
         "zh": "发光鞋"
       },
-      "fact": "Light-up sneakers debuted in 1992.",
+      "fact": {
+        "en": "Light-up sneakers debuted in 1992.",
+        "es": "Las zapatillas con luces debutaron en 1992."
+      },
       "since": 1992,
       "box": [
         0.545,
@@ -92,9 +113,13 @@
       "id": "led-clock",
       "name": {
         "en": "LED digital clock",
+        "es": "Reloj digital LED",
         "zh": "LED 数字钟"
       },
-      "fact": "LED digital clocks arrived in the 1970s.",
+      "fact": {
+        "en": "LED digital clocks arrived in the 1970s.",
+        "es": "Los relojes digitales LED llegaron en los años 70."
+      },
       "since": 1970,
       "box": [
         0.742,

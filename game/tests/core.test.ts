@@ -115,4 +115,6 @@ test('manifest helpers', () => {
     assert.deepEqual(playlist(m).map((l) => l.id), ['a']);
     assert.equal(text({ en: 'Hi', zh: '嗨' }, 'zh'), '嗨');
     assert.equal(text({ en: 'Hi' }, 'es'), 'Hi');
+    assert.equal(text({ en: 'Hi', es: 'Hola' }, 'es'), 'Hola');
+    assert.equal(text('plain', 'es'), 'plain');
 });

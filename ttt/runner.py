@@ -9,12 +9,15 @@ candidate for the current prompt.
 """
 from __future__ import annotations
 
+import io
 import json
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+
+from PIL import Image
 
 from .content import Library
 from .planner import build_plan, save_plan
@@ -71,10 +74,29 @@ def normalize_qa(raw: dict, expected: list[str], cfg: dict) -> dict:
     small = sum(o["too_small"] for o in objs)
     text_errors = list(raw.get("text_errors") or [])
     score = found / max(1, len(objs)) - 0.15 * len(unexpected) - 0.05 * len(text_errors) - 0.05 * small
-    passed = found == len(objs) and len(unexpected) <= cfg["max_unexpected"]
+    single = raw.get("single_photo") is not False
+    passed = found == len(objs) and len(unexpected) <= cfg["max_unexpected"] and single
     return {"objects": objs, "unexpected": unexpected, "text_errors": text_errors,
-            "issues": list(raw.get("issues") or []), "found": found, "total": len(objs),
+            "issues": list(raw.get("issues") or []) + ([] if single else ["collage / multiple panels"]),
+            "single_photo": single, "found": found, "total": len(objs),
             "score": round(score, 3), "passed": passed}
+
+
+def qa_image(path: Path, mime: str, max_side: int) -> tuple[bytes, str]:
+    """Downscale for QA: boxes are normalized, so a smaller image gives the same answer faster."""
+    data = path.read_bytes()
+    if not max_side:
+        return data, mime
+    with Image.open(io.BytesIO(data)) as im:
+        if max(im.size) <= max_side and mime == "image/jpeg":
+            return data, mime
+        if im.text.get("fake_boxes") if hasattr(im, "text") else False:
+            return data, mime  # fake provider reads its boxes from PNG metadata
+        im = im.convert("RGB")
+        im.thumbnail((max_side, max_side), Image.LANCZOS)
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=88)
+        return buf.getvalue(), "image/jpeg"
 
 
 class Budget:
@@ -178,9 +200,9 @@ class Runner:
         return c
 
     def _qa(self, sdir: Path, c: dict, era, expected: list[dict]) -> None:
-        img = (sdir / c["file"]).read_bytes()
+        img, mime = qa_image(sdir / c["file"], c["mime"], self.cfg["qa"].get("max_side", 1024))
         try:
-            raw = self.provider.inspect(img, c["mime"], era.label.get("en", era.id), expected, era.ambiguous)
+            raw = self.provider.inspect(img, mime, era.label.get("en", era.id), expected, era.ambiguous)
         except ProviderError as e:
             self.log(f"  {sdir.name}: QA failed for {c['file']}: {e}")
             return
@@ -192,6 +214,20 @@ class Runner:
         self.log(f"  {sdir.name}: QA {c['file']}: {q['found']}/{q['total']} found, "
                  f"{len(q['unexpected'])} unexpected, score {q['score']}"
                  f"{' PASS' if q['passed'] else ''}")
+
+    def requa(self, era_id: str, only: list[str] | None = None) -> None:
+        """Re-run QA on every existing candidate (after changing QA rules or model)."""
+        plan = build_plan(self.lib, era_id, self.work)
+        era = self.lib.era(era_id)
+        jobs = []
+        for sid, entry in plan["scenes"].items():
+            if only and sid not in only:
+                continue
+            expected = [{"id": a["id"], "prompt": self.lib.objects[a["id"]].prompt} for a in entry["objects"]]
+            sdir = self.work / era_id / sid
+            jobs += [(sdir, c, expected) for c in candidates(sdir)]
+        with ThreadPoolExecutor(max_workers=self.cfg["image"]["concurrency"]) as ex:
+            list(ex.map(lambda j: self._qa(j[0], j[1], era, j[2]), jobs))
 
     # -- all scenes ----------------------------------------------------------
     def run(self, era_id: str, only: list[str] | None = None, force: bool = False) -> list[dict]:

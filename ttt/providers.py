@@ -44,12 +44,16 @@ Return JSON with this shape:
                "box_2d": [ymin, xmin, ymax, xmax], "note": "<short>"}}],
   "unexpected": [{{"label": "<what it is>", "box_2d": [ymin, xmin, ymax, xmax]}}],
   "text_errors": ["<misspelled or garbled sign text>"],
+  "single_photo": true/false,
   "issues": ["<anything else that would confuse players: object too small, cropped,
               ambiguous shape, distorted people>"]
 }}
 Rules:
-- box_2d is normalized to 0-1000 and tightly encloses the whole object (include the person
-  only when the object is something they wear or ride).
+- box_2d is normalized to 0-1000 and tightly encloses ONLY the object itself, never the
+  person holding, wearing or riding it (earbuds: just the ear area; shoes: just the shoes;
+  scooter: the scooter, not the rider).
+- single_photo is false if the image is a collage, triptych, grid, split into panels, or
+  contains several separate pictures; true for one continuous photograph.
 - One entry per listed id, in the same order. found=false and box_2d=null if it is missing
   or does not clearly look like the description.
 - "unexpected": any OTHER object that looks clearly modern for {era}, which a player might
@@ -177,7 +181,7 @@ class FakeProvider:
                             "note": "fake"})
             else:
                 out.append({"id": o["id"], "found": False, "confidence": 0, "box_2d": None})
-        return {"objects": out, "unexpected": [], "text_errors": [], "issues": []}
+        return {"objects": out, "unexpected": [], "text_errors": [], "issues": [], "single_photo": True}
 
 
 def make_provider(name: str, image_model: str, qa_model: str):

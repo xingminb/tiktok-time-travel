@@ -18,7 +18,8 @@ qa:
   model: gemini-3.8-flash   # vision model that finds the objects and draws boxes
   min_confidence: 0.5       # below this an object counts as missing
   min_box_width: 0.08       # boxes narrower than this fraction of the image get a "too small" flag
-  max_unexpected: 0         # unexpected modern-looking items allowed before a candidate fails
+  max_unexpected: 0
+  max_side: 1024            # images are downscaled to this before QA (faster, same boxes)         # unexpected modern-looking items allowed before a candidate fails
 
 # Rough USD per generated image, for the cost log and --budget. Check ai.google.dev/pricing.
 pricing:

@@ -3,6 +3,7 @@
   validate   check the content library for mistakes
   plan       assign objects to scenes and write the prompts (no API calls)
   run        generate + QA until each scene has a passing candidate
+  qa         re-run QA on existing images (after changing QA rules/model)
   status     table of every scene's state
   review     open the local review UI
   export     write approved levels to dist/
@@ -83,6 +84,15 @@ def cmd_run(cfg, args):
     return 0
 
 
+def cmd_qa(cfg, args):
+    from .runner import Runner
+    if args.model:
+        cfg["qa"]["model"] = args.model
+    r = Runner(cfg, ROOT, provider=args.provider)
+    r.requa(args.era, only=args.scene)
+    return 0
+
+
 def cmd_status(cfg, args):
     from .runner import best_candidate, candidates, load_review
     lib = Library(ROOT / cfg["paths"]["content"])
@@ -144,6 +154,9 @@ def main(argv=None) -> int:
     p.add_argument("--candidates", type=int); p.add_argument("--max-attempts", type=int)
     p.add_argument("--budget", type=float, help="stop generating once this many USD are spent")
     p.add_argument("--force", action="store_true", help="also rerun approved/rejected scenes")
+    p = sub.add_parser("qa", help="re-run QA on existing candidates")
+    p.add_argument("--era", required=True); p.add_argument("--scene", action="append")
+    p.add_argument("--provider", choices=["gemini", "fake"]); p.add_argument("--model")
     p = sub.add_parser("status"); p.add_argument("--era", required=True)
     p = sub.add_parser("review"); p.add_argument("--host", default="127.0.0.1")
     p.add_argument("--port", type=int, default=8765)
@@ -167,7 +180,7 @@ def main(argv=None) -> int:
 
 
 def _dispatch(cfg, args) -> int:
-    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "status": cmd_status,
+    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status,
             "review": cmd_review, "export": cmd_export, "models": cmd_models}[args.cmd](cfg, args)
 
 

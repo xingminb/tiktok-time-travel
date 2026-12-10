@@ -1,6 +1,6 @@
 import {
-    _decorator, Color, Component, EventMouse, EventTouch, Graphics, ImageAsset, JsonAsset, Label,
-    Layers, Mask, Node, profiler, resources, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
+    _decorator, AudioClip, AudioSource, Color, Component, EventMouse, EventTouch, Graphics, ImageAsset, JsonAsset, Label,
+    input, Input, Layers, Mask, Node, profiler, resources, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
 } from 'cc';
 import { GameSession, TapResult } from './core/session';
 import { PhotoViewport } from './core/viewport';
@@ -24,7 +24,7 @@ const LANGS = ['en', 'es'];
 
 const STR: Record<string, Record<string, string>> = {
     en: {
-        level: 'Level', found: 'Found', hint: 'Hint', fit: 'Fit', next: 'Next level', retry: 'Try again',
+        level: 'Level', found: 'Found', hint: 'Hint', musicOn: '♪ On', musicOff: '♪ Off', next: 'Next level', retry: 'Try again',
         won: 'You found them all!', lost: 'Out of hearts', replay: 'Play again', done: 'All levels done!',
         noLevels: 'No levels found.\nRun the pipeline export into\nassets/resources/levels', already: 'Already found',
         trap: 'That one really existed back then!', miss: 'Nothing out of place there',
@@ -32,7 +32,7 @@ const STR: Record<string, Record<string, string>> = {
         langName: 'Español',
     },
     es: {
-        level: 'Nivel', found: 'Encontrados', hint: 'Pista', fit: 'Ajustar', next: 'Siguiente nivel',
+        level: 'Nivel', found: 'Encontrados', hint: 'Pista', musicOn: '♪ Sí', musicOff: '♪ No', next: 'Siguiente nivel',
         retry: 'Reintentar', won: '¡Los encontraste todos!', lost: 'Sin corazones', replay: 'Jugar de nuevo',
         done: '¡Todos los niveles superados!',
         noLevels: 'No hay niveles.\nExporta los niveles a\nassets/resources/levels', already: 'Ya encontrado',
@@ -48,6 +48,15 @@ const TAP_SLOP = 14; // px of movement before a touch counts as a drag
 
 function touchId(e: EventTouch): number {
     return e.getID() ?? 0;
+}
+
+function shuffle<T>(a: T[]): T[] {
+    const out = [...a];
+    for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
 }
 
 function hex(h: string): Color {
@@ -121,6 +130,8 @@ export class Game extends Component {
     @property({ tooltip: 'Maximum zoom, as a multiple of the fitted size' }) maxZoom = 4;
     @property({ tooltip: 'resources path of the level manifest' }) manifestPath = 'levels/manifest';
     @property({ tooltip: 'Show the engine FPS / draw-call panel' }) showStats = false;
+    @property({ tooltip: 'resources folder holding <era>/ music tracks' }) musicPath = 'music';
+    @property({ tooltip: 'Background music volume, 0-1', range: [0, 1, 0.05], slide: true }) musicVolume = 0.45;
 
     private W = 720;
     private H = 1280;
@@ -145,7 +156,14 @@ export class Game extends Component {
     private listLabel!: Label;
     private hintLabel!: Label;
     private langLabel!: Label;
-    private fitLabel!: Label;
+    private musicLabel!: Label;
+
+    // background music
+    private audio!: AudioSource;
+    private musicOn = true;
+    private musicEra = '';
+    private tracks: AudioClip[] = [];
+    private track = -1;
     private toastNode: Node | null = null;
 
     // input
@@ -163,7 +181,9 @@ export class Game extends Component {
         this.progress = new Progress(sys.localStorage);
         const saved = this.progress.data.lang;
         this.lang = saved && LANGS.includes(saved) ? saved : 'en';
+        this.musicOn = this.progress.data.music !== false;
         this.buildChrome();
+        this.setupAudio();
         this.loadManifest();
     }
 
@@ -199,7 +219,8 @@ export class Game extends Component {
         const bottom = -H / 2 + BOTTOM / 2;
         this.listLabel = mkLabel(this.node, '', 24, C.ink, W - 60, 0, bottom + 62);
         this.hintLabel = mkButton(this.node, '', 200, 72, -W / 2 + 140, bottom - 50, C.hint, C.ink, () => this.useHint());
-        this.fitLabel = mkButton(this.node, this.t('fit'), 150, 72, 0, bottom - 50, C.card, C.ink, () => this.fitView());
+        this.musicLabel = mkButton(this.node, this.musicText(), 150, 72, 0, bottom - 50, C.card, C.ink,
+            () => this.toggleMusic());
         this.langLabel = mkButton(this.node, this.t('langName'), 150, 72, W / 2 - 115, bottom - 50, C.card, C.ink,
             () => this.toggleLang());
     }
@@ -317,6 +338,7 @@ export class Game extends Component {
         this.vp = new PhotoViewport(vt.width, vt.height, iw, ih, this.maxZoom);
         this.applyView();
         this.refreshHud();
+        this.loadMusic(level.era);
     }
 
     // -- view ----------------------------------------------------------------------------------
@@ -436,6 +458,63 @@ export class Game extends Component {
         }
     }
 
+    // -- background music ------------------------------------------------------------------------
+
+    private setupAudio() {
+        this.audio = this.node.addComponent(AudioSource);
+        this.audio.playOnAwake = false;
+        this.audio.loop = false;
+        this.audio.volume = this.musicVolume;
+        this.node.on(AudioSource.EventType.ENDED, () => this.nextTrack());
+        // Browsers block sound until the player touches the page: start on the first touch.
+        input.once(Input.EventType.TOUCH_END, () => this.resumeMusic());
+    }
+
+    /** Load the era's tracks (resources/music/<era>/, from `python -m ttt music`); no folder = silence. */
+    private loadMusic(era: string) {
+        if (era === this.musicEra) return;
+        this.musicEra = era;
+        resources.loadDir(`${this.musicPath}/${era}`, AudioClip, (err, clips) => {
+            if (era !== this.musicEra) return; // the player moved on to another era meanwhile
+            if (err || !clips?.length) {
+                console.warn('[Game] no music for', era, err ?? '');
+                this.tracks = [];
+                this.audio.stop();
+                return;
+            }
+            this.tracks = shuffle(clips);
+            this.track = -1;
+            this.nextTrack();
+        });
+    }
+
+    private nextTrack() {
+        if (!this.tracks.length) return;
+        this.track = (this.track + 1) % this.tracks.length;
+        this.audio.stop();
+        this.audio.clip = this.tracks[this.track];
+        if (this.musicOn) this.audio.play();
+    }
+
+    private resumeMusic() {
+        if (!this.musicOn || !this.tracks.length || this.audio.playing) return;
+        if (!this.audio.clip) this.nextTrack();
+        else this.audio.play();
+    }
+
+    private toggleMusic() {
+        this.musicOn = !this.musicOn;
+        this.progress.data.music = this.musicOn;
+        this.progress.save();
+        if (this.musicOn) this.resumeMusic();
+        else this.audio.pause();
+        this.musicLabel.string = this.musicText();
+    }
+
+    private musicText(): string {
+        return this.t(this.musicOn ? 'musicOn' : 'musicOff');
+    }
+
     // -- HUD, overlays, toasts -------------------------------------------------------------------
 
     private refreshHud() {
@@ -458,7 +537,7 @@ export class Game extends Component {
         this.progress.data.lang = this.lang;
         this.progress.save();
         this.langLabel.string = this.t('langName');
-        this.fitLabel.string = this.t('fit');
+        this.musicLabel.string = this.musicText();
         this.refreshHud();
     }
 

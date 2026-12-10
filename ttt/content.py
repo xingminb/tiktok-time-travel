@@ -15,6 +15,8 @@ class Era:
     style: str
     rules: str
     ambiguous: list = field(default_factory=list)
+    # Background music: {"style": <shared prompt text>, "tracks": [{"id", "prompt"}, ...]}
+    music: dict = field(default_factory=dict)
 
     @property
     def end_year(self) -> int:

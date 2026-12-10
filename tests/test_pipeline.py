@@ -174,3 +174,17 @@ def test_validate_requires_player_languages(project):
     problems = Library(root / "content").validate("1940s")
     assert "01-street-corner: object 'e-scooter' name has no 'es' text" in problems
     assert "01-street-corner: object 'e-scooter' fact has no 'es' text" in problems
+
+
+def test_music_is_generated_once_per_prompt_and_copied_for_cocos(project):
+    from ttt.music import generate_music
+    root, cfg = project
+    out = root / "cocos-music"
+    res = generate_music(cfg, root, "1940s", provider="fake", cocos=out, log=lambda *_: None)
+    assert [r["result"] for r in res] == ["generated"] * 4
+    assert sorted(p.name for p in (out / "1940s").iterdir()) == \
+        ["ballad.wav", "boogie.wav", "jive.wav", "swing.wav"]
+    again = generate_music(cfg, root, "1940s", provider="fake", log=lambda *_: None)
+    assert {r["result"] for r in again} == {"kept"}
+    meta = json.loads((root / "work/music/1940s/swing.json").read_text(encoding="utf-8"))
+    assert "Instrumental only" in meta["prompt"] and "big band swing" in meta["prompt"]

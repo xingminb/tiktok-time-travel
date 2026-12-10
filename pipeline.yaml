@@ -37,3 +37,10 @@ export:
   quality: 82               # webp quality (web export)
   jpeg_quality: 85          # jpg quality (Cocos export)
   base_url: ""              # e.g. https://cdn.intellispeech.com ; empty = relative paths
+
+music:
+  provider: gemini          # gemini | fake (a short test tone, free)
+  model: lyria-3.5          # full songs (~2 min); lyria-3-clip-preview = 30 s clips
+  pricing:                  # USD per track; check ai.google.dev/pricing
+    lyria-3.5: 0.08
+    lyria-3-clip-preview: 0.04

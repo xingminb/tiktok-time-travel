@@ -8,6 +8,7 @@
   sheet      contact sheet image of the best candidate per scene
   review     open the local review UI
   export     write approved levels to dist/
+  music      generate the era's background music (Lyria)
   models     list the models your API key can use
 """
 from __future__ import annotations
@@ -76,8 +77,8 @@ def cmd_run(cfg, args):
         cfg["image"]["max_attempts"] = args.max_attempts
     r = Runner(cfg, ROOT, provider=args.provider, budget=args.budget)
     r.keep_passing = args.keep_passing
-    print(f"era {args.era} · image model {r.provider.image_model} · QA model {r.provider.qa_model}"
-          + (f" · budget ${args.budget}" if args.budget is not None else ""))
+    print(f"era {args.era} 路 image model {r.provider.image_model} 路 QA model {r.provider.qa_model}"
+          + (f" 路 budget ${args.budget}" if args.budget is not None else ""))
     results = r.run(args.era, only=args.scene, force=args.force)
     print()
     for res in results:
@@ -115,7 +116,7 @@ def cmd_status(cfg, args):
     costs = work / "costs.jsonl"
     if costs.exists():
         total = sum(json.loads(l).get("cost", 0) for l in costs.read_text().splitlines() if l.strip())
-        print(f"\ntotal image spend so far: ${total:.2f}")
+        print(f"\ntotal spend so far (images + music): ${total:.2f}")
     return 0
 
 
@@ -142,6 +143,17 @@ def cmd_export(cfg, args):
     print(f"\nexported {len(res['exported'])} level(s); manifest: {res['manifest']}")
     for sid, st in res["skipped"]:
         print(f"  skipped {sid} ({st})")
+    return 0
+
+
+def cmd_music(cfg, args):
+    from .music import generate_music
+    res = generate_music(cfg, ROOT, args.era, only=args.track, force=args.force,
+                         provider=args.provider, model=args.model, budget=args.budget,
+                         cocos=Path(args.cocos) if args.cocos else None)
+    print()
+    for r in res:
+        print(f"{r['track']:<24} {r['result']:<12} {r['file'].name if r['file'] else ''}")
     return 0
 
 
@@ -187,6 +199,14 @@ def main(argv=None) -> int:
                    help="write into a Cocos project, e.g. game/assets/resources/levels")
     p.add_argument("--include-passing", action="store_true",
                    help="also export unreviewed scenes with a QA-passing image (for playtesting)")
+    p = sub.add_parser("music", help="generate the era's background music tracks")
+    p.add_argument("--era", required=True)
+    p.add_argument("--track", action="append", help="only this track id (repeatable)")
+    p.add_argument("--provider", choices=["gemini", "fake"]); p.add_argument("--model")
+    p.add_argument("--force", action="store_true", help="regenerate even if the prompt is unchanged")
+    p.add_argument("--budget", type=float, help="stop once this many USD are spent")
+    p.add_argument("--cocos", metavar="DIR",
+                   help="copy the tracks into a Cocos project, e.g. game/assets/resources/music")
     p = sub.add_parser("models"); p.add_argument("--all", action="store_true")
 
     args = ap.parse_args(argv)
@@ -207,7 +227,7 @@ def main(argv=None) -> int:
 
 def _dispatch(cfg, args) -> int:
     return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet,
-            "review": cmd_review, "export": cmd_export, "models": cmd_models}[args.cmd](cfg, args)
+            "review": cmd_review, "export": cmd_export, "music": cmd_music, "models": cmd_models}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":

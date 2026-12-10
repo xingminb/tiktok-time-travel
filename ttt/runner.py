@@ -288,7 +288,13 @@ class Runner:
         return results
 
 
-def best_candidate(scene_dir: Path, prompt_hash: str | None = None) -> dict | None:
-    cs = [c for c in candidates(scene_dir) if c.get("qa")
+def best_candidate(scene_dir: Path, prompt_hash: str | None = None,
+                   prefer_hash: str | None = None) -> dict | None:
+    """Best QA'd candidate. prefer_hash ranks images made from that prompt first (the scene's
+    current prompt), and ties go to the newest candidate."""
+    cs = [(i, c) for i, c in enumerate(candidates(scene_dir)) if c.get("qa")
           and (prompt_hash is None or c["prompt_hash"] == prompt_hash)]
-    return max(cs, key=lambda c: (c["qa"]["passed"], c["qa"]["score"]), default=None)
+    best = max(cs, key=lambda ic: (ic[1]["qa"]["passed"],
+                                   prefer_hash is not None and ic[1].get("prompt_hash") == prefer_hash,
+                                   ic[1]["qa"]["score"], ic[0]), default=None)
+    return best[1] if best else None

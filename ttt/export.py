@@ -56,7 +56,7 @@ def _collect(lib: Library, work: Path, era_id: str, include_passing: bool):
                 raise ExportError(f"{sid}: approved candidate '{review.get('candidate')}' not found")
             edited = review.get("boxes", {})
         elif include_passing and review["status"] != "rejected":
-            cand = best_candidate(sdir)
+            cand = best_candidate(sdir, prefer_hash=entry.get("prompt_hash"))
             if not cand or not cand["qa"]["passed"]:
                 skipped.append((sid, "no passing image"))
                 continue

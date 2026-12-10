@@ -26,6 +26,8 @@ python -m ttt run    --era 1940s --budget 5   # generate + QA, stop after $5
 python -m ttt status --era 1940s           # what is done, what needs attention, spend so far
 python -m ttt sheet  --era 1940s           # one image with the best candidate of every scene + boxes
 python -m ttt qa     --era 1940s           # re-check existing images after changing QA rules/model
+python -m ttt prompts --era 1940s          # prompts/1940s.md: paste into ChatGPT/Gemini by hand
+python -m ttt import  --era 1940s ~/Downloads/chatgpt/   # hand-made images (named <scene>.png) -> QA + boxes
 python -m ttt review                       # http://localhost:8765 : approve / redraw boxes / redo
 python -m ttt run    --era 1940s           # regenerates only scenes you marked redo
 python -m ttt export --era 1940s           # approved levels -> dist/

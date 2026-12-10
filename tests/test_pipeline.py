@@ -174,3 +174,20 @@ def test_validate_requires_player_languages(project):
     problems = Library(root / "content").validate("1940s")
     assert "01-street-corner: object 'e-scooter' name has no 'es' text" in problems
     assert "01-street-corner: object 'e-scooter' fact has no 'es' text" in problems
+
+
+def test_import_manual_images(project, tmp_path):
+    from PIL import Image
+    root, cfg = project
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    Image.new("RGB", (64, 96), "gray").save(inbox / "03-diner.png")
+    Image.new("RGB", (64, 96), "gray").save(inbox / "not-a-scene.png")
+    (inbox / "notes.txt").write_text("x")
+    r = Runner(cfg, root, log=lambda *_: None)
+    report = r.import_images("1940s", sorted(inbox.iterdir()), source="chatgpt")
+    assert any(line.startswith("03-diner.png -> 03-diner/cand-001.png") for line in report)
+    assert any("not-a-scene.png: skipped" in line for line in report)
+    assert any("notes.txt: skipped" in line for line in report)
+    meta = json.loads((root / "work/1940s/03-diner/cand-001.json").read_text())
+    assert meta["model"] == "chatgpt" and meta["cost"] == 0.0 and "qa" in meta

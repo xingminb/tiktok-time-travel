@@ -5,6 +5,8 @@
   run        generate + QA until each scene has a passing candidate
   qa         re-run QA on existing images (after changing QA rules/model)
   status     table of every scene's state
+  import     add images made by hand (named after their scene) and QA them
+  prompts    write the prompts as Markdown, for generating images by hand in a chat app
   sheet      contact sheet image of the best candidate per scene
   review     open the local review UI
   export     write approved levels to dist/
@@ -119,6 +121,29 @@ def cmd_status(cfg, args):
     return 0
 
 
+def cmd_import(cfg, args):
+    from .runner import Runner
+    files = []
+    for f in args.files:
+        p = Path(f)
+        files += sorted(x for x in p.iterdir() if x.is_file()) if p.is_dir() else [p]
+    r = Runner(cfg, ROOT, provider=args.provider)
+    for line in r.import_images(args.era, files, source=args.source):
+        print(line)
+    return 0
+
+
+def cmd_prompts(cfg, args):
+    from .prompts_md import prompts_markdown
+    lib = Library(ROOT / cfg["paths"]["content"])
+    md = prompts_markdown(lib, args.era, ROOT / cfg["paths"]["work"])
+    out = Path(args.out) if args.out else ROOT / "prompts" / f"{args.era}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(md, encoding="utf-8")
+    print(out)
+    return 0
+
+
 def cmd_sheet(cfg, args):
     from .sheet import contact_sheet
     work = ROOT / cfg["paths"]["work"]
@@ -178,6 +203,13 @@ def main(argv=None) -> int:
     p.add_argument("--era", required=True); p.add_argument("--scene", action="append")
     p.add_argument("--provider", choices=["gemini", "fake"]); p.add_argument("--model")
     p = sub.add_parser("status"); p.add_argument("--era", required=True)
+    p = sub.add_parser("import", help="add images made by hand (e.g. ChatGPT), then QA them")
+    p.add_argument("--era", required=True)
+    p.add_argument("files", nargs="+", help="image files or folders; name each after its scene id")
+    p.add_argument("--source", default="chatgpt", help="label stored with the image (default chatgpt)")
+    p.add_argument("--provider", choices=["gemini", "fake"], help="QA provider (default from config)")
+    p = sub.add_parser("prompts", help="write the era's prompts as Markdown for chat apps")
+    p.add_argument("--era", required=True); p.add_argument("--out")
     p = sub.add_parser("sheet", help="contact sheet of the best image per scene")
     p.add_argument("--era", required=True); p.add_argument("--out")
     p = sub.add_parser("review"); p.add_argument("--host", default="127.0.0.1")
@@ -206,7 +238,7 @@ def main(argv=None) -> int:
 
 
 def _dispatch(cfg, args) -> int:
-    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet,
+    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet, "prompts": cmd_prompts, "import": cmd_import,
             "review": cmd_review, "export": cmd_export, "models": cmd_models}[args.cmd](cfg, args)
 
 

@@ -1,0 +1,24 @@
+id: 13-typing-pool
+era: 1940s
+year: 1946
+title:
+  en: Office typing pool
+  es: Oficina de mecanógrafas
+  zh: 打字员办公室
+tags:
+- office
+setting: 'A busy 1940s office typing pool: rows of secretaries at heavy black typewriters, filing cabinets,
+  a wall clock, desk telephones, ashtrays, a manager in a vest and tie, tall windows with blinds.'
+objects:
+- id: flat-monitor
+  where: bottom left
+- id: mesh-chair
+  where: middle right
+- id: split-keyboard
+  where: top center
+- id: video-call-screen
+  where: top left
+- id: call-headset
+  where: middle left
+- id: treadmill-desk
+  where: bottom right

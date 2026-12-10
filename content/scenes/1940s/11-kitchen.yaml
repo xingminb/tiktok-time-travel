@@ -1,0 +1,25 @@
+id: 11-kitchen
+era: 1940s
+year: 1948
+title:
+  en: Family kitchen
+  es: Cocina familiar
+  zh: 家庭厨房
+tags:
+- kitchen
+setting: 'A cheerful American home kitchen: a mother in a 1940s house dress and apron baking pies, a checkered
+  floor, an enamel stove, a rounded 1940s refrigerator, glass jars of flour, a radio on the windowsill,
+  children sneaking cookies at a wooden table.'
+objects:
+- id: air-fryer
+  where: bottom right
+- id: pod-coffee-machine
+  where: top right
+- id: smart-speaker
+  where: top left
+- id: led-kettle
+  where: top center
+- id: multicooker
+  where: middle right
+- id: smart-fridge
+  where: bottom left

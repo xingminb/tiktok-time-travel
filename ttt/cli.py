@@ -6,6 +6,7 @@
   qa         re-run QA on existing images (after changing QA rules/model)
   status     table of every scene's state
   import     add images made by hand (named after their scene) and QA them
+  objects    list which scene uses each object and which are free (content/object-usage.md)
   prompts    write the prompts as Markdown, for generating images by hand in a chat app
   sheet      contact sheet image of the best candidate per scene
   review     open the local review UI
@@ -55,6 +56,7 @@ def cmd_plan(cfg, args):
     work = ROOT / cfg["paths"]["work"]
     plan = build_plan(lib, args.era, work, replan=args.replan)
     path = save_plan(work, args.era, plan)
+    write_usage(cfg)
     for sid, e in plan["scenes"].items():
         print(f"{sid}: {', '.join(a['id'] for a in e['objects'])}")
         if args.show:
@@ -121,6 +123,22 @@ def cmd_status(cfg, args):
     return 0
 
 
+def write_usage(cfg) -> Path:
+    from .usage import usage_markdown
+    lib = Library(ROOT / cfg["paths"]["content"])
+    out = ROOT / cfg["paths"]["content"] / "object-usage.md"
+    out.write_text(usage_markdown(lib), encoding="utf-8")
+    return out
+
+
+def cmd_objects(cfg, args):
+    out = write_usage(cfg)
+    lib = Library(ROOT / cfg["paths"]["content"])
+    used = lib.usage()
+    print(f"{len(used)} used, {len(lib.objects) - len(used)} free, {len(lib.objects)} total -> {out.relative_to(ROOT)}")
+    return 0
+
+
 def cmd_import(cfg, args):
     from .runner import Runner
     files = []
@@ -136,8 +154,9 @@ def cmd_import(cfg, args):
 def cmd_prompts(cfg, args):
     from .prompts_md import prompts_markdown
     lib = Library(ROOT / cfg["paths"]["content"])
-    md = prompts_markdown(lib, args.era, ROOT / cfg["paths"]["work"])
-    out = Path(args.out) if args.out else ROOT / "prompts" / f"{args.era}.md"
+    md = prompts_markdown(lib, args.era, ROOT / cfg["paths"]["work"], start=args.start)
+    suffix = f"-from-{args.start}" if args.start else ""
+    out = Path(args.out) if args.out else ROOT / "prompts" / f"{args.era}{suffix}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(md, encoding="utf-8")
     print(out)
@@ -210,6 +229,8 @@ def main(argv=None) -> int:
     p.add_argument("--provider", choices=["gemini", "fake"], help="QA provider (default from config)")
     p = sub.add_parser("prompts", help="write the era's prompts as Markdown for chat apps")
     p.add_argument("--era", required=True); p.add_argument("--out")
+    p.add_argument("--start", help="first scene id to include, e.g. 11-kitchen (default: all)")
+    p = sub.add_parser("objects", help="write content/object-usage.md: used and free objects")
     p = sub.add_parser("sheet", help="contact sheet of the best image per scene")
     p.add_argument("--era", required=True); p.add_argument("--out")
     p = sub.add_parser("review"); p.add_argument("--host", default="127.0.0.1")
@@ -238,7 +259,7 @@ def main(argv=None) -> int:
 
 
 def _dispatch(cfg, args) -> int:
-    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet, "prompts": cmd_prompts, "import": cmd_import,
+    return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet, "prompts": cmd_prompts, "import": cmd_import, "objects": cmd_objects,
             "review": cmd_review, "export": cmd_export, "models": cmd_models}[args.cmd](cfg, args)
 
 

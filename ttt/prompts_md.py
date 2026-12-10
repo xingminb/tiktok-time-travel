@@ -24,15 +24,20 @@ Common fixes: `make it one single photograph, not a collage` · `remove the bicy
 """
 
 
-def prompts_markdown(lib: Library, era_id: str, work: Path) -> str:
+def prompts_markdown(lib: Library, era_id: str, work: Path, start: str | None = None) -> str:
     era = lib.era(era_id)
     plan = build_plan(lib, era_id, work)
     scenes = {s.id: s for s in lib.scenes(era_id)}
     ids = list(plan["scenes"])
+    if start:
+        if start not in ids:
+            raise ValueError(f"unknown scene '{start}'")
+        ids = ids[ids.index(start):]
     out = [HEADER.format(era_label=era.label.get("en", era_id), era=era_id, n=len(ids),
                          first=ids[0] if ids else "01-scene")]
-    for i, sid in enumerate(ids, 1):
+    for sid in ids:
         s, e = scenes[sid], plan["scenes"][sid]
+        i = int(sid.split("-")[0]) if sid.split("-")[0].isdigit() else ids.index(sid) + 1
         title = s.title.get("en", sid) + (f" · {s.title['zh']}" if s.title.get("zh") else "")
         out.append(f"---\n\n## {i}. {title} ({s.year})\n\nFile name: `{sid}.png`\n")
         out.append("```\nCreate one image.\n\n" + e["prompt"] + "\n```\n")

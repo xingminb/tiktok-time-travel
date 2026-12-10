@@ -1,0 +1,22 @@
+id: 20-ice-rink
+era: 1940s
+year: 1945
+title:
+  en: Winter ice rink
+  es: Pista de hielo
+  zh: 冬季溜冰场
+tags:
+- winter
+setting: 'An outdoor ice-skating rink in winter: skaters in wool coats, scarves and mittens, couples holding
+  hands, children falling, snowy trees, a warming hut, a hot cocoa stand.'
+objects:
+- id: snow-cannon
+  where: top left
+- id: snowmobile
+  where: middle left
+- id: skate-aid
+  where: top right
+- id: patio-heater
+  where: top center
+- id: snowboard
+  where: middle right

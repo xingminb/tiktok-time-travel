@@ -1,0 +1,22 @@
+id: 19-park-picnic
+era: 1940s
+year: 1941
+title:
+  en: Park picnic
+  es: Picnic en el parque
+  zh: 公园野餐
+tags:
+- park
+setting: 'A sunny Sunday in a big city park: families on picnic blankets with wicker baskets, a pond with
+  rowboats, couples strolling, children with hoops, a bandstand, tall trees.'
+objects:
+- id: roundnet
+  where: bottom left
+- id: air-lounger
+  where: bottom center
+- id: electric-unicycle
+  where: middle left
+- id: paddleboard
+  where: top left
+- id: slackline
+  where: middle right

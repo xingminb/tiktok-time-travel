@@ -1,0 +1,22 @@
+id: 14-grocery
+era: 1940s
+year: 1949
+title:
+  en: Corner grocery
+  es: Tienda de ultramarinos
+  zh: 街角杂货店
+tags:
+- grocery
+setting: 'A neighborhood grocery store: wooden shelves stacked with tins and boxes, a butcher counter,
+  a grocer in a white apron, barrels of apples, a cash register, women with wicker baskets and children.'
+objects:
+- id: noodle-cups
+  where: bottom center
+- id: inventory-robot
+  where: top center
+- id: e-ink-labels
+  where: center
+- id: rolling-basket
+  where: top right
+- id: sushi-tray
+  where: middle left

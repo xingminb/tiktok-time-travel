@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { completedLevels, gridLayout, localToUV, thumbPath } from '../assets/scripts/core/gallery';
 import { hitObject, tapTarget } from '../assets/scripts/core/hitTest';
 import { GameSession } from '../assets/scripts/core/session';
 import { PhotoViewport } from '../assets/scripts/core/viewport';
@@ -117,4 +118,28 @@ test('manifest helpers', () => {
     assert.equal(text({ en: 'Hi' }, 'es'), 'Hi');
     assert.equal(text({ en: 'Hi', es: 'Hola' }, 'es'), 'Hola');
     assert.equal(text('plain', 'es'), 'plain');
+});
+
+test('gallery lists only levels with stars, in playlist order, with their index', () => {
+    const lv = (id: string) => ({ id, path: `levels/1940s/${id}`, title: { en: id } });
+    const got = completedLevels([lv('a'), lv('b'), lv('c')], { c: 2, a: 1, b: 0 });
+    assert.deepEqual(got.map((g) => [g.level.id, g.index]), [['a', 0], ['c', 2]]);
+});
+
+test('thumbnail path sits in img/thumb next to the image', () => {
+    assert.equal(thumbPath('levels/1940s/img/03-diner'), 'levels/1940s/img/thumb/03-diner');
+});
+
+test('gallery grid fills the width and grows by whole rows', () => {
+    const g = gridLayout(7, 3, 720, 20, 4 / 3, 40);
+    assert.equal(g.cellW, (720 - 80) / 3);
+    assert.equal(g.cells.length, 7);
+    assert.equal(g.cells[0].x, -360 + 20 + g.cellW / 2);
+    assert.equal(g.cells[3].y, g.cells[0].y + g.rowH); // 4th cell starts row 2
+    assert.equal(g.height, 20 + 3 * g.rowH);
+});
+
+test('image-local point maps to top-left normalized coords', () => {
+    assert.deepEqual(localToUV(0, 0, 100, 200), { u: 0.5, v: 0.5 });
+    assert.deepEqual(localToUV(-50, 100, 100, 200), { u: 0, v: 0 });
 });

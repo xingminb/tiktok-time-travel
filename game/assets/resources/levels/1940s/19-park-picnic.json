@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "19-park-picnic",
+  "era": "1940s",
+  "year": 1941,
+  "title": {
+    "en": "Park picnic",
+    "es": "Picnic en el parque",
+    "zh": "公园野餐"
+  },
+  "image": {
+    "src": "levels/1940s/img/19-park-picnic",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "roundnet",
+      "name": {
+        "en": "Roundnet",
+        "es": "Roundnet",
+        "zh": "圆网球"
+      },
+      "fact": {
+        "en": "Roundnet took off as a backyard sport in 2008.",
+        "es": "El roundnet se popularizó como deporte de jardín en 2008."
+      },
+      "since": 2008,
+      "box": [
+        0.151,
+        0.68,
+        0.186,
+        0.057
+      ]
+    },
+    {
+      "id": "air-lounger",
+      "name": {
+        "en": "Inflatable air lounger",
+        "es": "Sofá hinchable de aire",
+        "zh": "懒人充气沙发"
+      },
+      "fact": {
+        "en": "Wind-filled air loungers were a 2016 summer craze.",
+        "es": "Los sofás hinchables que se llenan de aire fueron la moda del verano de 2016."
+      },
+      "since": 2016,
+      "box": [
+        0.206,
+        0.811,
+        0.637,
+        0.166
+      ]
+    },
+    {
+      "id": "electric-unicycle",
+      "name": {
+        "en": "Electric unicycle",
+        "es": "Monociclo eléctrico",
+        "zh": "电动独轮车"
+      },
+      "fact": {
+        "en": "Self-balancing electric unicycles appeared around 2010.",
+        "es": "Los monociclos eléctricos autoequilibrados aparecieron hacia 2010."
+      },
+      "since": 2010,
+      "box": [
+        0.097,
+        0.486,
+        0.063,
+        0.061
+      ]
+    },
+    {
+      "id": "paddleboard",
+      "name": {
+        "en": "Stand-up paddleboard",
+        "es": "Tabla de paddle surf",
+        "zh": "桨板"
+      },
+      "fact": {
+        "en": "Stand-up paddleboarding spread worldwide in the 2000s.",
+        "es": "El paddle surf se extendió por el mundo en los años 2000."
+      },
+      "since": 2005,
+      "box": [
+        0.019,
+        0.31,
+        0.171,
+        0.013
+      ]
+    },
+    {
+      "id": "slackline",
+      "name": {
+        "en": "Slackline",
+        "es": "Slackline",
+        "zh": "走扁带"
+      },
+      "fact": {
+        "en": "Slacklining began in 1983.",
+        "es": "El slackline empezó en 1983."
+      },
+      "since": 1983,
+      "box": [
+        0.532,
+        0.363,
+        0.467,
+        0.033
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "8bc6f75a64d1"
+  }
+}

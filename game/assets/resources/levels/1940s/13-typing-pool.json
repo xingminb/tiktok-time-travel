@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "13-typing-pool",
+  "era": "1940s",
+  "year": 1946,
+  "title": {
+    "en": "Office typing pool",
+    "es": "Oficina de mecanógrafas",
+    "zh": "打字员办公室"
+  },
+  "image": {
+    "src": "levels/1940s/img/13-typing-pool",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "flat-monitor",
+      "name": {
+        "en": "Flat computer monitor",
+        "es": "Monitor plano",
+        "zh": "平板显示器"
+      },
+      "fact": {
+        "en": "Thin flat-panel monitors replaced bulky screens in the 2000s.",
+        "es": "Los monitores planos sustituyeron a las pantallas abultadas en los años 2000."
+      },
+      "since": 2000,
+      "box": [
+        0.011,
+        0.595,
+        0.188,
+        0.18
+      ]
+    },
+    {
+      "id": "mesh-chair",
+      "name": {
+        "en": "Ergonomic mesh chair",
+        "es": "Silla ergonómica de malla",
+        "zh": "人体工学网椅"
+      },
+      "fact": {
+        "en": "Mesh-back ergonomic office chairs were introduced in 1994.",
+        "es": "Las sillas ergonómicas con respaldo de malla aparecieron en 1994."
+      },
+      "since": 1994,
+      "box": [
+        0.554,
+        0.303,
+        0.165,
+        0.18
+      ]
+    },
+    {
+      "id": "split-keyboard",
+      "name": {
+        "en": "Ergonomic split keyboard",
+        "es": "Teclado ergonómico dividido",
+        "zh": "分体人体工学键盘"
+      },
+      "fact": {
+        "en": "Split ergonomic keyboards reached offices in 1994.",
+        "es": "Los teclados ergonómicos divididos llegaron a las oficinas en 1994."
+      },
+      "since": 1994,
+      "box": [
+        0.442,
+        0.33,
+        0.132,
+        0.021
+      ]
+    },
+    {
+      "id": "video-call-screen",
+      "name": {
+        "en": "Video call",
+        "es": "Videollamada",
+        "zh": "视频会议"
+      },
+      "fact": {
+        "en": "Grid-of-faces video meetings became daily life in 2020.",
+        "es": "Las reuniones por vídeo en cuadrícula se volvieron cotidianas en 2020."
+      },
+      "since": 2020,
+      "box": [
+        0.017,
+        0.036,
+        0.259,
+        0.149
+      ]
+    },
+    {
+      "id": "call-headset",
+      "name": {
+        "en": "Headset with boom mic",
+        "es": "Auriculares con micrófono",
+        "zh": "带麦耳机"
+      },
+      "fact": {
+        "en": "Lightweight boom-mic headsets became office gear in the 1980s.",
+        "es": "Los auriculares ligeros con micrófono llegaron a las oficinas en los 80."
+      },
+      "since": 1980,
+      "box": [
+        0.133,
+        0.372,
+        0.065,
+        0.07
+      ]
+    },
+    {
+      "id": "treadmill-desk",
+      "name": {
+        "en": "Treadmill desk",
+        "es": "Escritorio con cinta de correr",
+        "zh": "跑步机办公桌"
+      },
+      "fact": {
+        "en": "Treadmill desks became an office fad around 2007.",
+        "es": "Los escritorios con cinta de correr se pusieron de moda hacia 2007."
+      },
+      "since": 2007,
+      "box": [
+        0.584,
+        0.564,
+        0.416,
+        0.347
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "e70a85cb4d33"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "18-hospital",
+  "era": "1940s",
+  "year": 1944,
+  "title": {
+    "en": "Hospital ward",
+    "es": "Sala de hospital",
+    "zh": "医院病房"
+  },
+  "image": {
+    "src": "levels/1940s/img/18-hospital",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "aed-cabinet",
+      "name": {
+        "en": "Defibrillator cabinet",
+        "es": "Armario de desfibrilador",
+        "zh": "除颤器箱"
+      },
+      "fact": {
+        "en": "Public automated defibrillators spread in the 1990s.",
+        "es": "Los desfibriladores automáticos públicos se extendieron en los 90."
+      },
+      "since": 1990,
+      "box": [
+        0.026,
+        0.09,
+        0.16,
+        0.175
+      ]
+    },
+    {
+      "id": "patient-monitor",
+      "name": {
+        "en": "Patient monitor",
+        "es": "Monitor de constantes vitales",
+        "zh": "心电监护仪"
+      },
+      "fact": {
+        "en": "Electronic bedside monitors arrived in the 1960s.",
+        "es": "Los monitores electrónicos junto a la cama llegaron en los 60."
+      },
+      "since": 1960,
+      "box": [
+        0.474,
+        0.403,
+        0.134,
+        0.082
+      ]
+    },
+    {
+      "id": "iv-bag",
+      "name": {
+        "en": "Plastic IV bag",
+        "es": "Bolsa de suero de plástico",
+        "zh": "塑料输液袋"
+      },
+      "fact": {
+        "en": "Soft plastic IV bags replaced glass bottles in the 1970s.",
+        "es": "Las bolsas de suero de plástico sustituyeron a los frascos de vidrio en los 70."
+      },
+      "since": 1971,
+      "box": [
+        0.102,
+        0.303,
+        0.047,
+        0.093
+      ]
+    },
+    {
+      "id": "thermometer-gun",
+      "name": {
+        "en": "Infrared thermometer",
+        "es": "Termómetro infrarrojo",
+        "zh": "额温枪"
+      },
+      "fact": {
+        "en": "No-touch forehead thermometers spread in the 2000s.",
+        "es": "Los termómetros de frente sin contacto se extendieron en los años 2000."
+      },
+      "since": 2000,
+      "box": [
+        0.321,
+        0.637,
+        0.076,
+        0.066
+      ]
+    },
+    {
+      "id": "surgical-robot",
+      "name": {
+        "en": "Surgical robot",
+        "es": "Robot quirúrgico",
+        "zh": "手术机器人"
+      },
+      "fact": {
+        "en": "Multi-armed surgical robots were approved in 2000.",
+        "es": "Los robots quirúrgicos de varios brazos se aprobaron en 2000."
+      },
+      "since": 2000,
+      "box": [
+        0.737,
+        0.223,
+        0.252,
+        0.254
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "239b93534fa7"
+  }
+}

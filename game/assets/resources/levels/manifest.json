@@ -97,9 +97,99 @@
             "es": "Salón de baile",
             "zh": "舞厅"
           }
+        },
+        {
+          "id": "11-kitchen",
+          "path": "levels/1940s/11-kitchen",
+          "title": {
+            "en": "Family kitchen",
+            "es": "Cocina familiar",
+            "zh": "家庭厨房"
+          }
+        },
+        {
+          "id": "12-wedding",
+          "path": "levels/1940s/12-wedding",
+          "title": {
+            "en": "Wedding reception",
+            "es": "Banquete de boda",
+            "zh": "婚礼宴会"
+          }
+        },
+        {
+          "id": "13-typing-pool",
+          "path": "levels/1940s/13-typing-pool",
+          "title": {
+            "en": "Office typing pool",
+            "es": "Oficina de mecanógrafas",
+            "zh": "打字员办公室"
+          }
+        },
+        {
+          "id": "14-grocery",
+          "path": "levels/1940s/14-grocery",
+          "title": {
+            "en": "Corner grocery",
+            "es": "Tienda de ultramarinos",
+            "zh": "街角杂货店"
+          }
+        },
+        {
+          "id": "15-ballpark",
+          "path": "levels/1940s/15-ballpark",
+          "title": {
+            "en": "Ballpark",
+            "es": "Estadio de béisbol",
+            "zh": "棒球场"
+          }
+        },
+        {
+          "id": "16-county-fair",
+          "path": "levels/1940s/16-county-fair",
+          "title": {
+            "en": "County fair",
+            "es": "Feria del condado",
+            "zh": "乡村集市"
+          }
+        },
+        {
+          "id": "17-airfield",
+          "path": "levels/1940s/17-airfield",
+          "title": {
+            "en": "Airport terminal",
+            "es": "Terminal del aeropuerto",
+            "zh": "机场航站楼"
+          }
+        },
+        {
+          "id": "18-hospital",
+          "path": "levels/1940s/18-hospital",
+          "title": {
+            "en": "Hospital ward",
+            "es": "Sala de hospital",
+            "zh": "医院病房"
+          }
+        },
+        {
+          "id": "19-park-picnic",
+          "path": "levels/1940s/19-park-picnic",
+          "title": {
+            "en": "Park picnic",
+            "es": "Picnic en el parque",
+            "zh": "公园野餐"
+          }
+        },
+        {
+          "id": "20-ice-rink",
+          "path": "levels/1940s/20-ice-rink",
+          "title": {
+            "en": "Winter ice rink",
+            "es": "Pista de hielo",
+            "zh": "冬季溜冰场"
+          }
         }
       ]
     }
   },
-  "generated": "2026-12-09T06:10:51+00:00"
+  "generated": "2026-12-10T04:46:38+00:00"
 }

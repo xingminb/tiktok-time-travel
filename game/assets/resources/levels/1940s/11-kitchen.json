@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "11-kitchen",
+  "era": "1940s",
+  "year": 1948,
+  "title": {
+    "en": "Family kitchen",
+    "es": "Cocina familiar",
+    "zh": "家庭厨房"
+  },
+  "image": {
+    "src": "levels/1940s/img/11-kitchen",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "air-fryer",
+      "name": {
+        "en": "Air fryer",
+        "es": "Freidora de aire",
+        "zh": "空气炸锅"
+      },
+      "fact": {
+        "en": "Air fryers were launched in 2010.",
+        "es": "Las freidoras de aire salieron al mercado en 2010."
+      },
+      "since": 2010,
+      "box": [
+        0.786,
+        0.617,
+        0.214,
+        0.178
+      ]
+    },
+    {
+      "id": "pod-coffee-machine",
+      "name": {
+        "en": "Coffee pod machine",
+        "es": "Cafetera de cápsulas",
+        "zh": "胶囊咖啡机"
+      },
+      "fact": {
+        "en": "Single-serve coffee pod machines reached homes in 1998.",
+        "es": "Las cafeteras de cápsulas llegaron a los hogares en 1998."
+      },
+      "since": 1998,
+      "box": [
+        0.792,
+        0.128,
+        0.093,
+        0.087
+      ]
+    },
+    {
+      "id": "smart-speaker",
+      "name": {
+        "en": "Smart speaker",
+        "es": "Altavoz inteligente",
+        "zh": "智能音箱"
+      },
+      "fact": {
+        "en": "Voice-controlled smart speakers launched in 2014.",
+        "es": "Los altavoces inteligentes por voz salieron en 2014."
+      },
+      "since": 2014,
+      "box": [
+        0.121,
+        0.176,
+        0.064,
+        0.042
+      ]
+    },
+    {
+      "id": "led-kettle",
+      "name": {
+        "en": "Glowing glass kettle",
+        "es": "Hervidor de cristal con luz",
+        "zh": "发光玻璃电水壶"
+      },
+      "fact": {
+        "en": "Glass kettles lit by LEDs are a 2000s design.",
+        "es": "Los hervidores de cristal iluminados con LED son un diseño de los años 2000."
+      },
+      "since": 2005,
+      "box": [
+        0.492,
+        0.146,
+        0.088,
+        0.078
+      ]
+    },
+    {
+      "id": "multicooker",
+      "name": {
+        "en": "Electric pressure cooker",
+        "es": "Olla eléctrica programable",
+        "zh": "电压力锅"
+      },
+      "fact": {
+        "en": "Programmable electric pressure cookers took off in the 2010s.",
+        "es": "Las ollas eléctricas programables triunfaron en los años 2010."
+      },
+      "since": 2010,
+      "box": [
+        0.831,
+        0.358,
+        0.132,
+        0.1
+      ]
+    },
+    {
+      "id": "smart-fridge",
+      "name": {
+        "en": "Smart fridge",
+        "es": "Nevera inteligente",
+        "zh": "智能冰箱"
+      },
+      "fact": {
+        "en": "Fridges with touchscreens on the door arrived around 2016.",
+        "es": "Las neveras con pantalla táctil en la puerta llegaron hacia 2016."
+      },
+      "since": 2016,
+      "box": [
+        0.0,
+        0.243,
+        0.206,
+        0.437
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.webp",
+    "model": "chatgpt",
+    "prompt_hash": "b4f9f526d7c6"
+  }
+}

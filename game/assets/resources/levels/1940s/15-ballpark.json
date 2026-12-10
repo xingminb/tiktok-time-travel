@@ -1,0 +1,138 @@
+{
+  "format": 1,
+  "id": "15-ballpark",
+  "era": "1940s",
+  "year": 1948,
+  "title": {
+    "en": "Ballpark",
+    "es": "Estadio de béisbol",
+    "zh": "棒球场"
+  },
+  "image": {
+    "src": "levels/1940s/img/15-ballpark",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "foam-finger",
+      "name": {
+        "en": "Foam finger",
+        "es": "Mano de espuma",
+        "zh": "泡沫手指"
+      },
+      "fact": {
+        "en": "The giant foam finger was invented in 1971.",
+        "es": "La mano gigante de espuma se inventó en 1971."
+      },
+      "since": 1971,
+      "box": [
+        0.843,
+        0.366,
+        0.108,
+        0.16
+      ]
+    },
+    {
+      "id": "jumbotron",
+      "name": {
+        "en": "Stadium video screen",
+        "es": "Pantalla gigante del estadio",
+        "zh": "球场大屏幕"
+      },
+      "fact": {
+        "en": "Giant stadium video screens and the kiss cam arrived in the 1980s.",
+        "es": "Las pantallas gigantes y la kiss cam llegaron a los estadios en los 80."
+      },
+      "since": 1985,
+      "box": [
+        0.329,
+        0.734,
+        0.351,
+        0.148
+      ]
+    },
+    {
+      "id": "tshirt-cannon",
+      "name": {
+        "en": "T-shirt cannon",
+        "es": "Cañón de camisetas",
+        "zh": "T 恤炮"
+      },
+      "fact": {
+        "en": "T-shirt cannons started firing at stadiums in the 1990s.",
+        "es": "Los cañones de camisetas llegaron a los estadios en los 90."
+      },
+      "since": 1990,
+      "box": [
+        0.114,
+        0.41,
+        0.183,
+        0.113
+      ]
+    },
+    {
+      "id": "cheese-hat",
+      "name": {
+        "en": "Foam cheese hat",
+        "es": "Sombrero de queso",
+        "zh": "奶酪帽"
+      },
+      "fact": {
+        "en": "Foam cheese-wedge hats were invented in 1987.",
+        "es": "Los sombreros de espuma con forma de queso se inventaron en 1987."
+      },
+      "since": 1987,
+      "box": [
+        0.742,
+        0.729,
+        0.248,
+        0.155
+      ]
+    },
+    {
+      "id": "vuvuzela",
+      "name": {
+        "en": "Vuvuzela",
+        "es": "Vuvuzela",
+        "zh": "呜呜祖拉"
+      },
+      "fact": {
+        "en": "The vuvuzela went global at the 2010 World Cup.",
+        "es": "La vuvuzela se hizo mundial en el Mundial de 2010."
+      },
+      "since": 2010,
+      "box": [
+        0.185,
+        0.825,
+        0.201,
+        0.062
+      ]
+    },
+    {
+      "id": "cable-camera",
+      "name": {
+        "en": "Cable camera",
+        "es": "Cámara aérea por cables",
+        "zh": "飞猫摄像机"
+      },
+      "fact": {
+        "en": "Cable-suspended stadium cameras were introduced in 1984.",
+        "es": "Las cámaras suspendidas por cables llegaron a los estadios en 1984."
+      },
+      "since": 1984,
+      "box": [
+        0.51,
+        0.077,
+        0.087,
+        0.066
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "ffc913cf7c51"
+  }
+}

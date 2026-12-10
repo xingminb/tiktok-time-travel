@@ -118,6 +118,23 @@ class GeminiProvider:
         reason = data.get("promptFeedback") or [c.get("finishReason") for c in data.get("candidates", [])]
         raise ProviderError(f"no image returned ({reason})")
 
+    def generate_music(self, prompt: str, model: str) -> tuple[bytes, str, str]:
+        """Lyria: returns (audio bytes, mime type, lyrics/structure text). MP3 by default."""
+        data = self._post(model, {"contents": [{"parts": [{"text": prompt}]}]})
+        audio, mime, notes = None, "audio/mpeg", []
+        for cand in data.get("candidates", []):
+            for part in cand.get("content", {}).get("parts", []):
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline and inline.get("data"):
+                    audio = base64.b64decode(inline["data"])
+                    mime = inline.get("mimeType") or inline.get("mime_type") or mime
+                elif part.get("text"):
+                    notes.append(part["text"])
+        if audio is None:
+            reason = data.get("promptFeedback") or [c.get("finishReason") for c in data.get("candidates", [])]
+            raise ProviderError(f"no audio returned ({reason})")
+        return audio, mime, "\n".join(notes)
+
     def inspect(self, image: bytes, mime: str, era_label: str, objects: list[dict],
                 ambiguous: list[str]) -> dict:
         listing = "\n".join(f"- id={o['id']}: {o['prompt']}" for o in objects)
@@ -173,6 +190,20 @@ class FakeProvider:
         buf = io.BytesIO()
         img.save(buf, "PNG", pnginfo=meta)
         return buf.getvalue(), "image/png"
+
+    def generate_music(self, prompt: str, model: str) -> tuple[bytes, str, str]:
+        """Two seconds of a quiet sine tone as WAV."""
+        import math
+        import struct
+        import wave
+        rate, buf = 22050, io.BytesIO()
+        with wave.open(buf, "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(rate)
+            w.writeframes(b"".join(struct.pack("<h", int(3000 * math.sin(2 * math.pi * 440 * i / rate)))
+                                   for i in range(rate * 2)))
+        return buf.getvalue(), "audio/wav", "fake"
 
     def inspect(self, image: bytes, mime: str, era_label: str, objects: list[dict], ambiguous):
         boxes = json.loads(getattr(Image.open(io.BytesIO(image)), "text", {}).get("fake_boxes", "[]"))

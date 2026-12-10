@@ -140,7 +140,8 @@ def export_cocos(cfg: dict, root: Path, era_id: str, out_dir: Path, log=print,
     era_dir = out_dir / era_id
     keep = {sid for sid, *_ in items}
     if era_dir.exists():
-        for p in list(era_dir.glob("*.json")) + list((era_dir / "img").glob("*.jpg")):
+        for p in (list(era_dir.glob("*.json")) + list((era_dir / "img").glob("*.jpg"))
+                  + list((era_dir / "img" / "thumb").glob("*.jpg"))):
             if p.stem not in keep:
                 p.unlink()
     for sid, src, cand, objects, traps in items:
@@ -152,6 +153,7 @@ def export_cocos(cfg: dict, root: Path, era_id: str, out_dir: Path, log=print,
                 im = im.resize((ec["width"], round(im.height * ec["width"] / im.width)), Image.LANCZOS)
             im.save(dst, "JPEG", quality=ec.get("jpeg_quality", 85), optimize=True, progressive=True)
             w, h = im.size
+            _write_thumb(im, era_dir / "img" / "thumb" / f"{sid}.jpg", ec)
         image = {"src": f"{res_prefix}{era_id}/img/{sid}", "width": w, "height": h}
         write_json(era_dir / f"{sid}.json", _level(scenes[sid], era_id, image, objects, traps, cand))
         exported.append(sid)
@@ -167,6 +169,14 @@ def export_cocos(cfg: dict, root: Path, era_id: str, out_dir: Path, log=print,
     manifest["generated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
     write_json(mpath, manifest)
     return {"exported": exported, "skipped": skipped, "manifest": str(mpath)}
+
+
+def _write_thumb(im, dst: Path, ec: dict) -> None:
+    """Small copy for the game's album (img/thumb/<scene>.jpg), so it need not load every full image."""
+    tw = ec.get("thumb_width", 360)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    im.resize((tw, round(im.height * tw / im.width)), Image.LANCZOS).save(
+        dst, "JPEG", quality=ec.get("jpeg_quality", 85), optimize=True)
 
 
 def _resources_prefix(out_dir: Path) -> str:

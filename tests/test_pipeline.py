@@ -154,6 +154,9 @@ def test_cocos_export_layout_and_include_passing(project):
     level = json.loads((out / "1940s/01-street-corner.json").read_text())
     assert level["image"]["src"] == "levels/1940s/img/01-street-corner"
     assert (out / "1940s/img/01-street-corner.jpg").exists()
+    from PIL import Image
+    with Image.open(out / "1940s/img/thumb/01-street-corner.jpg") as t:
+        assert t.width == cfg["export"]["thumb_width"]
     manifest = json.loads((out / "manifest.json").read_text())
     assert manifest["eras"]["1940s"]["levels"][0]["path"] == "levels/1940s/01-street-corner"
     # a scene rejected later disappears from the next export
@@ -161,6 +164,7 @@ def test_cocos_export_layout_and_include_passing(project):
     export_cocos(cfg, root, "1940s", out, log=lambda *_: None, include_passing=True)
     assert not (out / "1940s/02-department-store.json").exists()
     assert not (out / "1940s/img/02-department-store.jpg").exists()
+    assert not (out / "1940s/img/thumb/02-department-store.jpg").exists()
 
 
 def test_validate_requires_player_languages(project):
@@ -174,6 +178,20 @@ def test_validate_requires_player_languages(project):
     problems = Library(root / "content").validate("1940s")
     assert "01-street-corner: object 'e-scooter' name has no 'es' text" in problems
     assert "01-street-corner: object 'e-scooter' fact has no 'es' text" in problems
+
+
+def test_music_is_generated_once_per_prompt_and_copied_for_cocos(project):
+    from ttt.music import generate_music
+    root, cfg = project
+    out = root / "cocos-music"
+    res = generate_music(cfg, root, "1940s", provider="fake", cocos=out, log=lambda *_: None)
+    assert [r["result"] for r in res] == ["generated"] * 4
+    assert sorted(p.name for p in (out / "1940s").iterdir()) == \
+        ["ballad.wav", "boogie.wav", "jive.wav", "swing.wav"]
+    again = generate_music(cfg, root, "1940s", provider="fake", log=lambda *_: None)
+    assert {r["result"] for r in again} == {"kept"}
+    meta = json.loads((root / "work/music/1940s/swing.json").read_text(encoding="utf-8"))
+    assert "Instrumental only" in meta["prompt"] and "big band swing" in meta["prompt"]
 
 
 def test_import_manual_images(project, tmp_path):

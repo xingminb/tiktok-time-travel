@@ -8,6 +8,8 @@ export interface ProgressData {
     stars: { [levelId: string]: number };
     current: string | null;
     lang: string | null;
+    /** Background music on/off; null = never chosen (on). */
+    music: boolean | null;
 }
 
 const KEY = 'timetravel.progress.v1';
@@ -18,7 +20,7 @@ export class Progress {
 
     constructor(store: KeyValueStore) {
         this.store = store;
-        this.data = { stars: {}, current: null, lang: null };
+        this.data = { stars: {}, current: null, lang: null, music: null };
         try {
             const raw = store.getItem(KEY);
             if (raw) this.data = { ...this.data, ...JSON.parse(raw) };

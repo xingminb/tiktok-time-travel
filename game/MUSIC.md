@@ -17,8 +17,8 @@ API. This page is the manual version.
 6. Switch back to Cocos Creator so it imports the files, then press Play. The music starts on
    your first click in the game.
 
-Two to four tracks is plenty. 30-second clips are fine: the game plays the tracks one after
-another and starts over.
+Every track is 30 seconds. The game plays them one after another in shuffled order and starts
+over, so four tracks repeat every two minutes; add more tracks if that feels repetitive.
 
 ## Context (paste first, every time)
 
@@ -29,7 +29,8 @@ authentic American popular music from 1940-1950, as if played from a 78 rpm reco
 warm mono sound, soft vinyl crackle, natural room reverb. Light, cheerful and not
 distracting, so it works as looping background music while the player concentrates.
 Instrumental only, no vocals, no lyrics. Original music: don't imitate a specific song or
-artist. Make it as long as you can.
+artist. Exactly 30 seconds, with a short natural ending (a final chord or gentle fade), not
+an abrupt cut.
 ```
 
 ## Track prompts (one per chat)

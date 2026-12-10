@@ -7,18 +7,21 @@ title:
   zh: 棒球场
 tags:
 - ballpark
-setting: 'Packed stands at a baseball game: fans in fedoras and caps cheering, a peanut vendor, a manual
-  scoreboard, the green field and players in baggy wool uniforms below, bright afternoon sun.'
+setting: 'Packed stands at a baseball game, seen from one camera position high in the grandstand behind
+  home plate, looking out over the field: fans in fedoras and caps cheering in the rows below the camera,
+  a peanut vendor, a manual scoreboard and bleachers beyond the outfield, players in baggy wool uniforms on
+  the green field, bright afternoon sun. One consistent perspective: the field is in front of the fans,
+  never behind or below them.'
 objects:
 - id: foam-finger
   where: middle right
 - id: jumbotron
-  where: bottom center
+  where: top left, mounted above the outfield bleachers
 - id: tshirt-cannon
-  where: middle left
+  where: bottom left
 - id: cheese-hat
   where: bottom right
 - id: vuvuzela
-  where: bottom left
+  where: bottom center
 - id: cable-camera
-  where: top center
+  where: top right

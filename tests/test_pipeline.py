@@ -221,3 +221,13 @@ def test_usage_and_prompts_start(tmp_path):
     assert "| `air-fryer` |" in usage_markdown(lib)
     md = prompts_markdown(lib, "1940s", tmp_path, start="11-kitchen")
     assert "## 11." in md and "## 20." in md and "## 10." not in md
+
+
+def test_sfx_are_short_clean_wavs(tmp_path):
+    import wave
+    from ttt.sfx import make_sfx
+    paths = make_sfx(tmp_path)
+    assert [p.name for p in paths] == ["wrong.wav", "cheer.wav"]
+    for p, (lo, hi) in zip(paths, [(0.2, 0.6), (3.0, 4.5)]):
+        with wave.open(str(p)) as w:
+            assert lo < w.getnframes() / w.getframerate() < hi

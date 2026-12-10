@@ -1,7 +1,9 @@
 import {
-    _decorator, AudioClip, AudioSource, Color, Component, EventMouse, EventTouch, Graphics, ImageAsset, JsonAsset, Label,
-    input, Input, Layers, Mask, Node, profiler, resources, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
+    _decorator, AudioClip, AudioSource, Color, Component, EventMouse, EventTouch, Graphics, HorizontalTextAlignment,
+    ImageAsset, JsonAsset, Label, input, Input, Layers, Mask, Node, profiler, resources, RichText, Sprite, SpriteFrame, sys, tween, UIOpacity, UITransform, Vec2, Vec3,
 } from 'cc';
+import { alpha, burst, corners, Piece, step } from './core/confetti';
+import { endingRichText } from './core/ending';
 import { completedLevels, gridLayout, localToUV, thumbPath } from './core/gallery';
 import { hitObject } from './core/hitTest';
 import { GameSession, TapResult } from './core/session';
@@ -21,6 +23,9 @@ const C = {
     dim: new Color(0, 0, 0, 150), photoBg: hex('#2a2622'), white: hex('#ffffff'),
 };
 
+/** Confetti colours. */
+const CONFETTI = [C.accent, C.hint, C.good, hex('#3b82f6'), hex('#ec4899'), C.white];
+
 /** Player-facing languages; the bottom-right button cycles through them. Default: English. */
 const LANGS = ['en', 'es'];
 
@@ -31,7 +36,7 @@ const STR: Record<string, Record<string, string>> = {
         noLevels: 'No levels found.\nRun the pipeline export into\nassets/resources/levels', already: 'Already found',
         trap: 'That one really existed back then!', miss: 'Nothing out of place there',
         stars: 'Total stars', intro: 'Find {n} things that don\'t belong', left: '{n} left',
-        langName: 'Español',
+        langName: 'Español', continue: 'Continue ›', skip: 'Skip ›', watchAgain: 'Watch again',
         album: 'Album', albumTitle: 'Completed scenes', back: '‹ Back',
         albumEmpty: 'Finish a level and it will appear here.', tapCircle: 'Tap a circle to read about it',
     },
@@ -42,7 +47,7 @@ const STR: Record<string, Record<string, string>> = {
         noLevels: 'No hay niveles.\nExporta los niveles a\nassets/resources/levels', already: 'Ya encontrado',
         trap: '¡Eso sí existía en aquella época!', miss: 'Ahí no hay nada fuera de lugar',
         stars: 'Estrellas', intro: 'Encuentra {n} cosas fuera de su época', left: 'quedan {n}',
-        langName: 'English',
+        langName: 'English', continue: 'Continuar ›', skip: 'Saltar ›', watchAgain: 'Ver de nuevo',
         album: 'Álbum', albumTitle: 'Escenas completadas', back: '‹ Volver',
         albumEmpty: 'Completa un nivel y aparecerá aquí.', tapCircle: 'Toca un círculo para saber más',
     },
@@ -182,6 +187,17 @@ export class Game extends Component {
     private galleryMoved = 0;
     private viewer: Node | null = null;
     private levelCache = new Map<string, Level>();
+
+    // sound effects, confetti, ending
+    private sfxSource!: AudioSource;
+    private sfxClips = new Map<string, AudioClip>();
+    private confettiPieces: Piece[] = [];
+    private confettiGfx: Graphics | null = null;
+    private ending: Node | null = null;
+    private endingText: Node | null = null;
+    private endingTop = 0;
+    private endingFast = false;
+    private endingDone = false;
 
     // background music
     private audio!: AudioSource;
@@ -398,10 +414,12 @@ export class Game extends Component {
                 this.toast(this.t('already'), text(r.object.name, this.lang));
                 break;
             case 'trap':
+                this.sfx('wrong');
                 this.missMark(p);
                 this.toast(this.t('trap'), text(r.object.name, this.lang));
                 break;
             case 'miss':
+                this.sfx('wrong');
                 this.missMark(p);
                 this.toast(this.t('miss'));
                 break;
@@ -473,11 +491,14 @@ export class Game extends Component {
         const last = this.index >= this.levels.length - 1;
         const card = this.openOverlay(won ? (last ? this.t('done') : this.t('won')) : this.t('lost'));
         if (won) {
+            this.sfx('cheer');
+            this.confetti(140);
             const s = this.session.stars();
             mkLabel(card, '★'.repeat(s) + '☆'.repeat(3 - s), 72, C.hint, 0, 0, 40);
             mkLabel(card, `${this.t('stars')}: ${this.progress.totalStars()}`, 26, C.muted, 0, 0, -30);
             if (!last) mkButton(card, this.t('next'), 300, 84, 0, -110, C.accent, C.white, () => this.startLevel(this.index + 1));
-            else mkButton(card, this.t('replay'), 300, 84, 0, -110, C.accent, C.white, () => this.startLevel(0));
+            // after the last level: the closing scroll, never straight back to level 1
+            else mkButton(card, this.t('continue'), 300, 84, 0, -110, C.accent, C.white, () => this.playEnding());
         } else {
             mkButton(card, this.t('retry'), 300, 84, 0, -60, C.accent, C.white, () => this.startLevel(this.index));
         }
@@ -661,6 +682,119 @@ export class Game extends Component {
         this.node.on(AudioSource.EventType.ENDED, () => this.nextTrack());
         // Browsers block sound until the player touches the page: start on the first touch.
         input.once(Input.EventType.TOUCH_END, () => this.resumeMusic());
+
+        // Effects get their own node: an AudioSource reports ENDED on its node, which would skip a track.
+        this.sfxSource = mk('sfx', this.node).addComponent(AudioSource);
+        this.sfxSource.playOnAwake = false;
+        for (const name of ['wrong', 'cheer']) {
+            resources.load(`sfx/${name}`, AudioClip, (err, clip) => {
+                if (err || !clip) console.warn('[Game] no sound effect', name, err ?? '');
+                else this.sfxClips.set(name, clip);
+            });
+        }
+    }
+
+    /** Play a sound effect from resources/sfx (made by `python -m ttt sfx`). The ♪ button mutes these too. */
+    private sfx(name: string) {
+        const clip = this.sfxClips.get(name);
+        if (!clip || !this.musicOn) return;
+        this.sfxSource.playOneShot(clip, 1);
+        if (name === 'cheer') { // let the crowd be heard over the music, then bring the music back
+            this.audio.volume = this.musicVolume * 0.3;
+            this.unschedule(this.restoreMusicVolume);
+            this.scheduleOnce(this.restoreMusicVolume, clip.getDuration() || 3.6);
+        }
+    }
+
+    private restoreMusicVolume = () => {
+        this.audio.volume = this.musicVolume;
+    };
+
+    // -- confetti & ending -------------------------------------------------------------------------
+
+    private confetti(count: number) {
+        if (!this.confettiGfx?.isValid) {
+            this.confettiGfx = mk('confetti', this.node, this.W, this.H).addComponent(Graphics);
+        }
+        this.confettiGfx.node.setSiblingIndex(this.node.children.length - 1); // above cards and the ending
+        this.confettiPieces.push(...burst(count, this.W, this.H, CONFETTI.length));
+    }
+
+    update(dt: number) {
+        if (this.confettiGfx?.isValid) {
+            const g = this.confettiGfx;
+            this.confettiPieces = step(this.confettiPieces, Math.min(dt, 0.05), this.H);
+            g.clear();
+            for (const p of this.confettiPieces) {
+                const c = CONFETTI[p.color];
+                g.fillColor = new Color(c.r, c.g, c.b, alpha(p));
+                const q = corners(p);
+                g.moveTo(q[0][0], q[0][1]);
+                for (let i = 1; i < 4; i++) g.lineTo(q[i][0], q[i][1]);
+                g.close();
+                g.fill();
+            }
+        }
+        if (this.endingText?.isValid && !this.endingDone) {
+            // Scroll up until "The End" sits just above the middle; hold the screen to speed up.
+            const h = this.endingText.getComponent(UITransform)!.height;
+            if (h <= 0) return; // RichText not laid out yet
+            const stopAt = h + 40; // top of the text when its last line is just above the centre
+            this.endingTop = Math.min(stopAt, this.endingTop + dt * (this.endingFast ? 260 : 48));
+            this.endingText.setPosition(0, this.endingTop);
+            if (this.endingTop >= stopAt) this.finishEnding();
+        }
+    }
+
+    /** After the last level: a slow scroll from the 1940s to today, then "The End". */
+    private playEnding() {
+        this.closeOverlay();
+        this.closeGallery();
+        this.ending?.destroy();
+        const { W, H } = this;
+        const e = mk('ending', this.node, W, H);
+        e.addComponent(Mask).type = Mask.Type.GRAPHICS_RECT;
+        fillRect(mk('ending-bg', e, W, H), C.ink);
+        e.on(Node.EventType.TOUCH_START, (ev: EventTouch) => { ev.propagationStopped = true; this.endingFast = true; });
+        e.on(Node.EventType.TOUCH_END, () => { this.endingFast = false; });
+        e.on(Node.EventType.TOUCH_CANCEL, () => { this.endingFast = false; });
+        this.ending = e;
+
+        const t = mk('ending-text', e, W - 100, 0);
+        t.getComponent(UITransform)!.setAnchorPoint(0.5, 1); // position = top edge of the text
+        const rt = t.addComponent(RichText);
+        rt.maxWidth = W - 100;
+        rt.fontSize = 30;
+        rt.lineHeight = 46;
+        rt.horizontalAlign = HorizontalTextAlignment.CENTER;
+        rt.string = `<color=#f3ede2>${endingRichText(this.lang)}</color>`;
+        this.endingText = t;
+        this.endingTop = -H / 2 - 20; // starts just below the screen
+        this.endingFast = false;
+        this.endingDone = false;
+
+        mkButton(e, this.t('skip'), 150, 60, W / 2 - 100, H / 2 - 60, new Color(255, 255, 255, 40), C.white, () => {
+            this.endingTop = Number.MAX_VALUE; // update() clamps it to the end position
+        });
+        this.confetti(160);
+    }
+
+    private finishEnding() {
+        if (!this.ending?.isValid) return;
+        this.endingDone = true;
+        const y = -this.H / 2 + 150;
+        mkButton(this.ending, this.t('album'), 240, 80, -140, y, C.card, C.ink, () => {
+            this.closeEnding();
+            this.openGallery();
+        });
+        mkButton(this.ending, this.t('watchAgain'), 240, 80, 140, y, C.accent, C.white, () => this.playEnding());
+        this.confetti(100);
+    }
+
+    private closeEnding() {
+        this.ending?.destroy();
+        this.ending = null;
+        this.endingText = null;
     }
 
     /** Load the era's tracks (resources/music/<era>/, from `python -m ttt music`); no folder = silence. */

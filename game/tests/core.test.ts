@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
+import { alpha, burst, corners, step } from '../assets/scripts/core/confetti';
+import { ENDING, endingRichText } from '../assets/scripts/core/ending';
 import { completedLevels, gridLayout, localToUV, thumbPath } from '../assets/scripts/core/gallery';
 import { hitObject, tapTarget } from '../assets/scripts/core/hitTest';
 import { GameSession } from '../assets/scripts/core/session';
@@ -142,4 +144,32 @@ test('gallery grid fills the width and grows by whole rows', () => {
 test('image-local point maps to top-left normalized coords', () => {
     assert.deepEqual(localToUV(0, 0, 100, 200), { u: 0.5, v: 0.5 });
     assert.deepEqual(localToUV(-50, 100, 100, 200), { u: 0, v: 0 });
+});
+test('confetti: bursts fly up from the bottom, fall back and are all gone within five seconds', () => {
+    let seed = 1;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    let ps = burst(60, 720, 1280, 6, rnd);
+    assert.equal(ps.length, 60);
+    assert.ok(ps.every((p) => p.vy > 0 && p.y < -500 && p.color >= 0 && p.color < 6));
+    ps = step(ps, 0.3, 1280);
+    assert.ok(ps.every((p) => p.y > -600), 'still rising after 0.3 s');
+    for (let i = 0; i < 100; i++) ps = step(ps, 0.05, 1280);
+    assert.equal(ps.length, 0);
+    const p = burst(1, 720, 1280, 6, rnd)[0];
+    assert.equal(alpha(p), 255);
+    assert.equal(corners(p).length, 4);
+});
+
+test('ending: both languages tell the same story and the markup is balanced', () => {
+    assert.equal(ENDING.es.sections.length, ENDING.en.sections.length);
+    ENDING.en.sections.forEach((s, i) => assert.equal(ENDING.es.sections[i].lines.length, s.lines.length, s.year));
+    for (const lang of ['en', 'es', 'xx']) {
+        const rt = endingRichText(lang);
+        for (const tag of ['b', 'size', 'color']) {
+            const open = (rt.match(new RegExp(`<${tag}[=>]`, 'g')) ?? []).length;
+            assert.equal(open, (rt.match(new RegExp(`</${tag}>`, 'g')) ?? []).length, `${lang} <${tag}>`);
+        }
+    }
+    assert.ok(endingRichText('en').includes('Our love doesn\'t.') && endingRichText('en').endsWith('The End</color></b></size>'));
+    assert.ok(endingRichText('es').includes('Nuestro amor, no.'));
 });

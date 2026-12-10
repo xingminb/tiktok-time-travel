@@ -12,6 +12,7 @@
   review     open the local review UI
   export     write approved levels to dist/
   music      generate the era's background music (Lyria)
+  sfx        synthesize the game's sound effects
   models     list the models your API key can use
 """
 from __future__ import annotations
@@ -201,6 +202,13 @@ def cmd_music(cfg, args):
     return 0
 
 
+def cmd_sfx(cfg, args):
+    from .sfx import make_sfx
+    for p in make_sfx(Path(args.out)):
+        print(p)
+    return 0
+
+
 def cmd_models(cfg, args):
     from .providers import GeminiProvider
     for m in GeminiProvider(cfg["image"]["model"], cfg["qa"]["model"]).list_models():
@@ -260,6 +268,8 @@ def main(argv=None) -> int:
     p.add_argument("--budget", type=float, help="stop once this many USD are spent")
     p.add_argument("--cocos", metavar="DIR",
                    help="copy the tracks into a Cocos project, e.g. game/assets/resources/music")
+    p = sub.add_parser("sfx", help="synthesize the game's sound effects (wrong tap, level cheer)")
+    p.add_argument("--out", default=str(ROOT / "game/assets/resources/sfx"))
     p = sub.add_parser("models"); p.add_argument("--all", action="store_true")
 
     args = ap.parse_args(argv)
@@ -280,7 +290,7 @@ def main(argv=None) -> int:
 
 def _dispatch(cfg, args) -> int:
     return {"validate": cmd_validate, "plan": cmd_plan, "run": cmd_run, "qa": cmd_qa, "status": cmd_status, "sheet": cmd_sheet, "prompts": cmd_prompts, "import": cmd_import, "objects": cmd_objects,
-            "review": cmd_review, "export": cmd_export, "music": cmd_music, "models": cmd_models}[args.cmd](cfg, args)
+            "review": cmd_review, "export": cmd_export, "music": cmd_music, "sfx": cmd_sfx, "models": cmd_models}[args.cmd](cfg, args)
 
 
 if __name__ == "__main__":

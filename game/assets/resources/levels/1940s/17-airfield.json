@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "17-airfield",
+  "era": "1940s",
+  "year": 1946,
+  "title": {
+    "en": "Airport terminal",
+    "es": "Terminal del aeropuerto",
+    "zh": "机场航站楼"
+  },
+  "image": {
+    "src": "levels/1940s/img/17-airfield",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "wrapped-suitcase",
+      "name": {
+        "en": "Plastic-wrapped suitcase",
+        "es": "Maleta plastificada",
+        "zh": "缠膜行李箱"
+      },
+      "fact": {
+        "en": "Airport luggage-wrapping machines appeared in the 1990s.",
+        "es": "Las máquinas para plastificar maletas aparecieron en los aeropuertos en los 90."
+      },
+      "since": 1990,
+      "box": [
+        0.126,
+        0.834,
+        0.166,
+        0.149
+      ]
+    },
+    {
+      "id": "shuttle-pod",
+      "name": {
+        "en": "Driverless shuttle",
+        "es": "Lanzadera sin conductor",
+        "zh": "无人驾驶接驳车"
+      },
+      "fact": {
+        "en": "Driverless shuttle pods started carrying passengers around 2018.",
+        "es": "Las lanzaderas sin conductor empezaron a llevar pasajeros hacia 2018."
+      },
+      "since": 2018,
+      "box": [
+        0.353,
+        0.447,
+        0.214,
+        0.098
+      ]
+    },
+    {
+      "id": "air-taxi",
+      "name": {
+        "en": "Electric air taxi",
+        "es": "Taxi aéreo eléctrico",
+        "zh": "电动飞行出租车"
+      },
+      "fact": {
+        "en": "Electric multi-rotor air taxis began test flights around 2020.",
+        "es": "Los taxis aéreos eléctricos con muchos rotores empezaron a volar en pruebas hacia 2020."
+      },
+      "since": 2020,
+      "box": [
+        0.382,
+        0.693,
+        0.496,
+        0.181
+      ]
+    },
+    {
+      "id": "body-scanner",
+      "name": {
+        "en": "Body scanner",
+        "es": "Escáner corporal",
+        "zh": "安检人体扫描仪"
+      },
+      "fact": {
+        "en": "Full-body airport scanners were rolled out from 2007.",
+        "es": "Los escáneres corporales de aeropuerto se instalaron a partir de 2007."
+      },
+      "since": 2007,
+      "box": [
+        0.765,
+        0.488,
+        0.163,
+        0.198
+      ]
+    },
+    {
+      "id": "modern-jetliner",
+      "name": {
+        "en": "Modern jet airliner",
+        "es": "Avión a reacción moderno",
+        "zh": "现代喷气客机"
+      },
+      "fact": {
+        "en": "Twin-jet airliners with winglets are a 1980s-and-later design.",
+        "es": "Los aviones bimotores con winglets son un diseño de los 80 en adelante."
+      },
+      "since": 1980,
+      "box": [
+        0.61,
+        0.085,
+        0.359,
+        0.069
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "11b2d388e530"
+  }
+}

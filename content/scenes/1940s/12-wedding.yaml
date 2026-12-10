@@ -1,0 +1,25 @@
+id: 12-wedding
+era: 1940s
+year: 1947
+title:
+  en: Wedding reception
+  es: Banquete de boda
+  zh: 婚礼宴会
+tags:
+- wedding
+setting: 'A post-war wedding reception in a decorated community hall: a bride in a 1940s satin gown with
+  a long veil, a groom in a double-breasted suit, a three-tier white cake, guests in hats and gloves,
+  a small band, paper garlands and flowers.'
+objects:
+- id: hashtag-sign
+  where: middle left
+- id: selfie-stick
+  where: top left
+- id: led-dance-floor
+  where: middle right
+- id: phone-gimbal
+  where: bottom left
+- id: led-balloons
+  where: bottom center
+- id: digital-photo-frame
+  where: center

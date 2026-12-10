@@ -206,7 +206,7 @@ class FakeProvider:
         return buf.getvalue(), "audio/wav", "fake"
 
     def inspect(self, image: bytes, mime: str, era_label: str, objects: list[dict], ambiguous):
-        boxes = json.loads(Image.open(io.BytesIO(image)).text.get("fake_boxes", "[]"))
+        boxes = json.loads(getattr(Image.open(io.BytesIO(image)), "text", {}).get("fake_boxes", "[]"))
         out = []
         for i, o in enumerate(objects):
             if i < len(boxes):

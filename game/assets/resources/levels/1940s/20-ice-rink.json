@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "20-ice-rink",
+  "era": "1940s",
+  "year": 1945,
+  "title": {
+    "en": "Winter ice rink",
+    "es": "Pista de hielo",
+    "zh": "冬季溜冰场"
+  },
+  "image": {
+    "src": "levels/1940s/img/20-ice-rink",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "snow-cannon",
+      "name": {
+        "en": "Snow cannon",
+        "es": "Cañón de nieve",
+        "zh": "造雪机"
+      },
+      "fact": {
+        "en": "Machine-made snow was invented in 1950.",
+        "es": "La nieve artificial con máquinas se inventó en 1950."
+      },
+      "since": 1950,
+      "box": [
+        0.01,
+        0.14,
+        0.168,
+        0.119
+      ]
+    },
+    {
+      "id": "snowmobile",
+      "name": {
+        "en": "Modern snowmobile",
+        "es": "Moto de nieve moderna",
+        "zh": "雪地摩托"
+      },
+      "fact": {
+        "en": "Personal snowmobiles took off in the 1960s.",
+        "es": "Las motos de nieve personales triunfaron en los 60."
+      },
+      "since": 1960,
+      "box": [
+        0.001,
+        0.381,
+        0.331,
+        0.148
+      ]
+    },
+    {
+      "id": "skate-aid",
+      "name": {
+        "en": "Penguin skate trainer",
+        "es": "Pingüino para aprender a patinar",
+        "zh": "企鹅滑冰辅助器"
+      },
+      "fact": {
+        "en": "Plastic skate trainers for kids appeared in the 2000s.",
+        "es": "Los apoyos de plástico para que los niños aprendan a patinar aparecieron en los años 2000."
+      },
+      "since": 2005,
+      "box": [
+        0.848,
+        0.326,
+        0.081,
+        0.091
+      ]
+    },
+    {
+      "id": "patio-heater",
+      "name": {
+        "en": "Patio heater",
+        "es": "Estufa de exterior",
+        "zh": "户外伞形取暖器"
+      },
+      "fact": {
+        "en": "Mushroom-shaped patio heaters spread in the 1980s.",
+        "es": "Las estufas de exterior con forma de seta se extendieron en los 80."
+      },
+      "since": 1980,
+      "box": [
+        0.394,
+        0.14,
+        0.12,
+        0.169
+      ]
+    },
+    {
+      "id": "snowboard",
+      "name": {
+        "en": "Snowboard",
+        "es": "Tabla de snowboard",
+        "zh": "单板滑雪板"
+      },
+      "fact": {
+        "en": "Modern snowboards with bindings date from the 1980s.",
+        "es": "Las tablas de snowboard modernas con fijaciones son de los años 80."
+      },
+      "since": 1980,
+      "box": [
+        0.584,
+        0.471,
+        0.335,
+        0.124
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "8ddf2ef63023"
+  }
+}

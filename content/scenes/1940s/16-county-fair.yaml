@@ -1,0 +1,22 @@
+id: 16-county-fair
+era: 1940s
+year: 1947
+title:
+  en: County fair
+  es: Feria del condado
+  zh: 乡村集市
+tags:
+- fair
+setting: 'A small-town county fair: a wooden Ferris wheel, striped tents, prize pigs and cows, a cotton
+  candy stand, children with balloons, farmers in overalls, women in summer dresses and hats.'
+objects:
+- id: zorb-ball
+  where: top center
+- id: led-spinner-wand
+  where: center
+- id: tube-man
+  where: middle right
+- id: bounce-house
+  where: top right
+- id: kids-ride-on-car
+  where: bottom left

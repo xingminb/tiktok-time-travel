@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "16-county-fair",
+  "era": "1940s",
+  "year": 1947,
+  "title": {
+    "en": "County fair",
+    "es": "Feria del condado",
+    "zh": "乡村集市"
+  },
+  "image": {
+    "src": "levels/1940s/img/16-county-fair",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "zorb-ball",
+      "name": {
+        "en": "Giant hamster ball",
+        "es": "Bola hinchable gigante",
+        "zh": "悠波球"
+      },
+      "fact": {
+        "en": "Giant transparent rolling balls were invented in 1994.",
+        "es": "Las bolas transparentes gigantes para rodar se inventaron en 1994."
+      },
+      "since": 1994,
+      "box": [
+        0.502,
+        0.203,
+        0.144,
+        0.1
+      ]
+    },
+    {
+      "id": "led-spinner-wand",
+      "name": {
+        "en": "Light-up spinner toy",
+        "es": "Varita giratoria con luces",
+        "zh": "发光旋转棒"
+      },
+      "fact": {
+        "en": "Battery light-up spinner toys are a 2000s fairground favorite.",
+        "es": "Las varitas giratorias con luces son un clásico de feria de los años 2000."
+      },
+      "since": 2000,
+      "box": [
+        0.412,
+        0.453,
+        0.096,
+        0.079
+      ]
+    },
+    {
+      "id": "tube-man",
+      "name": {
+        "en": "Inflatable tube man",
+        "es": "Muñeco hinchable bailarín",
+        "zh": "充气跳舞人"
+      },
+      "fact": {
+        "en": "Flailing inflatable tube men first danced in 1996.",
+        "es": "Los muñecos hinchables que bailan aparecieron en 1996."
+      },
+      "since": 1996,
+      "box": [
+        0.597,
+        0.287,
+        0.158,
+        0.21
+      ]
+    },
+    {
+      "id": "bounce-house",
+      "name": {
+        "en": "Bounce house",
+        "es": "Castillo hinchable",
+        "zh": "充气城堡"
+      },
+      "fact": {
+        "en": "The inflatable bounce house was invented in 1959.",
+        "es": "El castillo hinchable se inventó en 1959."
+      },
+      "since": 1959,
+      "box": [
+        0.762,
+        0.121,
+        0.227,
+        0.162
+      ]
+    },
+    {
+      "id": "kids-ride-on-car",
+      "name": {
+        "en": "Kids' electric ride-on car",
+        "es": "Coche eléctrico infantil",
+        "zh": "儿童电动车"
+      },
+      "fact": {
+        "en": "Battery ride-on toy cars for kids arrived in 1984.",
+        "es": "Los coches eléctricos de juguete para niños llegaron en 1984."
+      },
+      "since": 1984,
+      "box": [
+        0.027,
+        0.763,
+        0.359,
+        0.191
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "9e1c73dccb0e"
+  }
+}

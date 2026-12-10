@@ -218,6 +218,45 @@ class Runner:
                  f"{len(q['unexpected'])} unexpected, score {q['score']}"
                  f"{' PASS' if q['passed'] else ''}")
 
+    def import_images(self, era_id: str, files: list[Path], source: str = "manual") -> list[str]:
+        """Add images made outside the pipeline (e.g. in ChatGPT) as candidates, then QA them.
+
+        Each file must be named after its scene id (01-street-corner.png). Returns what happened
+        per file.
+        """
+        plan = build_plan(self.lib, era_id, self.work)
+        save_plan(self.work, era_id, plan)
+        era = self.lib.era(era_id)
+        mimes = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp"}
+        report = []
+        for f in files:
+            f = Path(f)
+            sid = next((k for k in plan["scenes"] if f.stem == k or f.stem.startswith(k + "_")
+                        or f.stem.startswith(k + "-v")), None)
+            if f.suffix.lower() not in mimes:
+                report.append(f"{f.name}: skipped (not an image)")
+                continue
+            if sid is None:
+                report.append(f"{f.name}: skipped (name it after a scene, e.g. {next(iter(plan['scenes']))}.png)")
+                continue
+            entry = plan["scenes"][sid]
+            sdir = self.work / era_id / sid
+            sdir.mkdir(parents=True, exist_ok=True)
+            n = self._next_n(sdir)
+            img = f"cand-{n:03d}{'.jpg' if f.suffix.lower() == '.jpeg' else f.suffix.lower()}"
+            (sdir / img).write_bytes(f.read_bytes())
+            c = {"n": n, "file": img, "mime": mimes[f.suffix.lower()], "model": source,
+                 "prompt_hash": entry["prompt_hash"], "created": now(), "cost": 0.0,
+                 "imported_from": f.name}
+            write_json(sdir / f"cand-{n:03d}.json", c)
+            expected = [{"id": a["id"], "prompt": self.lib.objects[a["id"]].prompt} for a in entry["objects"]]
+            self._qa(sdir, c, era, expected)
+            q = c.get("qa")
+            report.append(f"{f.name} -> {sid}/{img}: " + (
+                f"{q['found']}/{q['total']} found, {len(q['unexpected'])} unexpected"
+                f"{' PASS' if q['passed'] else ''}" if q else "QA failed, rerun `ttt qa`"))
+        return report
+
     def requa(self, era_id: str, only: list[str] | None = None) -> None:
         """Re-run QA on every existing candidate (after changing QA rules or model)."""
         plan = build_plan(self.lib, era_id, self.work)

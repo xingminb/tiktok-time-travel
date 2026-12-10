@@ -1,0 +1,24 @@
+id: 15-ballpark
+era: 1940s
+year: 1948
+title:
+  en: Ballpark
+  es: Estadio de béisbol
+  zh: 棒球场
+tags:
+- ballpark
+setting: 'Packed stands at a baseball game: fans in fedoras and caps cheering, a peanut vendor, a manual
+  scoreboard, the green field and players in baggy wool uniforms below, bright afternoon sun.'
+objects:
+- id: foam-finger
+  where: middle right
+- id: jumbotron
+  where: bottom center
+- id: tshirt-cannon
+  where: middle left
+- id: cheese-hat
+  where: bottom right
+- id: vuvuzela
+  where: bottom left
+- id: cable-camera
+  where: top center

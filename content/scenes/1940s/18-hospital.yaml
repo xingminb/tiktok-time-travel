@@ -1,0 +1,22 @@
+id: 18-hospital
+era: 1940s
+year: 1944
+title:
+  en: Hospital ward
+  es: Sala de hospital
+  zh: 医院病房
+tags:
+- hospital
+setting: 'A long hospital ward: rows of white iron beds, nurses in starched white caps and uniforms, a
+  doctor with a stethoscope, soldiers recovering, metal trolleys, tall windows with sunlight.'
+objects:
+- id: aed-cabinet
+  where: top left
+- id: patient-monitor
+  where: center
+- id: iv-bag
+  where: middle left
+- id: thermometer-gun
+  where: bottom center
+- id: surgical-robot
+  where: middle right

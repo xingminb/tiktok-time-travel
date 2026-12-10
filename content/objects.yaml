@@ -511,3 +511,456 @@ objects:
     fact:
       en: "Rechargeable handheld fans are a 2010s gadget."
       es: "Los ventiladores de mano recargables son de los años 2010."
+
+  # === Batch 2 (scenes 11-20) ===================================================================
+  # --- kitchen -----------------------------------------------------------------------------------
+  - id: smart-fridge
+    name: { en: Smart fridge, es: Nevera inteligente, zh: 智能冰箱 }
+    since: 2016
+    tags: [kitchen]
+    prompt: a tall double-door refrigerator with a large glowing touchscreen built into its door
+    fact:
+      en: "Fridges with touchscreens on the door arrived around 2016."
+      es: "Las neveras con pantalla táctil en la puerta llegaron hacia 2016."
+  - id: air-fryer
+    name: { en: Air fryer, es: Freidora de aire, zh: 空气炸锅 }
+    since: 2010
+    tags: [kitchen]
+    prompt: a bulky rounded air fryer with a pull-out basket drawer and a glowing digital control panel on the counter
+    fact:
+      en: "Air fryers were launched in 2010."
+      es: "Las freidoras de aire salieron al mercado en 2010."
+  - id: pod-coffee-machine
+    name: { en: Coffee pod machine, es: Cafetera de cápsulas, zh: 胶囊咖啡机 }
+    since: 1998
+    tags: [kitchen]
+    prompt: a sleek single-serve coffee pod machine with a rack of small coffee capsules next to it
+    fact:
+      en: "Single-serve coffee pod machines reached homes in 1998."
+      es: "Las cafeteras de cápsulas llegaron a los hogares en 1998."
+  - id: multicooker
+    name: { en: Electric pressure cooker, es: Olla eléctrica programable, zh: 电压力锅 }
+    since: 2010
+    tags: [kitchen]
+    prompt: a stainless electric pressure multicooker with a locking lid, steam valve and a glowing digital display
+    fact:
+      en: "Programmable electric pressure cookers took off in the 2010s."
+      es: "Las ollas eléctricas programables triunfaron en los años 2010."
+  - id: smart-speaker
+    name: { en: Smart speaker, es: Altavoz inteligente, zh: 智能音箱 }
+    since: 2014
+    tags: [kitchen]
+    prompt: a small cylindrical smart speaker with a glowing light ring on top, on a shelf
+    fact:
+      en: "Voice-controlled smart speakers launched in 2014."
+      es: "Los altavoces inteligentes por voz salieron en 2014."
+  - id: led-kettle
+    name: { en: Glowing glass kettle, es: Hervidor de cristal con luz, zh: 发光玻璃电水壶 }
+    since: 2005
+    tags: [kitchen]
+    prompt: a cordless glass electric kettle on a round base, its water lit from below by a bright glowing light
+    fact:
+      en: "Glass kettles lit by LEDs are a 2000s design."
+      es: "Los hervidores de cristal iluminados con LED son un diseño de los años 2000."
+
+  # --- wedding -----------------------------------------------------------------------------------
+  - id: selfie-stick
+    name: { en: Selfie stick, es: Palo selfi, zh: 自拍杆 }
+    since: 2014
+    tags: [wedding]
+    prompt: a bridesmaid holding up a long telescoping selfie stick with a phone clamped at the end
+    fact:
+      en: "Selfie sticks were everywhere by 2014."
+      es: "En 2014 los palos selfi estaban por todas partes."
+  - id: led-dance-floor
+    name: { en: Light-up dance floor, es: Pista de baile iluminada, zh: 发光舞池 }
+    since: 1977
+    tags: [wedding]
+    prompt: a dance floor made of bright glowing square light tiles under the dancing couples
+    fact:
+      en: "Light-up disco dance floors date from 1977."
+      es: "Las pistas de baile iluminadas son de 1977."
+  - id: phone-gimbal
+    name: { en: Phone gimbal, es: Estabilizador para móvil, zh: 手机稳定器 }
+    since: 2016
+    tags: [wedding]
+    prompt: a guest filming with a smartphone mounted on a handheld motorized three-axis gimbal stabilizer
+    fact:
+      en: "Handheld phone gimbals went mainstream in 2016."
+      es: "Los estabilizadores de mano para móvil se popularizaron en 2016."
+  - id: digital-photo-frame
+    name: { en: Digital photo frame, es: Marco de fotos digital, zh: 电子相框 }
+    since: 2000
+    tags: [wedding]
+    prompt: a glowing digital photo frame screen on a table showing a picture of the couple
+    fact:
+      en: "Digital photo frames appeared around 2000."
+      es: "Los marcos de fotos digitales aparecieron hacia el año 2000."
+  - id: hashtag-sign
+    name: { en: Hashtag sign, es: Cartel con hashtag, zh: 话题标签牌 }
+    since: 2007
+    tags: [wedding]
+    prompt: a decorative standing sign showing only a huge hashtag symbol (#) and hearts
+    fact:
+      en: "The hashtag was first used on social media in 2007."
+      es: "El hashtag se usó por primera vez en redes sociales en 2007."
+  - id: led-balloons
+    name: { en: LED bubble balloons, es: Globos con luces LED, zh: LED 波波球 }
+    since: 2015
+    tags: [wedding]
+    prompt: a bunch of clear round bubble balloons with tiny glowing LED string lights inside them
+    fact:
+      en: "Clear balloons filled with LED lights became a party trend around 2015."
+      es: "Los globos transparentes con luces LED se pusieron de moda hacia 2015."
+
+  # --- office --------------------------------------------------------------------------------------
+  - id: flat-monitor
+    name: { en: Flat computer monitor, es: Monitor plano, zh: 平板显示器 }
+    since: 2000
+    tags: [office]
+    prompt: a thin widescreen flat computer monitor with a glowing screen on a desk among the typewriters
+    fact:
+      en: "Thin flat-panel monitors replaced bulky screens in the 2000s."
+      es: "Los monitores planos sustituyeron a las pantallas abultadas en los años 2000."
+  - id: mesh-chair
+    name: { en: Ergonomic mesh chair, es: Silla ergonómica de malla, zh: 人体工学网椅 }
+    since: 1994
+    tags: [office]
+    prompt: an ergonomic office chair with a see-through mesh back, adjustable arms and a five-star wheeled base
+    fact:
+      en: "Mesh-back ergonomic office chairs were introduced in 1994."
+      es: "Las sillas ergonómicas con respaldo de malla aparecieron en 1994."
+  - id: call-headset
+    name: { en: Headset with boom mic, es: Auriculares con micrófono, zh: 带麦耳机 }
+    since: 1980
+    tags: [office]
+    prompt: a secretary wearing a lightweight single-ear headset with a thin boom microphone in front of her mouth
+    fact:
+      en: "Lightweight boom-mic headsets became office gear in the 1980s."
+      es: "Los auriculares ligeros con micrófono llegaron a las oficinas en los 80."
+  - id: video-call-screen
+    name: { en: Video call, es: Videollamada, zh: 视频会议 }
+    since: 2020
+    tags: [office]
+    prompt: a large wall screen showing a video call with a grid of many small faces
+    fact:
+      en: "Grid-of-faces video meetings became daily life in 2020."
+      es: "Las reuniones por vídeo en cuadrícula se volvieron cotidianas en 2020."
+  - id: split-keyboard
+    name: { en: Ergonomic split keyboard, es: Teclado ergonómico dividido, zh: 分体人体工学键盘 }
+    since: 1994
+    tags: [office]
+    prompt: a modern ergonomic computer keyboard split into two angled halves, on a desk
+    fact:
+      en: "Split ergonomic keyboards reached offices in 1994."
+      es: "Los teclados ergonómicos divididos llegaron a las oficinas en 1994."
+  - id: treadmill-desk
+    name: { en: Treadmill desk, es: Escritorio con cinta de correr, zh: 跑步机办公桌 }
+    since: 2007
+    tags: [office]
+    prompt: a woman in a 1940s suit walking on a low treadmill placed under a tall standing desk
+    fact:
+      en: "Treadmill desks became an office fad around 2007."
+      es: "Los escritorios con cinta de correr se pusieron de moda hacia 2007."
+
+  # --- grocery -------------------------------------------------------------------------------------
+  - id: rolling-basket
+    name: { en: Rolling shopping basket, es: Cesta con ruedas, zh: 拉杆购物篮 }
+    since: 2005
+    tags: [grocery]
+    prompt: a plastic shopping basket on two wheels with a long telescoping pull handle, pulled by a shopper
+    fact:
+      en: "Shopping baskets with wheels and pull handles appeared in the 2000s."
+      es: "Las cestas de la compra con ruedas y asa extensible aparecieron en los años 2000."
+  - id: sushi-tray
+    name: { en: Supermarket sushi, es: Sushi de supermercado, zh: 超市寿司 }
+    since: 1980
+    tags: [grocery]
+    prompt: a stack of clear plastic clamshell trays full of sushi rolls in a display case
+    fact:
+      en: "Packaged sushi reached American supermarkets in the 1980s."
+      es: "El sushi envasado llegó a los supermercados estadounidenses en los 80."
+  - id: inventory-robot
+    name: { en: Shelf-scanning robot, es: Robot de inventario, zh: 理货机器人 }
+    since: 2019
+    tags: [grocery]
+    prompt: a tall slim wheeled robot with a column of cameras rolling down the aisle scanning the shelves
+    fact:
+      en: "Shelf-scanning robots started patrolling supermarkets in 2019."
+      es: "Los robots que escanean estanterías empezaron a recorrer supermercados en 2019."
+  - id: noodle-cups
+    name: { en: Instant noodle cups, es: Vasos de fideos instantáneos, zh: 杯面 }
+    since: 1971
+    tags: [grocery]
+    prompt: a tall pyramid display of identical instant noodle cups with peel-off lids
+    fact:
+      en: "Instant noodles in a cup were invented in 1971."
+      es: "Los fideos instantáneos en vaso se inventaron en 1971."
+  - id: e-ink-labels
+    name: { en: Digital price tags, es: Etiquetas de precio digitales, zh: 电子价签 }
+    since: 2010
+    tags: [grocery]
+    prompt: a row of small electronic price-tag screens with crisp digital numbers clipped along a shelf edge, shown close to the camera
+    fact:
+      en: "Electronic shelf labels spread through stores in the 2010s."
+      es: "Las etiquetas electrónicas de precio se extendieron por las tiendas en los años 2010."
+
+  # --- ballpark ------------------------------------------------------------------------------------
+  - id: foam-finger
+    name: { en: Foam finger, es: Mano de espuma, zh: 泡沫手指 }
+    since: 1971
+    tags: [ballpark]
+    prompt: a fan waving a giant foam hand with the index finger pointing up
+    fact:
+      en: "The giant foam finger was invented in 1971."
+      es: "La mano gigante de espuma se inventó en 1971."
+  - id: tshirt-cannon
+    name: { en: T-shirt cannon, es: Cañón de camisetas, zh: T 恤炮 }
+    since: 1990
+    tags: [ballpark]
+    prompt: a person firing a long air-powered T-shirt cannon into the crowd
+    fact:
+      en: "T-shirt cannons started firing at stadiums in the 1990s."
+      es: "Los cañones de camisetas llegaron a los estadios en los 90."
+  - id: jumbotron
+    name: { en: Stadium video screen, es: Pantalla gigante del estadio, zh: 球场大屏幕 }
+    since: 1985
+    tags: [ballpark]
+    prompt: a giant stadium video screen above the stands showing a close-up of a kissing couple in a heart-shaped frame
+    fact:
+      en: "Giant stadium video screens and the kiss cam arrived in the 1980s."
+      es: "Las pantallas gigantes y la kiss cam llegaron a los estadios en los 80."
+  - id: vuvuzela
+    name: { en: Vuvuzela, es: Vuvuzela, zh: 呜呜祖拉 }
+    since: 2010
+    tags: [ballpark]
+    prompt: a fan blowing a long straight plastic stadium horn (vuvuzela)
+    fact:
+      en: "The vuvuzela went global at the 2010 World Cup."
+      es: "La vuvuzela se hizo mundial en el Mundial de 2010."
+  - id: cheese-hat
+    name: { en: Foam cheese hat, es: Sombrero de queso, zh: 奶酪帽 }
+    since: 1987
+    tags: [ballpark]
+    prompt: a fan wearing a big wedge-shaped foam hat that looks like a block of cheese with holes
+    fact:
+      en: "Foam cheese-wedge hats were invented in 1987."
+      es: "Los sombreros de espuma con forma de queso se inventaron en 1987."
+  - id: cable-camera
+    name: { en: Cable camera, es: Cámara aérea por cables, zh: 飞猫摄像机 }
+    since: 1984
+    tags: [ballpark]
+    prompt: a camera pod hanging from four long thin cables high above the field
+    fact:
+      en: "Cable-suspended stadium cameras were introduced in 1984."
+      es: "Las cámaras suspendidas por cables llegaron a los estadios en 1984."
+
+  # --- county fair ---------------------------------------------------------------------------------
+  - id: bounce-house
+    name: { en: Bounce house, es: Castillo hinchable, zh: 充气城堡 }
+    since: 1959
+    tags: [fair]
+    prompt: a large inflatable bounce castle with puffy turrets and children jumping inside
+    fact:
+      en: "The inflatable bounce house was invented in 1959."
+      es: "El castillo hinchable se inventó en 1959."
+  - id: zorb-ball
+    name: { en: Giant hamster ball, es: Bola hinchable gigante, zh: 悠波球 }
+    since: 1994
+    tags: [fair]
+    prompt: a child rolling inside a giant transparent inflatable ball on the grass
+    fact:
+      en: "Giant transparent rolling balls were invented in 1994."
+      es: "Las bolas transparentes gigantes para rodar se inventaron en 1994."
+  - id: tube-man
+    name: { en: Inflatable tube man, es: Muñeco hinchable bailarín, zh: 充气跳舞人 }
+    since: 1996
+    tags: [fair]
+    prompt: a tall flailing inflatable tube man with waving arms next to a stand
+    fact:
+      en: "Flailing inflatable tube men first danced in 1996."
+      es: "Los muñecos hinchables que bailan aparecieron en 1996."
+  - id: led-spinner-wand
+    name: { en: Light-up spinner toy, es: Varita giratoria con luces, zh: 发光旋转棒 }
+    since: 2000
+    tags: [fair]
+    prompt: a child holding up a battery-powered spinning toy wand with glowing light blades
+    fact:
+      en: "Battery light-up spinner toys are a 2000s fairground favorite."
+      es: "Las varitas giratorias con luces son un clásico de feria de los años 2000."
+  - id: kids-ride-on-car
+    name: { en: Kids' electric ride-on car, es: Coche eléctrico infantil, zh: 儿童电动车 }
+    since: 1984
+    tags: [fair]
+    prompt: a small child driving a chunky plastic battery-powered ride-on toy jeep
+    fact:
+      en: "Battery ride-on toy cars for kids arrived in 1984."
+      es: "Los coches eléctricos de juguete para niños llegaron en 1984."
+
+  # --- airport -------------------------------------------------------------------------------------
+  - id: modern-jetliner
+    name: { en: Modern jet airliner, es: Avión a reacción moderno, zh: 现代喷气客机 }
+    since: 1980
+    tags: [airport]
+    prompt: a modern twin-engine jet airliner with huge round jet engines under the wings and upturned winglets
+    fact:
+      en: "Twin-jet airliners with winglets are a 1980s-and-later design."
+      es: "Los aviones bimotores con winglets son un diseño de los 80 en adelante."
+  - id: body-scanner
+    name: { en: Body scanner, es: Escáner corporal, zh: 安检人体扫描仪 }
+    since: 2007
+    tags: [airport]
+    prompt: a passenger standing with raised arms inside a round glass full-body security scanner booth
+    fact:
+      en: "Full-body airport scanners were rolled out from 2007."
+      es: "Los escáneres corporales de aeropuerto se instalaron a partir de 2007."
+  - id: air-taxi
+    name: { en: Electric air taxi, es: Taxi aéreo eléctrico, zh: 电动飞行出租车 }
+    since: 2020
+    tags: [airport]
+    prompt: a small futuristic electric air taxi with many small propellers on a frame above its glass cabin
+    fact:
+      en: "Electric multi-rotor air taxis began test flights around 2020."
+      es: "Los taxis aéreos eléctricos con muchos rotores empezaron a volar en pruebas hacia 2020."
+  - id: wrapped-suitcase
+    name: { en: Plastic-wrapped suitcase, es: Maleta plastificada, zh: 缠膜行李箱 }
+    since: 1990
+    tags: [airport]
+    prompt: a suitcase tightly wrapped in shiny layers of plastic stretch film on a luggage cart
+    fact:
+      en: "Airport luggage-wrapping machines appeared in the 1990s."
+      es: "Las máquinas para plastificar maletas aparecieron en los aeropuertos en los 90."
+  - id: shuttle-pod
+    name: { en: Driverless shuttle, es: Lanzadera sin conductor, zh: 无人驾驶接驳车 }
+    since: 2018
+    tags: [airport]
+    prompt: a boxy rounded driverless electric shuttle pod with large windows and no driver seat
+    fact:
+      en: "Driverless shuttle pods started carrying passengers around 2018."
+      es: "Las lanzaderas sin conductor empezaron a llevar pasajeros hacia 2018."
+
+  # --- hospital ------------------------------------------------------------------------------------
+  - id: thermometer-gun
+    name: { en: Infrared thermometer, es: Termómetro infrarrojo, zh: 额温枪 }
+    since: 2000
+    tags: [hospital]
+    prompt: a nurse pointing a white pistol-shaped infrared thermometer at a patient's forehead
+    fact:
+      en: "No-touch forehead thermometers spread in the 2000s."
+      es: "Los termómetros de frente sin contacto se extendieron en los años 2000."
+  - id: patient-monitor
+    name: { en: Patient monitor, es: Monitor de constantes vitales, zh: 心电监护仪 }
+    since: 1960
+    tags: [hospital]
+    prompt: a flat bedside patient monitor screen showing glowing heartbeat waveforms and numbers
+    fact:
+      en: "Electronic bedside monitors arrived in the 1960s."
+      es: "Los monitores electrónicos junto a la cama llegaron en los 60."
+  - id: aed-cabinet
+    name: { en: Defibrillator cabinet, es: Armario de desfibrilador, zh: 除颤器箱 }
+    since: 1990
+    tags: [hospital]
+    prompt: a wall cabinet with a big heart-and-lightning-bolt symbol holding a portable defibrillator
+    fact:
+      en: "Public automated defibrillators spread in the 1990s."
+      es: "Los desfibriladores automáticos públicos se extendieron en los 90."
+  - id: surgical-robot
+    name: { en: Surgical robot, es: Robot quirúrgico, zh: 手术机器人 }
+    since: 2000
+    tags: [hospital]
+    prompt: a large multi-armed surgical robot with several long jointed arms over an empty bed
+    fact:
+      en: "Multi-armed surgical robots were approved in 2000."
+      es: "Los robots quirúrgicos de varios brazos se aprobaron en 2000."
+  - id: iv-bag
+    name: { en: Plastic IV bag, es: Bolsa de suero de plástico, zh: 塑料输液袋 }
+    since: 1971
+    tags: [hospital]
+    prompt: a soft clear plastic IV fluid bag hanging from a pole beside a bed (not a glass bottle)
+    fact:
+      en: "Soft plastic IV bags replaced glass bottles in the 1970s."
+      es: "Las bolsas de suero de plástico sustituyeron a los frascos de vidrio en los 70."
+
+  # --- park ----------------------------------------------------------------------------------------
+  - id: slackline
+    name: { en: Slackline, es: Slackline, zh: 走扁带 }
+    since: 1983
+    tags: [park]
+    prompt: a young man balancing on a flat nylon strap stretched tight between two trees
+    fact:
+      en: "Slacklining began in 1983."
+      es: "El slackline empezó en 1983."
+  - id: roundnet
+    name: { en: Roundnet, es: Roundnet, zh: 圆网球 }
+    since: 2008
+    tags: [park]
+    prompt: four people playing around a small round trampoline-like net set low on the grass
+    fact:
+      en: "Roundnet took off as a backyard sport in 2008."
+      es: "El roundnet se popularizó como deporte de jardín en 2008."
+  - id: electric-unicycle
+    name: { en: Electric unicycle, es: Monociclo eléctrico, zh: 电动独轮车 }
+    since: 2010
+    tags: [park]
+    prompt: a man riding a self-balancing electric unicycle (one wheel with fold-out foot pedals, no seat)
+    fact:
+      en: "Self-balancing electric unicycles appeared around 2010."
+      es: "Los monociclos eléctricos autoequilibrados aparecieron hacia 2010."
+  - id: air-lounger
+    name: { en: Inflatable air lounger, es: Sofá hinchable de aire, zh: 懒人充气沙发 }
+    since: 2016
+    tags: [park]
+    prompt: a woman lying on a long banana-shaped inflatable air lounger on the grass
+    fact:
+      en: "Wind-filled air loungers were a 2016 summer craze."
+      es: "Los sofás hinchables que se llenan de aire fueron la moda del verano de 2016."
+  - id: paddleboard
+    name: { en: Stand-up paddleboard, es: Tabla de paddle surf, zh: 桨板 }
+    since: 2005
+    tags: [park]
+    prompt: a woman standing on a long stand-up paddleboard on the pond holding a single long paddle
+    fact:
+      en: "Stand-up paddleboarding spread worldwide in the 2000s."
+      es: "El paddle surf se extendió por el mundo en los años 2000."
+
+  # --- winter --------------------------------------------------------------------------------------
+  - id: snowboard
+    name: { en: Snowboard, es: Tabla de snowboard, zh: 单板滑雪板 }
+    since: 1980
+    tags: [winter]
+    prompt: a young man carrying a modern snowboard with bindings under his arm
+    fact:
+      en: "Modern snowboards with bindings date from the 1980s."
+      es: "Las tablas de snowboard modernas con fijaciones son de los años 80."
+  - id: skate-aid
+    name: { en: Penguin skate trainer, es: Pingüino para aprender a patinar, zh: 企鹅滑冰辅助器 }
+    since: 2005
+    tags: [winter]
+    prompt: a small child holding onto a big plastic penguin-shaped skating aid on the ice
+    fact:
+      en: "Plastic skate trainers for kids appeared in the 2000s."
+      es: "Los apoyos de plástico para que los niños aprendan a patinar aparecieron en los años 2000."
+  - id: snow-cannon
+    name: { en: Snow cannon, es: Cañón de nieve, zh: 造雪机 }
+    since: 1950
+    tags: [winter]
+    prompt: a large round fan-type snow cannon on wheels blowing a plume of artificial snow
+    fact:
+      en: "Machine-made snow was invented in 1950."
+      es: "La nieve artificial con máquinas se inventó en 1950."
+  - id: snowmobile
+    name: { en: Modern snowmobile, es: Moto de nieve moderna, zh: 雪地摩托 }
+    since: 1960
+    tags: [winter]
+    prompt: a sleek modern snowmobile with a windshield, handlebars and front skis
+    fact:
+      en: "Personal snowmobiles took off in the 1960s."
+      es: "Las motos de nieve personales triunfaron en los 60."
+  - id: patio-heater
+    name: { en: Patio heater, es: Estufa de exterior, zh: 户外伞形取暖器 }
+    since: 1980
+    tags: [winter]
+    prompt: a tall stainless mushroom-shaped outdoor patio heater with a glowing column
+    fact:
+      en: "Mushroom-shaped patio heaters spread in the 1980s."
+      es: "Las estufas de exterior con forma de seta se extendieron en los 80."

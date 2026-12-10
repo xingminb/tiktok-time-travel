@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "14-grocery",
+  "era": "1940s",
+  "year": 1949,
+  "title": {
+    "en": "Corner grocery",
+    "es": "Tienda de ultramarinos",
+    "zh": "街角杂货店"
+  },
+  "image": {
+    "src": "levels/1940s/img/14-grocery",
+    "width": 1086,
+    "height": 1448
+  },
+  "objects": [
+    {
+      "id": "noodle-cups",
+      "name": {
+        "en": "Instant noodle cups",
+        "es": "Vasos de fideos instantáneos",
+        "zh": "杯面"
+      },
+      "fact": {
+        "en": "Instant noodles in a cup were invented in 1971.",
+        "es": "Los fideos instantáneos en vaso se inventaron en 1971."
+      },
+      "since": 1971,
+      "box": [
+        0.203,
+        0.588,
+        0.458,
+        0.412
+      ]
+    },
+    {
+      "id": "inventory-robot",
+      "name": {
+        "en": "Shelf-scanning robot",
+        "es": "Robot de inventario",
+        "zh": "理货机器人"
+      },
+      "fact": {
+        "en": "Shelf-scanning robots started patrolling supermarkets in 2019.",
+        "es": "Los robots que escanean estanterías empezaron a recorrer supermercados en 2019."
+      },
+      "since": 2019,
+      "box": [
+        0.597,
+        0.07,
+        0.072,
+        0.247
+      ]
+    },
+    {
+      "id": "e-ink-labels",
+      "name": {
+        "en": "Digital price tags",
+        "es": "Etiquetas de precio digitales",
+        "zh": "电子价签"
+      },
+      "fact": {
+        "en": "Electronic shelf labels spread through stores in the 2010s.",
+        "es": "Las etiquetas electrónicas de precio se extendieron por las tiendas en los años 2010."
+      },
+      "since": 2010,
+      "box": [
+        0.514,
+        0.496,
+        0.401,
+        0.135
+      ]
+    },
+    {
+      "id": "rolling-basket",
+      "name": {
+        "en": "Rolling shopping basket",
+        "es": "Cesta con ruedas",
+        "zh": "拉杆购物篮"
+      },
+      "fact": {
+        "en": "Shopping baskets with wheels and pull handles appeared in the 2000s.",
+        "es": "Las cestas de la compra con ruedas y asa extensible aparecieron en los años 2000."
+      },
+      "since": 2005,
+      "box": [
+        0.807,
+        0.241,
+        0.12,
+        0.125
+      ]
+    },
+    {
+      "id": "sushi-tray",
+      "name": {
+        "en": "Supermarket sushi",
+        "es": "Sushi de supermercado",
+        "zh": "超市寿司"
+      },
+      "fact": {
+        "en": "Packaged sushi reached American supermarkets in the 1980s.",
+        "es": "El sushi envasado llegó a los supermercados estadounidenses en los 80."
+      },
+      "since": 1980,
+      "box": [
+        0.0,
+        0.404,
+        0.247,
+        0.176
+      ]
+    }
+  ],
+  "traps": [],
+  "source": {
+    "candidate": "cand-001.png",
+    "model": "chatgpt",
+    "prompt_hash": "8da3f4539014"
+  }
+}

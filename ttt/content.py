@@ -55,6 +55,10 @@ class ContentError(ValueError):
     pass
 
 
+# An object is used at most once in the whole game, across all eras, so players never see the
+# same anachronism twice. Set True to allow reuse in a different era.
+REUSE_ACROSS_ERAS = False
+
 # Languages players see. Every name, fact and title must have these; zh is optional (review tool).
 PLAYER_LANGUAGES = ("en", "es")
 
@@ -93,6 +97,18 @@ class Library:
             out.append(Scene(objects=objs, **d))
         return out
 
+    def scene_path(self, era_id: str, scene_id: str) -> Path:
+        return self.root / "scenes" / era_id / f"{scene_id}.yaml"
+
+    def usage(self) -> dict[str, list[str]]:
+        """object id -> ["era/scene", ...] for every object pinned in any scene of any era."""
+        out: dict[str, list[str]] = {}
+        for era_id in sorted(self.eras):
+            for s in self.scenes(era_id):
+                for o in s.objects:
+                    out.setdefault(o.id, []).append(f"{era_id}/{s.id}")
+        return out
+
     def era(self, era_id: str) -> Era:
         if era_id not in self.eras:
             raise ContentError(f"unknown era '{era_id}'; have {sorted(self.eras)}")
@@ -106,6 +122,11 @@ class Library:
         for lang in _missing_langs(era.label):
             problems.append(f"era {era_id}: label has no '{lang}' text")
         seen_pinned: dict[str, str] = {}
+        if not REUSE_ACROSS_ERAS:  # objects used by other eras count as taken
+            for oid, where in self.usage().items():
+                others = [w for w in where if not w.startswith(era_id + "/")]
+                if others:
+                    seen_pinned[oid] = others[0]
         for s in self.scenes(era_id):
             for lang in _missing_langs(s.title):
                 problems.append(f"{s.id}: title has no '{lang}' text")

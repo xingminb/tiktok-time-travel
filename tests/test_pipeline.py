@@ -188,3 +188,32 @@ def test_music_is_generated_once_per_prompt_and_copied_for_cocos(project):
     assert {r["result"] for r in again} == {"kept"}
     meta = json.loads((root / "work/music/1940s/swing.json").read_text(encoding="utf-8"))
     assert "Instrumental only" in meta["prompt"] and "big band swing" in meta["prompt"]
+
+
+def test_import_manual_images(project, tmp_path):
+    from PIL import Image
+    root, cfg = project
+    inbox = tmp_path / "inbox"
+    inbox.mkdir()
+    Image.new("RGB", (64, 96), "gray").save(inbox / "03-diner.png")
+    Image.new("RGB", (64, 96), "gray").save(inbox / "not-a-scene.png")
+    (inbox / "notes.txt").write_text("x")
+    r = Runner(cfg, root, log=lambda *_: None)
+    report = r.import_images("1940s", sorted(inbox.iterdir()), source="chatgpt")
+    assert any(line.startswith("03-diner.png -> 03-diner/cand-001.png") for line in report)
+    assert any("not-a-scene.png: skipped" in line for line in report)
+    assert any("notes.txt: skipped" in line for line in report)
+    meta = json.loads((root / "work/1940s/03-diner/cand-001.json").read_text())
+    assert meta["model"] == "chatgpt" and meta["cost"] == 0.0 and "qa" in meta
+
+
+def test_usage_and_prompts_start(tmp_path):
+    from ttt.content import Library
+    from ttt.prompts_md import prompts_markdown
+    from ttt.usage import usage_markdown
+    lib = Library(Path(__file__).resolve().parents[1] / "content")
+    used = lib.usage()
+    assert all(len(scenes) == 1 for scenes in used.values()), "an object is used by two scenes"
+    assert "| `air-fryer` |" in usage_markdown(lib)
+    md = prompts_markdown(lib, "1940s", tmp_path, start="11-kitchen")
+    assert "## 11." in md and "## 20." in md and "## 10." not in md

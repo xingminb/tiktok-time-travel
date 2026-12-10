@@ -1,0 +1,23 @@
+id: 17-airfield
+era: 1940s
+year: 1946
+title:
+  en: Airport terminal
+  es: Terminal del aeropuerto
+  zh: 机场航站楼
+tags:
+- airport
+setting: 'A small 1940s airport: a propeller airliner on the tarmac, passengers in coats and hats climbing
+  the boarding stairs, stewardesses in uniforms, porters with leather suitcases, a control tower, a waiting
+  area with big windows.'
+objects:
+- id: wrapped-suitcase
+  where: bottom left
+- id: shuttle-pod
+  where: center
+- id: air-taxi
+  where: bottom center
+- id: body-scanner
+  where: middle right
+- id: modern-jetliner
+  where: top right

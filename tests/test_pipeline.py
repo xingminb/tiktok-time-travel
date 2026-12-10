@@ -227,7 +227,7 @@ def test_sfx_are_short_clean_wavs(tmp_path):
     import wave
     from ttt.sfx import make_sfx
     paths = make_sfx(tmp_path)
-    assert [p.name for p in paths] == ["wrong.wav", "cheer.wav"]
-    for p, (lo, hi) in zip(paths, [(0.2, 0.6), (3.0, 4.5)]):
+    assert [p.name for p in paths] == ["found.wav", "wrong.wav", "cheer.wav"]
+    for p, (lo, hi) in zip(paths, [(0.3, 0.8), (0.2, 0.6), (3.0, 4.5)]):
         with wave.open(str(p)) as w:
             assert lo < w.getnframes() / w.getframerate() < hi

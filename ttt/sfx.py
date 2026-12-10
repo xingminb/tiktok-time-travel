@@ -1,5 +1,6 @@
 """Game sound effects, synthesized (no API, free, deterministic).
 
+  found.wav   two rising bell notes for a correct find
   wrong.wav   soft two-tone buzzer for a wrong tap
   cheer.wav   level complete: bright chime, a crowd's "yaaay" and applause
 
@@ -39,6 +40,20 @@ def _env(n: int, attack: float, release: float) -> np.ndarray:
 
 def _norm(x: np.ndarray, peak: float) -> np.ndarray:
     return x * (peak / (np.max(np.abs(x)) or 1))
+
+
+def found() -> np.ndarray:
+    """Correct find: two quick rising bell notes (G5 then C6), bright and short."""
+    n = int(RATE * 0.55)
+    out = np.zeros(n)
+    for start, hz in ((0.0, 783.99), (0.09, 1046.5)):
+        s = int(RATE * start)
+        tt = np.arange(n - s) / RATE
+        # bell: fundamental plus a few slightly inharmonic partials that die away faster
+        bell = sum(a * np.sin(2 * np.pi * hz * k * tt) * np.exp(-tt * d)
+                   for k, a, d in ((1, 1.0, 7), (2.01, 0.45, 11), (3.02, 0.2, 16), (4.1, 0.08, 22)))
+        out[s:] += bell
+    return _norm(out * _env(n, 0.002, 0.05), 0.6)
 
 
 def wrong() -> np.ndarray:
@@ -110,4 +125,5 @@ def write_wav(path: Path, x: np.ndarray) -> Path:
 
 
 def make_sfx(out_dir: Path) -> list[Path]:
-    return [write_wav(out_dir / "wrong.wav", wrong()), write_wav(out_dir / "cheer.wav", cheer())]
+    return [write_wav(out_dir / "found.wav", found()), write_wav(out_dir / "wrong.wav", wrong()),
+            write_wav(out_dir / "cheer.wav", cheer())]

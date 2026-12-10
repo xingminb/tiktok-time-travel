@@ -157,12 +157,13 @@ export function endingRichText(lang: string, accent = '#f59e0b'): string {
     const para = (lines: string[]) => lines.map(esc).join('\n');
     const parts = [para(e.intro)];
     for (const s of e.sections) {
-        parts.push(`<size=56><b><color=${accent}>${esc(s.year)}</color></b></size>\n${para(s.lines)}`);
+        // RichText uses one fixed line height, so the big year gets an empty line below it
+        parts.push(`<size=56><b><color=${accent}>${esc(s.year)}</color></b></size>\n\n${para(s.lines)}`);
     }
     const outro = e.outro.map(esc);
     const last = outro.length - 1;
-    outro[last] = `<size=48><b>${outro[last]}</b></size>`;
+    outro[last] = `\n<size=48><b>${outro[last]}</b></size>`;
     parts.push(outro.join('\n'));
-    parts.push(`<size=64><b><color=${accent}>${esc(e.end)}</color></b></size>`);
+    parts.push(`\n<size=64><b><color=${accent}>${esc(e.end)}</color></b></size>`);
     return parts.join('\n\n\n');
 }

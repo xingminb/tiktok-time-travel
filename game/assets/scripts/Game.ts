@@ -407,6 +407,7 @@ export class Game extends Component {
         const r: TapResult = this.session.tap(u, v);
         switch (r.kind) {
             case 'found':
+                this.sfx('found');
                 this.drawFound(r.object);
                 this.toast(text(r.object.name, this.lang), text(r.object.fact, this.lang));
                 break;
@@ -686,7 +687,7 @@ export class Game extends Component {
         // Effects get their own node: an AudioSource reports ENDED on its node, which would skip a track.
         this.sfxSource = mk('sfx', this.node).addComponent(AudioSource);
         this.sfxSource.playOnAwake = false;
-        for (const name of ['wrong', 'cheer']) {
+        for (const name of ['found', 'wrong', 'cheer']) {
             resources.load(`sfx/${name}`, AudioClip, (err, clip) => {
                 if (err || !clip) console.warn('[Game] no sound effect', name, err ?? '');
                 else this.sfxClips.set(name, clip);
@@ -740,7 +741,7 @@ export class Game extends Component {
             const h = this.endingText.getComponent(UITransform)!.height;
             if (h <= 0) return; // RichText not laid out yet
             const stopAt = h + 40; // top of the text when its last line is just above the centre
-            this.endingTop = Math.min(stopAt, this.endingTop + dt * (this.endingFast ? 260 : 48));
+            this.endingTop = Math.min(stopAt, this.endingTop + dt * (this.endingFast ? 420 : 80));
             this.endingText.setPosition(0, this.endingTop);
             if (this.endingTop >= stopAt) this.finishEnding();
         }

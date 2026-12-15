@@ -98,17 +98,14 @@ test('viewport: center is (0.5, 0.5) and top-left maps to (0, 0)', () => {
     assert.deepEqual(PhotoViewport.uvToLocal(0, 0, 100, 200), { x: -50, y: 100 });
 });
 
-test('progress: keeps best stars and resumes at the saved or first open level', () => {
+test('progress: keeps best stars across launches', () => {
     const mem: Record<string, string> = {};
     const store = { getItem: (k: string) => mem[k] ?? null, setItem: (k: string, v: string) => { mem[k] = v; } };
     const p = new Progress(store);
     p.complete('a', 3);
     p.complete('a', 1);
     assert.equal(p.data.stars.a, 3);
-    assert.equal(p.resumeIndex(['a', 'b', 'c']), 1);
-    p.data.current = 'c';
-    p.save();
-    assert.equal(new Progress(store).resumeIndex(['a', 'b', 'c']), 2);
+    assert.equal(new Progress(store).totalStars(), 3);
     mem['timetravel.progress.v1'] = '{broken';
     assert.equal(new Progress(store).totalStars(), 0);
 });

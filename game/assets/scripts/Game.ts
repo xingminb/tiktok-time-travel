@@ -339,7 +339,7 @@ export class Game extends Component {
             }
             this.levels = playlist(asset.json as Manifest);
             if (!this.levels.length) return this.showMessage(this.t('noLevels'));
-            this.startLevel(this.progress.resumeIndex(this.levels.map((l) => l.id)));
+            this.startLevel(0); // every launch starts at the first level
         });
     }
 
@@ -347,8 +347,6 @@ export class Game extends Component {
         this.index = index;
         this.closeOverlay();
         const entry = this.levels[index];
-        this.progress.data.current = entry.id;
-        this.progress.save();
         resources.load(entry.path, JsonAsset, (err, asset) => {
             if (err || !asset?.json) {
                 console.error('[Game] level', entry.path, err);

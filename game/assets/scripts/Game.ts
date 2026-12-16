@@ -26,6 +26,9 @@ const C = {
 /** Confetti colours. */
 const CONFETTI = [C.accent, C.hint, C.good, hex('#3b82f6'), hex('#ec4899'), C.white];
 
+/** Legal name of the developer and publisher, shown on the start splash and at the end. */
+export const PUBLISHER = 'INTELLISPEECH INC';
+
 /** Player-facing languages; the bottom-right button cycles through them. Default: English. */
 const LANGS = ['en', 'es'];
 
@@ -39,6 +42,7 @@ const STR: Record<string, Record<string, string>> = {
         langName: 'Español', continue: 'Continue ›', skip: 'Skip ›', watchAgain: 'Watch again',
         album: 'Album', albumTitle: 'Completed scenes', back: '‹ Back',
         albumEmpty: 'Finish a level and it will appear here.', tapCircle: 'Tap a circle to read about it',
+        gameName: 'Time Travel', creditBy: 'Developed and published by',
     },
     es: {
         level: 'Nivel', found: 'Encontrados', hint: 'Pista', musicOn: '♪ Sí', musicOff: '♪ No', next: 'Siguiente nivel',
@@ -50,6 +54,7 @@ const STR: Record<string, Record<string, string>> = {
         langName: 'English', continue: 'Continuar ›', skip: 'Saltar ›', watchAgain: 'Ver de nuevo',
         album: 'Álbum', albumTitle: 'Escenas completadas', back: '‹ Volver',
         albumEmpty: 'Completa un nivel y aparecerá aquí.', tapCircle: 'Toca un círculo para saber más',
+        gameName: 'Time Travel', creditBy: 'Desarrollado y publicado por',
     },
 };
 
@@ -226,6 +231,7 @@ export class Game extends Component {
         this.buildChrome();
         this.setupAudio();
         this.loadManifest();
+        this.showCredit();
     }
 
     private t(key: string, n?: number): string {
@@ -234,6 +240,24 @@ export class Game extends Component {
     }
 
     // -- static layout -----------------------------------------------------------------------
+
+    /** Publisher credit over the whole screen for a moment at start-up, then it fades away. */
+    private showCredit() {
+        const { W, H } = this;
+        const n = mk('credit', this.node, W, H);
+        fillRect(n, C.paper);
+        // swallow taps while it is visible so nothing underneath reacts
+        n.on(Node.EventType.TOUCH_START, (e: EventTouch) => { e.propagationStopped = true; });
+        mkLabel(n, this.t('gameName'), 64, C.ink, W - 80, 0, 70).isBold = true;
+        mkLabel(n, this.t('creditBy'), 26, C.muted, W - 80, 0, -20);
+        mkLabel(n, PUBLISHER, 36, C.ink, W - 80, 0, -66).isBold = true;
+        const op = n.addComponent(UIOpacity);
+        tween(op).delay(2).to(0.6, { opacity: 0 }).call(() => n.destroy()).start();
+        // keep it on top while the first level builds its nodes underneath
+        this.scheduleOnce(() => { if (n.isValid) n.setSiblingIndex(this.node.children.length - 1); }, 0);
+        this.scheduleOnce(() => { if (n.isValid) n.setSiblingIndex(this.node.children.length - 1); }, 0.5);
+    }
+
 
     private buildChrome() {
         const { W, H } = this;

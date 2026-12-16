@@ -14,6 +14,8 @@ export interface Ending {
     outro: string[];
     end: string;
     thanks: string;
+    /** Developer and publisher credit, the very last line. */
+    credit: string;
 }
 
 export const ENDING: Record<string, Ending> = {
@@ -63,6 +65,7 @@ export const ENDING: Record<string, Ending> = {
         ],
         end: 'The End',
         thanks: 'Thank you for playing.',
+        credit: 'Developed and published by INTELLISPEECH INC',
     },
     es: {
         intro: [
@@ -110,6 +113,7 @@ export const ENDING: Record<string, Ending> = {
         ],
         end: 'Fin',
         thanks: 'Gracias por jugar.',
+        credit: 'Desarrollado y publicado por INTELLISPEECH INC',
     },
 };
 
@@ -127,6 +131,6 @@ export function endingRichText(lang: string, accent = '#f59e0b'): string {
     const last = outro.length - 1;
     outro[last] = `\n<size=48><b>${outro[last]}</b></size>`;
     parts.push(outro.join('\n'));
-    parts.push(`\n<size=64><b><color=${accent}>${esc(e.end)}</color></b></size>\n\n\n<size=36>${esc(e.thanks)}</size>`);
+    parts.push(`\n<size=64><b><color=${accent}>${esc(e.end)}</color></b></size>\n\n\n<size=36>${esc(e.thanks)}</size>\n\n<size=26>${esc(e.credit)}</size>`);
     return parts.join('\n\n\n');
 }

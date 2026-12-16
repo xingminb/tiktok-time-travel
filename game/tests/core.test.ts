@@ -169,6 +169,8 @@ test('ending: both languages tell the same story and the markup is balanced', ()
     }
     assert.deepEqual(ENDING.en.sections.map((s) => s.decade), ['1940s', '1960s', '1980s', '2000s', '2020s']);
     assert.ok(endingRichText('en').includes('Our love doesn\'t.') && endingRichText('en').includes('The End'));
-    assert.ok(endingRichText('en').endsWith('<size=36>Thank you for playing.</size>'));
+    assert.ok(endingRichText('en').includes('<size=36>Thank you for playing.</size>'));
+    assert.ok(endingRichText('en').endsWith('<size=26>Developed and published by INTELLISPEECH INC</size>'));
+    assert.ok(endingRichText('es').endsWith('<size=26>Desarrollado y publicado por INTELLISPEECH INC</size>'));
     assert.ok(endingRichText('es').includes('Nuestro amor, no.'));
 });
